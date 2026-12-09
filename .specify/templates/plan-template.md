@@ -192,7 +192,7 @@ Number tasks `T1, T2, ...` in implementation order (model/migration → serializ
 
 **Testing**: `python manage.py test` (DRF `APITestCase`, real throwaway test DB per Integration Testing Over Mocking); Playwright e2e under `testing/[feature-id]-[slug]/` for UI-facing behavior, if applicable
 
-**Target Platform**: Single-machine home-LAN deployment (RUNBOOK.md) — backend :8000, frontend :3000
+**Target Platform**: Home-LAN host for development/QC (RUNBOOK.md) — backend :8000, frontend :3000; production target is an internet-hosted multi-tenant service (constitution § Technology Stack)
 
 **Constraints**: [any fixed value this story must not change, e.g. JWT token lifetimes]
 

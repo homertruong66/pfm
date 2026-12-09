@@ -91,15 +91,18 @@ EC GROUP ORDER (fixed per verb, always in this sequence — same omit-if-empty r
           to a disallowed role) and API (the backend independently rejects the
           request even if called directly). UI hiding is a UX convenience only,
           never the sole enforcement — the API check is authoritative
-       c. Data Authorization (ownership scope) — PFM data is owned per User, so
-          does the caller own the record being acted on. (The worked examples at
+       c. Data Authorization (Family and access scope) — FFM data belongs to one
+          Family (Tenant) and is personal or shared within it (SRS BR-24, BR-25),
+          so: is the record in the caller's Family, and may the caller's Role act
+          on it? (The worked examples at
           the end of this file use a generic Workspace/tenant world purely as a
           domain-agnostic illustration — read "tenant/Workspace" there as "the
-          owning User" in PFM.) For List/Search this is a filtering guarantee
-          (the returned set never includes another User's records), not a
+          Family" in FFM.) For List/Search this is a filtering guarantee
+          (the returned set never includes another Family's records, nor personal
+          records the caller may not see), not a
           rejection. For Create/Update/Delete of one specific record, an existing
-          record the caller does not own is rejected the same way as a
-          non-existent record, so the response never confirms another User's
+          record of another Family is rejected the same way as a
+          non-existent record, so the response never confirms another Family's
           record exists
   2. Boundary Values — extreme/edge-of-range input the happy path doesn't exercise.
      For List/Search this includes a page number beyond the last page and a page

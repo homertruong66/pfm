@@ -19,7 +19,7 @@ value.
 METADATA (per User Story) — blockquote, in this order:
   Feature group, and Enhancement to (sub-stories only)
 No `Actor` field — actor lives ONLY in the `As a` statement, written as inline code
-(`ADMIN`, `USER`, ...) so it stays grep-able. The statement is the single source of
+(`ADMIN`, `PARENT`, `CHILD`, ...) so it stays grep-able. The statement is the single source of
 truth for actor — list every actor that triggers this behavior, never "etc." or
 "and others".
 
@@ -77,7 +77,7 @@ ACCEPTANCE CRITERIA / EDGE CASES
       - **AC-01 — Duplicate code with active dependents:**  
         **Given** an existing Wallet `name` that is referenced by at least one Transaction,  
           **and** the Wallet status is `Active`,  
-        **When** a `USER` attempts to delete the Wallet,  
+        **When** a `PARENT` attempts to delete the Wallet,  
           **and** confirms the deletion warning,  
         **Then** deletion is blocked and an error listing the Transaction count is shown,  
           **and** the Wallet remains in the list unchanged.

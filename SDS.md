@@ -55,106 +55,126 @@
     - [5.1.3 SS-US-03: Recover Account Access (ADMIN, PARENT, CHILD)](#513-ss-us-03-recover-account-access-admin-parent-child)
   - [5.2 User Management (UM)](#52-user-management-um)
     - [5.2.1 UM-US-01: Register an FFM Account (Visitor) [MVP]](#521-um-us-01-register-an-ffm-account-visitor-mvp)
-    - [5.2.2 UM-US-02: Verify My Email Address (Visitor) [MVP]](#522-um-us-02-verify-my-email-address-visitor-mvp)
-    - [5.2.3 UM-US-03: View My Profile (ADMIN, PARENT, CHILD)](#523-um-us-03-view-my-profile-admin-parent-child)
-    - [5.2.4 UM-US-04: Update My Profile (ADMIN, PARENT, CHILD)](#524-um-us-04-update-my-profile-admin-parent-child)
+    - [5.2.2 UM-US-02: List Users (ADMIN)](#522-um-us-02-list-users-admin)
+    - [5.2.3 UM-US-03: Search Users (ADMIN)](#523-um-us-03-search-users-admin)
+    - [5.2.4 UM-US-04: View My Profile (ADMIN, PARENT, CHILD)](#524-um-us-04-view-my-profile-admin-parent-child)
+    - [5.2.5 UM-US-05: Update My Profile (ADMIN, PARENT, CHILD)](#525-um-us-05-update-my-profile-admin-parent-child)
+    - [5.2.6 UM-US-06: Verify My Email Address (Visitor) [MVP]](#526-um-us-06-verify-my-email-address-visitor-mvp)
+    - [5.2.7 UM-US-07: Change My Password (ADMIN, PARENT, CHILD)](#527-um-us-07-change-my-password-admin-parent-child)
   - [5.3 Family Management (FM)](#53-family-management-fm)
-    - [5.3.1 FM-US-01: View My Family (PARENT, CHILD)](#531-fm-us-01-view-my-family-parent-child)
-    - [5.3.2 FM-US-02: Update the Family Settings (PARENT)](#532-fm-us-02-update-the-family-settings-parent)
-    - [5.3.3 FM-US-03: Maintain Exchange Rates (PARENT)](#533-fm-us-03-maintain-exchange-rates-parent)
-    - [5.3.4 FM-US-04: List Families (ADMIN)](#534-fm-us-04-list-families-admin)
-    - [5.3.5 FM-US-05: View a Family (ADMIN)](#535-fm-us-05-view-a-family-admin)
-    - [5.3.6 FM-US-06: Suspend a Family (ADMIN)](#536-fm-us-06-suspend-a-family-admin)
-    - [5.3.7 FM-US-07: Reactivate a Family (ADMIN)](#537-fm-us-07-reactivate-a-family-admin)
-    - [5.3.8 FM-US-08: Close a Family (ADMIN)](#538-fm-us-08-close-a-family-admin)
+    - [5.3.1 FM-US-01: List Families (ADMIN)](#531-fm-us-01-list-families-admin)
+    - [5.3.2 FM-US-02: Search Families (ADMIN)](#532-fm-us-02-search-families-admin)
+    - [5.3.3 FM-US-03: View My Family (PARENT, CHILD)](#533-fm-us-03-view-my-family-parent-child)
+    - [5.3.4 FM-US-04: View a Family (ADMIN)](#534-fm-us-04-view-a-family-admin)
+    - [5.3.5 FM-US-05: Update the Family Settings (PARENT)](#535-fm-us-05-update-the-family-settings-parent)
+    - [5.3.6 FM-US-06: Close a Family (ADMIN)](#536-fm-us-06-close-a-family-admin)
+    - [5.3.7 FM-US-07: Maintain Exchange Rates (PARENT)](#537-fm-us-07-maintain-exchange-rates-parent)
+    - [5.3.8 FM-US-08: Suspend a Family (ADMIN)](#538-fm-us-08-suspend-a-family-admin)
+    - [5.3.9 FM-US-09: Reactivate a Family (ADMIN)](#539-fm-us-09-reactivate-a-family-admin)
   - [5.4 Member Management (MM)](#54-member-management-mm)
     - [5.4.1 MM-US-01: Invite a Member (PARENT)](#541-mm-us-01-invite-a-member-parent)
-    - [5.4.2 MM-US-02: Accept an Invitation (Visitor)](#542-mm-us-02-accept-an-invitation-visitor)
-    - [5.4.3 MM-US-03: List Members and Pending Invitations (PARENT)](#543-mm-us-03-list-members-and-pending-invitations-parent)
-    - [5.4.4 MM-US-04: Cancel a Pending Invitation (PARENT)](#544-mm-us-04-cancel-a-pending-invitation-parent)
+    - [5.4.2 MM-US-02: List Members and Pending Invitations (PARENT)](#542-mm-us-02-list-members-and-pending-invitations-parent)
+    - [5.4.3 MM-US-03: Search Members (PARENT)](#543-mm-us-03-search-members-parent)
+    - [5.4.4 MM-US-04: View a Member (PARENT)](#544-mm-us-04-view-a-member-parent)
     - [5.4.5 MM-US-05: Change a Member's Role (PARENT)](#545-mm-us-05-change-a-members-role-parent)
     - [5.4.6 MM-US-06: Remove a Member (PARENT)](#546-mm-us-06-remove-a-member-parent)
+    - [5.4.7 MM-US-07: Cancel a Pending Invitation (PARENT)](#547-mm-us-07-cancel-a-pending-invitation-parent)
+    - [5.4.8 MM-US-08: Accept an Invitation (Visitor)](#548-mm-us-08-accept-an-invitation-visitor)
   - [5.5 Wallet Management (WM)](#55-wallet-management-wm)
     - [5.5.1 WM-US-01: Create a Wallet (PARENT, CHILD) [MVP]](#551-wm-us-01-create-a-wallet-parent-child-mvp)
     - [5.5.2 WM-US-02: List Wallets (PARENT, CHILD) [MVP]](#552-wm-us-02-list-wallets-parent-child-mvp)
-    - [5.5.3 WM-US-03: View a Wallet (PARENT, CHILD) [MVP]](#553-wm-us-03-view-a-wallet-parent-child-mvp)
-    - [5.5.4 WM-US-04: Update a Wallet (PARENT, CHILD)](#554-wm-us-04-update-a-wallet-parent-child)
-    - [5.5.5 WM-US-05: Set a Wallet as default (PARENT, CHILD)](#555-wm-us-05-set-a-wallet-as-default-parent-child)
+    - [5.5.3 WM-US-03: Search Wallets (PARENT, CHILD)](#553-wm-us-03-search-wallets-parent-child)
+    - [5.5.4 WM-US-04: View a Wallet (PARENT, CHILD) [MVP]](#554-wm-us-04-view-a-wallet-parent-child-mvp)
+    - [5.5.5 WM-US-05: Update a Wallet (PARENT, CHILD)](#555-wm-us-05-update-a-wallet-parent-child)
     - [5.5.6 WM-US-06: Delete a Wallet (PARENT, CHILD)](#556-wm-us-06-delete-a-wallet-parent-child)
+    - [5.5.7 WM-US-07: Set a Wallet as default (PARENT, CHILD)](#557-wm-us-07-set-a-wallet-as-default-parent-child)
   - [5.6 Category Management (CM)](#56-category-management-cm)
     - [5.6.1 CM-US-01: Create a Category (PARENT) [MVP]](#561-cm-us-01-create-a-category-parent-mvp)
     - [5.6.2 CM-US-02: List Categories (PARENT, CHILD) [MVP]](#562-cm-us-02-list-categories-parent-child-mvp)
-    - [5.6.3 CM-US-03: View a Category (PARENT, CHILD)](#563-cm-us-03-view-a-category-parent-child)
-    - [5.6.4 CM-US-04: Update a Category (PARENT)](#564-cm-us-04-update-a-category-parent)
-    - [5.6.5 CM-US-05: Delete a Category (PARENT)](#565-cm-us-05-delete-a-category-parent)
+    - [5.6.3 CM-US-03: Search Categories (PARENT, CHILD)](#563-cm-us-03-search-categories-parent-child)
+    - [5.6.4 CM-US-04: View a Category (PARENT, CHILD)](#564-cm-us-04-view-a-category-parent-child)
+    - [5.6.5 CM-US-05: Update a Category (PARENT)](#565-cm-us-05-update-a-category-parent)
+    - [5.6.6 CM-US-06: Delete a Category (PARENT)](#566-cm-us-06-delete-a-category-parent)
   - [5.7 Transaction Management (TM)](#57-transaction-management-tm)
     - [5.7.1 TM-US-01: Create a Transaction for a Wallet (PARENT, CHILD) [MVP]](#571-tm-us-01-create-a-transaction-for-a-wallet-parent-child-mvp)
     - [5.7.2 TM-US-02: List Transactions (PARENT, CHILD) [MVP]](#572-tm-us-02-list-transactions-parent-child-mvp)
-    - [5.7.3 TM-US-03: View a Transaction (PARENT, CHILD) [MVP]](#573-tm-us-03-view-a-transaction-parent-child-mvp)
-    - [5.7.4 TM-US-04: Update a Transaction (PARENT, CHILD)](#574-tm-us-04-update-a-transaction-parent-child)
-    - [5.7.5 TM-US-05: Delete a Transaction (PARENT, CHILD)](#575-tm-us-05-delete-a-transaction-parent-child)
-    - [5.7.6 TM-US-06: Filter Transactions by Wallet, Category, Type, or Date Range (PARENT, CHILD)](#576-tm-us-06-filter-transactions-by-wallet-category-type-or-date-range-parent-child)
-    - [5.7.7 TM-US-07: Transfer Money Between Wallets (PARENT, CHILD)](#577-tm-us-07-transfer-money-between-wallets-parent-child)
-    - [5.7.8 TM-US-08: Create a RecurringTransaction (PARENT, CHILD)](#578-tm-us-08-create-a-recurringtransaction-parent-child)
-    - [5.7.9 TM-US-09: Stop a RecurringTransaction (PARENT, CHILD)](#579-tm-us-09-stop-a-recurringtransaction-parent-child)
-    - [5.7.10 TM-US-10: View a Transaction's Change History (PARENT, CHILD)](#5710-tm-us-10-view-a-transactions-change-history-parent-child)
+    - [5.7.3 TM-US-03: Search Transactions by Wallet, Category, Type, or Date Range (PARENT, CHILD)](#573-tm-us-03-search-transactions-by-wallet-category-type-or-date-range-parent-child)
+    - [5.7.4 TM-US-04: View a Transaction (PARENT, CHILD) [MVP]](#574-tm-us-04-view-a-transaction-parent-child-mvp)
+    - [5.7.5 TM-US-05: Update a Transaction (PARENT, CHILD)](#575-tm-us-05-update-a-transaction-parent-child)
+    - [5.7.6 TM-US-06: Delete a Transaction (PARENT, CHILD)](#576-tm-us-06-delete-a-transaction-parent-child)
+    - [5.7.7 TM-US-07: Create a RecurringTransaction (PARENT, CHILD)](#577-tm-us-07-create-a-recurringtransaction-parent-child)
+    - [5.7.8 TM-US-08: List RecurringTransactions (PARENT, CHILD)](#578-tm-us-08-list-recurringtransactions-parent-child)
+    - [5.7.9 TM-US-09: Update a RecurringTransaction (PARENT, CHILD)](#579-tm-us-09-update-a-recurringtransaction-parent-child)
+    - [5.7.10 TM-US-10: Delete a RecurringTransaction (PARENT, CHILD)](#5710-tm-us-10-delete-a-recurringtransaction-parent-child)
+    - [5.7.11 TM-US-11: Transfer Money Between Wallets (PARENT, CHILD)](#5711-tm-us-11-transfer-money-between-wallets-parent-child)
+    - [5.7.12 TM-US-12: View a Transaction's Change History (PARENT, CHILD)](#5712-tm-us-12-view-a-transactions-change-history-parent-child)
   - [5.8 Budget Management (BM)](#58-budget-management-bm)
     - [5.8.1 BM-US-01: Create a Budget (PARENT, CHILD) [MVP]](#581-bm-us-01-create-a-budget-parent-child-mvp)
     - [5.8.2 BM-US-02: List Budgets (PARENT, CHILD) [MVP]](#582-bm-us-02-list-budgets-parent-child-mvp)
-    - [5.8.3 BM-US-03: View a Budget (PARENT, CHILD) [MVP]](#583-bm-us-03-view-a-budget-parent-child-mvp)
-    - [5.8.4 BM-US-04: Update a Budget (PARENT, CHILD)](#584-bm-us-04-update-a-budget-parent-child)
-    - [5.8.5 BM-US-05: Delete a Budget (PARENT, CHILD)](#585-bm-us-05-delete-a-budget-parent-child)
-    - [5.8.6 BM-US-06: View Family Budget Performance (PARENT)](#586-bm-us-06-view-family-budget-performance-parent)
+    - [5.8.3 BM-US-03: Search Budgets (PARENT, CHILD)](#583-bm-us-03-search-budgets-parent-child)
+    - [5.8.4 BM-US-04: View a Budget (PARENT, CHILD) [MVP]](#584-bm-us-04-view-a-budget-parent-child-mvp)
+    - [5.8.5 BM-US-05: Update a Budget (PARENT, CHILD)](#585-bm-us-05-update-a-budget-parent-child)
+    - [5.8.6 BM-US-06: Delete a Budget (PARENT, CHILD)](#586-bm-us-06-delete-a-budget-parent-child)
+    - [5.8.7 BM-US-07: View Family Budget Performance (PARENT)](#587-bm-us-07-view-family-budget-performance-parent)
   - [5.9 Asset Management (AM)](#59-asset-management-am)
     - [5.9.1 AM-US-01: Create an Asset (PARENT, CHILD)](#591-am-us-01-create-an-asset-parent-child)
     - [5.9.2 AM-US-02: List Assets (PARENT, CHILD)](#592-am-us-02-list-assets-parent-child)
-    - [5.9.3 AM-US-03: View an Asset (PARENT, CHILD)](#593-am-us-03-view-an-asset-parent-child)
-    - [5.9.4 AM-US-04: Update an Asset's Valuation (PARENT, CHILD)](#594-am-us-04-update-an-assets-valuation-parent-child)
-    - [5.9.5 AM-US-05: Delete an Asset (PARENT, CHILD)](#595-am-us-05-delete-an-asset-parent-child)
-    - [5.9.6 AM-US-06: Record an Asset Acquisition or Disposal (PARENT, CHILD)](#596-am-us-06-record-an-asset-acquisition-or-disposal-parent-child)
+    - [5.9.3 AM-US-03: Search Assets (PARENT, CHILD)](#593-am-us-03-search-assets-parent-child)
+    - [5.9.4 AM-US-04: View an Asset (PARENT, CHILD)](#594-am-us-04-view-an-asset-parent-child)
+    - [5.9.5 AM-US-05: Update an Asset (PARENT, CHILD)](#595-am-us-05-update-an-asset-parent-child)
+    - [5.9.6 AM-US-06: Delete an Asset (PARENT, CHILD)](#596-am-us-06-delete-an-asset-parent-child)
+    - [5.9.7 AM-US-07: Update an Asset's Valuation (PARENT, CHILD)](#597-am-us-07-update-an-assets-valuation-parent-child)
+    - [5.9.8 AM-US-08: Record an Asset Acquisition or Disposal (PARENT, CHILD)](#598-am-us-08-record-an-asset-acquisition-or-disposal-parent-child)
   - [5.10 Liability Management (LM)](#510-liability-management-lm)
     - [5.10.1 LM-US-01: Create a Liability (PARENT, CHILD)](#5101-lm-us-01-create-a-liability-parent-child)
     - [5.10.2 LM-US-02: List Liabilities (PARENT, CHILD)](#5102-lm-us-02-list-liabilities-parent-child)
-    - [5.10.3 LM-US-03: View a Liability (PARENT, CHILD)](#5103-lm-us-03-view-a-liability-parent-child)
-    - [5.10.4 LM-US-04: Update a Liability (PARENT, CHILD)](#5104-lm-us-04-update-a-liability-parent-child)
-    - [5.10.5 LM-US-05: Record a Liability Activity (PARENT, CHILD)](#5105-lm-us-05-record-a-liability-activity-parent-child)
+    - [5.10.3 LM-US-03: Search Liabilities (PARENT, CHILD)](#5103-lm-us-03-search-liabilities-parent-child)
+    - [5.10.4 LM-US-04: View a Liability (PARENT, CHILD)](#5104-lm-us-04-view-a-liability-parent-child)
+    - [5.10.5 LM-US-05: Update a Liability (PARENT, CHILD)](#5105-lm-us-05-update-a-liability-parent-child)
     - [5.10.6 LM-US-06: Delete a Liability (PARENT, CHILD)](#5106-lm-us-06-delete-a-liability-parent-child)
-  - [5.11 InvestmentPortfolio (IP)](#511-investmentportfolio-ip)
-    - [5.11.1 IP-US-01: Create an InvestmentPortfolio (PARENT, CHILD)](#5111-ip-us-01-create-an-investmentportfolio-parent-child)
-    - [5.11.2 IP-US-02: List InvestmentPortfolios (PARENT, CHILD)](#5112-ip-us-02-list-investmentportfolios-parent-child)
-    - [5.11.3 IP-US-03: View an InvestmentPortfolio (PARENT, CHILD)](#5113-ip-us-03-view-an-investmentportfolio-parent-child)
-    - [5.11.4 IP-US-04: Update the InvestmentPortfolio Settings (PARENT, CHILD)](#5114-ip-us-04-update-the-investmentportfolio-settings-parent-child)
-    - [5.11.5 IP-US-05: Delete an InvestmentPortfolio (PARENT, CHILD)](#5115-ip-us-05-delete-an-investmentportfolio-parent-child)
-    - [5.11.6 IP-US-06: Add an Investment (PARENT, CHILD)](#5116-ip-us-06-add-an-investment-parent-child)
-    - [5.11.7 IP-US-07: Update an Investment (PARENT, CHILD)](#5117-ip-us-07-update-an-investment-parent-child)
-    - [5.11.8 IP-US-08: Delete an Investment (PARENT, CHILD)](#5118-ip-us-08-delete-an-investment-parent-child)
-    - [5.11.9 IP-US-09: Record an Investment Activity (PARENT, CHILD)](#5119-ip-us-09-record-an-investment-activity-parent-child)
-    - [5.11.10 IP-US-10: View InvestmentPortfolio Performance (PARENT, CHILD)](#51110-ip-us-10-view-investmentportfolio-performance-parent-child)
-    - [5.11.11 IP-US-11: View Rebalancing Adjustments (PARENT, CHILD)](#51111-ip-us-11-view-rebalancing-adjustments-parent-child)
-  - [5.12 FinancialGoal (FG)](#512-financialgoal-fg)
-    - [5.12.1 FG-US-01: Create a FinancialGoal (PARENT, CHILD)](#5121-fg-us-01-create-a-financialgoal-parent-child)
-    - [5.12.2 FG-US-02: List FinancialGoals (PARENT, CHILD)](#5122-fg-us-02-list-financialgoals-parent-child)
-    - [5.12.3 FG-US-03: View a FinancialGoal (PARENT, CHILD)](#5123-fg-us-03-view-a-financialgoal-parent-child)
-    - [5.12.4 FG-US-04: Update a FinancialGoal (PARENT, CHILD)](#5124-fg-us-04-update-a-financialgoal-parent-child)
-    - [5.12.5 FG-US-05: Close a FinancialGoal (PARENT, CHILD)](#5125-fg-us-05-close-a-financialgoal-parent-child)
-    - [5.12.6 FG-US-06: Delete a FinancialGoal (PARENT, CHILD)](#5126-fg-us-06-delete-a-financialgoal-parent-child)
-    - [5.12.7 FG-US-07: Earmark a Resource for a FinancialGoal (PARENT, CHILD)](#5127-fg-us-07-earmark-a-resource-for-a-financialgoal-parent-child)
-    - [5.12.8 FG-US-08: Record a FinancialGoal Contribution or Withdrawal (PARENT, CHILD)](#5128-fg-us-08-record-a-financialgoal-contribution-or-withdrawal-parent-child)
+    - [5.10.7 LM-US-07: Record a Liability Activity (PARENT, CHILD)](#5107-lm-us-07-record-a-liability-activity-parent-child)
+  - [5.11 Investment Management (IM)](#511-investment-management-im)
+    - [5.11.1 IM-US-01: Create an InvestmentPortfolio (PARENT, CHILD)](#5111-im-us-01-create-an-investmentportfolio-parent-child)
+    - [5.11.2 IM-US-02: List InvestmentPortfolios (PARENT, CHILD)](#5112-im-us-02-list-investmentportfolios-parent-child)
+    - [5.11.3 IM-US-03: View an InvestmentPortfolio (PARENT, CHILD)](#5113-im-us-03-view-an-investmentportfolio-parent-child)
+    - [5.11.4 IM-US-04: Update the InvestmentPortfolio Settings (PARENT, CHILD)](#5114-im-us-04-update-the-investmentportfolio-settings-parent-child)
+    - [5.11.5 IM-US-05: Delete an InvestmentPortfolio (PARENT, CHILD)](#5115-im-us-05-delete-an-investmentportfolio-parent-child)
+    - [5.11.6 IM-US-06: Add an Investment (PARENT, CHILD)](#5116-im-us-06-add-an-investment-parent-child)
+    - [5.11.7 IM-US-07: Search Investments (PARENT, CHILD)](#5117-im-us-07-search-investments-parent-child)
+    - [5.11.8 IM-US-08: View an Investment (PARENT, CHILD)](#5118-im-us-08-view-an-investment-parent-child)
+    - [5.11.9 IM-US-09: Update an Investment (PARENT, CHILD)](#5119-im-us-09-update-an-investment-parent-child)
+    - [5.11.10 IM-US-10: Delete an Investment (PARENT, CHILD)](#51110-im-us-10-delete-an-investment-parent-child)
+    - [5.11.11 IM-US-11: Record an Investment Activity (PARENT, CHILD)](#51111-im-us-11-record-an-investment-activity-parent-child)
+    - [5.11.12 IM-US-12: View InvestmentPortfolio Performance (PARENT, CHILD)](#51112-im-us-12-view-investmentportfolio-performance-parent-child)
+    - [5.11.13 IM-US-13: View Rebalancing Adjustments (PARENT, CHILD)](#51113-im-us-13-view-rebalancing-adjustments-parent-child)
+  - [5.12 Goal Management (GM)](#512-goal-management-gm)
+    - [5.12.1 GM-US-01: Create a FinancialGoal (PARENT, CHILD)](#5121-gm-us-01-create-a-financialgoal-parent-child)
+    - [5.12.2 GM-US-02: List FinancialGoals (PARENT, CHILD)](#5122-gm-us-02-list-financialgoals-parent-child)
+    - [5.12.3 GM-US-03: Search FinancialGoals (PARENT, CHILD)](#5123-gm-us-03-search-financialgoals-parent-child)
+    - [5.12.4 GM-US-04: View a FinancialGoal (PARENT, CHILD)](#5124-gm-us-04-view-a-financialgoal-parent-child)
+    - [5.12.5 GM-US-05: Update a FinancialGoal (PARENT, CHILD)](#5125-gm-us-05-update-a-financialgoal-parent-child)
+    - [5.12.6 GM-US-06: Delete a FinancialGoal (PARENT, CHILD)](#5126-gm-us-06-delete-a-financialgoal-parent-child)
+    - [5.12.7 GM-US-07: Close a FinancialGoal (PARENT, CHILD)](#5127-gm-us-07-close-a-financialgoal-parent-child)
+    - [5.12.8 GM-US-08: Earmark a Resource for a FinancialGoal (PARENT, CHILD)](#5128-gm-us-08-earmark-a-resource-for-a-financialgoal-parent-child)
+    - [5.12.9 GM-US-09: Record a FinancialGoal Contribution or Withdrawal (PARENT, CHILD)](#5129-gm-us-09-record-a-financialgoal-contribution-or-withdrawal-parent-child)
   - [5.13 Financial Planning (FP)](#513-financial-planning-fp)
     - [5.13.1 FP-US-01: Create a FinancialPlan (PARENT, CHILD)](#5131-fp-us-01-create-a-financialplan-parent-child)
     - [5.13.2 FP-US-02: List FinancialPlans (PARENT, CHILD)](#5132-fp-us-02-list-financialplans-parent-child)
-    - [5.13.3 FP-US-03: View a FinancialPlan against Actual Results (PARENT, CHILD)](#5133-fp-us-03-view-a-financialplan-against-actual-results-parent-child)
-    - [5.13.4 FP-US-04: Update a FinancialPlan (PARENT, CHILD)](#5134-fp-us-04-update-a-financialplan-parent-child)
-    - [5.13.5 FP-US-05: Delete a FinancialPlan (PARENT, CHILD)](#5135-fp-us-05-delete-a-financialplan-parent-child)
-    - [5.13.6 FP-US-06: Project the Future Financial Position (PARENT, CHILD)](#5136-fp-us-06-project-the-future-financial-position-parent-child)
-    - [5.13.7 FP-US-07: Compare Financial Scenarios (PARENT, CHILD)](#5137-fp-us-07-compare-financial-scenarios-parent-child)
+    - [5.13.3 FP-US-03: Search FinancialPlans (PARENT, CHILD)](#5133-fp-us-03-search-financialplans-parent-child)
+    - [5.13.4 FP-US-04: View a FinancialPlan (PARENT, CHILD)](#5134-fp-us-04-view-a-financialplan-parent-child)
+    - [5.13.5 FP-US-05: Update a FinancialPlan (PARENT, CHILD)](#5135-fp-us-05-update-a-financialplan-parent-child)
+    - [5.13.6 FP-US-06: Delete a FinancialPlan (PARENT, CHILD)](#5136-fp-us-06-delete-a-financialplan-parent-child)
+    - [5.13.7 FP-US-07: Compare a FinancialPlan against Actual Results (PARENT, CHILD)](#5137-fp-us-07-compare-a-financialplan-against-actual-results-parent-child)
+    - [5.13.8 FP-US-08: Project the Future Financial Position (PARENT, CHILD)](#5138-fp-us-08-project-the-future-financial-position-parent-child)
+    - [5.13.9 FP-US-09: Compare Financial Scenarios (PARENT, CHILD)](#5139-fp-us-09-compare-financial-scenarios-parent-child)
   - [5.14 Notification Handling (NH)](#514-notification-handling-nh)
     - [5.14.1 NH-US-01: View the list of Notifications (PARENT, CHILD) [MVP]](#5141-nh-us-01-view-the-list-of-notifications-parent-child-mvp)
-    - [5.14.2 NH-US-02: View a Notification (PARENT, CHILD) [MVP]](#5142-nh-us-02-view-a-notification-parent-child-mvp)
-    - [5.14.3 NH-US-03: Mark a Notification as Read (PARENT, CHILD)](#5143-nh-us-03-mark-a-notification-as-read-parent-child)
-    - [5.14.4 NH-US-04: Mark a Notification as Unread (PARENT, CHILD)](#5144-nh-us-04-mark-a-notification-as-unread-parent-child)
-    - [5.14.5 NH-US-05: Dismiss a Notification (PARENT, CHILD)](#5145-nh-us-05-dismiss-a-notification-parent-child)
-    - [5.14.6 NH-US-06: Manage Notification Preferences (PARENT, CHILD)](#5146-nh-us-06-manage-notification-preferences-parent-child)
+    - [5.14.2 NH-US-02: Search Notifications (PARENT, CHILD)](#5142-nh-us-02-search-notifications-parent-child)
+    - [5.14.3 NH-US-03: View a Notification (PARENT, CHILD) [MVP]](#5143-nh-us-03-view-a-notification-parent-child-mvp)
+    - [5.14.4 NH-US-04: Dismiss a Notification (PARENT, CHILD)](#5144-nh-us-04-dismiss-a-notification-parent-child)
+    - [5.14.5 NH-US-05: Mark a Notification as Read (PARENT, CHILD)](#5145-nh-us-05-mark-a-notification-as-read-parent-child)
+    - [5.14.6 NH-US-06: Mark a Notification as Unread (PARENT, CHILD)](#5146-nh-us-06-mark-a-notification-as-unread-parent-child)
+    - [5.14.7 NH-US-07: Manage Notification Preferences (PARENT, CHILD)](#5147-nh-us-07-manage-notification-preferences-parent-child)
   - [5.15 Import and Export (IE)](#515-import-and-export-ie)
     - [5.15.1 IE-US-01: Import Financial Data from a File (PARENT, CHILD)](#5151-ie-us-01-import-financial-data-from-a-file-parent-child)
     - [5.15.2 IE-US-02: Review and Confirm an Import (PARENT, CHILD)](#5152-ie-us-02-review-and-confirm-an-import-parent-child)
@@ -165,21 +185,25 @@
     - [5.16.2 ADC-US-02: Capture a Transaction from Voice Input (PARENT, CHILD)](#5162-adc-us-02-capture-a-transaction-from-voice-input-parent-child)
     - [5.16.3 ADC-US-03: Capture a Transaction from a Receipt Image (PARENT, CHILD)](#5163-adc-us-03-capture-a-transaction-from-a-receipt-image-parent-child)
     - [5.16.4 ADC-US-04: Capture Transactions from a Financial Document (PARENT, CHILD)](#5164-adc-us-04-capture-transactions-from-a-financial-document-parent-child)
-    - [5.16.5 ADC-US-05: Review and Confirm a TransactionDraft (PARENT, CHILD)](#5165-adc-us-05-review-and-confirm-a-transactiondraft-parent-child)
-    - [5.16.6 ADC-US-06: Give Feedback on a Suggestion (PARENT, CHILD)](#5166-adc-us-06-give-feedback-on-a-suggestion-parent-child)
+    - [5.16.5 ADC-US-05: List Pending TransactionDrafts (PARENT, CHILD)](#5165-adc-us-05-list-pending-transactiondrafts-parent-child)
+    - [5.16.6 ADC-US-06: Review and Confirm a TransactionDraft (PARENT, CHILD)](#5166-adc-us-06-review-and-confirm-a-transactiondraft-parent-child)
+    - [5.16.7 ADC-US-07: Give Feedback on a Suggestion (PARENT, CHILD)](#5167-adc-us-07-give-feedback-on-a-suggestion-parent-child)
   - [5.17 Financial Insights (FI)](#517-financial-insights-fi)
-    - [5.17.1 FI-US-01: View My FinancialInsights (PARENT, CHILD)](#5171-fi-us-01-view-my-financialinsights-parent-child)
-    - [5.17.2 FI-US-02: View a FinancialInsight's Explanation (PARENT, CHILD)](#5172-fi-us-02-view-a-financialinsights-explanation-parent-child)
-    - [5.17.3 FI-US-03: Get Notified of a Proactive FinancialInsight (PARENT, CHILD)](#5173-fi-us-03-get-notified-of-a-proactive-financialinsight-parent-child)
+    - [5.17.1 FI-US-01: List My FinancialInsights (PARENT, CHILD)](#5171-fi-us-01-list-my-financialinsights-parent-child)
+    - [5.17.2 FI-US-02: Search FinancialInsights (PARENT, CHILD)](#5172-fi-us-02-search-financialinsights-parent-child)
+    - [5.17.3 FI-US-03: View a FinancialInsight's Explanation (PARENT, CHILD)](#5173-fi-us-03-view-a-financialinsights-explanation-parent-child)
     - [5.17.4 FI-US-04: Dismiss a FinancialInsight (PARENT, CHILD)](#5174-fi-us-04-dismiss-a-financialinsight-parent-child)
-    - [5.17.5 FI-US-05: Rate a FinancialInsight (PARENT, CHILD)](#5175-fi-us-05-rate-a-financialinsight-parent-child)
-    - [5.17.6 FI-US-06: View Family-wide FinancialInsights (PARENT)](#5176-fi-us-06-view-family-wide-financialinsights-parent)
+    - [5.17.5 FI-US-05: Get Notified of a Proactive FinancialInsight (PARENT, CHILD)](#5175-fi-us-05-get-notified-of-a-proactive-financialinsight-parent-child)
+    - [5.17.6 FI-US-06: Rate a FinancialInsight (PARENT, CHILD)](#5176-fi-us-06-rate-a-financialinsight-parent-child)
+    - [5.17.7 FI-US-07: View Family-wide FinancialInsights (PARENT)](#5177-fi-us-07-view-family-wide-financialinsights-parent)
   - [5.18 AI Financial Assistant (AFA)](#518-ai-financial-assistant-afa)
     - [5.18.1 AFA-US-01: Ask the AI Financial Assistant about My Finances (PARENT, CHILD)](#5181-afa-us-01-ask-the-ai-financial-assistant-about-my-finances-parent-child)
-    - [5.18.2 AFA-US-02: Evaluate a Scenario with the AI Financial Assistant (PARENT, CHILD)](#5182-afa-us-02-evaluate-a-scenario-with-the-ai-financial-assistant-parent-child)
-    - [5.18.3 AFA-US-03: Prepare a Financial Activity with the AI Financial Assistant (PARENT, CHILD)](#5183-afa-us-03-prepare-a-financial-activity-with-the-ai-financial-assistant-parent-child)
-    - [5.18.4 AFA-US-04: View My AssistantConversations (PARENT, CHILD)](#5184-afa-us-04-view-my-assistantconversations-parent-child)
+    - [5.18.2 AFA-US-02: List My AssistantConversations (PARENT, CHILD)](#5182-afa-us-02-list-my-assistantconversations-parent-child)
+    - [5.18.3 AFA-US-03: Search AssistantConversations (PARENT, CHILD)](#5183-afa-us-03-search-assistantconversations-parent-child)
+    - [5.18.4 AFA-US-04: View an AssistantConversation (PARENT, CHILD)](#5184-afa-us-04-view-an-assistantconversation-parent-child)
     - [5.18.5 AFA-US-05: Delete an AssistantConversation (PARENT, CHILD)](#5185-afa-us-05-delete-an-assistantconversation-parent-child)
+    - [5.18.6 AFA-US-06: Evaluate a Scenario with the AI Financial Assistant (PARENT, CHILD)](#5186-afa-us-06-evaluate-a-scenario-with-the-ai-financial-assistant-parent-child)
+    - [5.18.7 AFA-US-07: Prepare a Financial Activity with the AI Financial Assistant (PARENT, CHILD)](#5187-afa-us-07-prepare-a-financial-activity-with-the-ai-financial-assistant-parent-child)
   - [5.19 Financial Reporting (RPT)](#519-financial-reporting-rpt)
     - [5.19.1 RPT-US-01: View the Summary Report (PARENT, CHILD) [MVP]](#5191-rpt-us-01-view-the-summary-report-parent-child-mvp)
     - [5.19.2 RPT-US-02: View Income Report (PARENT, CHILD)](#5192-rpt-us-02-view-income-report-parent-child)
@@ -217,9 +241,14 @@
   - [7.5 Secret Management](#75-secret-management)
 - [8. Non-Functional Requirements (NFR)](#8-non-functional-requirements-nfr)
 - [9. Design Decisions and Tradeoffs (ADRs)](#9-design-decisions-and-tradeoffs-adrs)
-  - [9.1 Technology Stack Selection](#91-technology-stack-selection)
-  - [9.2 Authentication Mechanism Selection](#92-authentication-mechanism-selection)
-  - [9.3 AI Capability Approach Selection](#93-ai-capability-approach-selection)
+  - [9.1 Architecture Decisions](#91-architecture-decisions)
+    - [9.1.1 Technology Stack](#911-technology-stack)
+    - [9.1.2 Architecture Style](#912-architecture-style)
+    - [9.1.3 Multi-Tenancy Model](#913-multi-tenancy-model)
+    - [9.1.4 Authentication Mechanism Selection](#914-authentication-mechanism-selection)
+    - [9.1.5 AI Capability Approach Selection](#915-ai-capability-approach-selection)
+  - [9.2 Backend Decisions](#92-backend-decisions)
+  - [9.3 Frontend Decisions](#93-frontend-decisions)
 - [10. Product Metrics](#10-product-metrics)
   - [10.1 Purpose](#101-purpose)
   - [10.2 Metric Categories](#102-metric-categories)
@@ -249,7 +278,7 @@ The purpose of this document is to describe how the FFM product is designed to s
 This SDS describes the design of the FFM product as a whole, independent of a specific release: a multi-tenant service in which each Family is an independent Tenant and an Individual is a one-Member Family (SRS §1.2), including its AI capabilities (SRS §3.16–§3.18). The design is intended to evolve across multiple releases.
 Within this course, learners will implement an MVP subset of this design for learning purposes, while the SDS remains the reference design for future extensions.
 
-> **Redesign status:** §1, §5, and §9.3 reflect FFM (SRS). §2 Technical Domain Model, §4 Architecture Design, §6 API Design, and §10 Product Metrics still describe the PFM-era single-household design and are pending the FFM redesign.
+> **Redesign status:** §1, §5, and §9 reflect FFM (SRS). §2 Technical Domain Model, §4 Architecture Design, §6 API Design, and §10 Product Metrics still describe the PFM-era single-household design and are pending the FFM redesign.
 
 ### 1.3 Assumptions and Constraints
 
@@ -535,7 +564,7 @@ This section describes the core business concepts of the PFM domain and their re
 - **Relationship Type:** Aggregation (Reference)
 - **Cardinality:** 0..n (Holding) to 1..1 (Asset)
 - **Navigation:** Unidirectional (Holding → Asset)
-- **Implementation:** `Holding.asset_id` (Foreign Key ID only); deleting a Holding never affects the referenced Asset. Conversely, `assets` cannot be deleted while referenced by any `holdings` row (no `ON DELETE` clause on `holdings.asset_id` — defaults to `RESTRICT`; BR-18, AM-US-05)
+- **Implementation:** `Holding.asset_id` (Foreign Key ID only); deleting a Holding never affects the referenced Asset. Conversely, `assets` cannot be deleted while referenced by any `holdings` row (no `ON DELETE` clause on `holdings.asset_id` — defaults to `RESTRICT`; BR-18, AM-US-06)
 
 #### 2.3.10 Transaction – Category
 - **Relationship Type:** Aggregation (Reference)
@@ -593,7 +622,7 @@ This section describes the core business concepts of the PFM domain and their re
 | State | Meaning | Transitions to |
 |-------|---------|----------------|
 | OPEN | The Goal is actively tracked; Transactions may be linked to it and `current_progress_amount` keeps accruing (FG-US-01 → FG-US-04) | CLOSED |
-| CLOSED | The User has marked the Goal as done (FG-US-05); progress is frozen and no further Transactions may be linked to it. Terminal — SRS does not define a reopen flow | — |
+| CLOSED | The User has marked the Goal as done (FG-US-06); progress is frozen and no further Transactions may be linked to it. Terminal — SRS does not define a reopen flow | — |
 
 #### Notification State Transition Diagram
 
@@ -603,10 +632,10 @@ This section describes the core business concepts of the PFM domain and their re
 
 | State | Meaning | Transitions to |
 |-------|---------|----------------|
-| UNREAD | The Notification has been generated, or the User has explicitly flagged it for follow-up again (NH-US-04), with `is_read = false`; counts toward unread badges in NH-US-01 | READ |
-| READ | The User has viewed the Notification (NH-US-03/NH-US-02) or opened it, setting `is_read = true` | UNREAD (NH-US-04) |
+| UNREAD | The Notification has been generated, or the User has explicitly flagged it for follow-up again (NH-US-06), with `is_read = false`; counts toward unread badges in NH-US-01 | READ |
+| READ | The User has viewed the Notification (NH-US-05/NH-US-03) or opened it, setting `is_read = true` | UNREAD (NH-US-06) |
 
-> Dismissing a Notification (NH-US-05) is a separate, non-reversible delete operation — it removes the row entirely rather than transitioning to a further state, so it is not shown as a node on this diagram (same convention as User deletion, §2.4 above).
+> Dismissing a Notification (NH-US-04) is a separate, non-reversible delete operation — it removes the row entirely rather than transitioning to a further state, so it is not shown as a node on this diagram (same convention as User deletion, §2.4 above).
 
 ---
 
@@ -898,7 +927,7 @@ This section defines business rules and constraints derived from the domain mode
 | BR-16 | `users.is_active` `NOT NULL DEFAULT true`; login (SS-US-01, API-SS-01) rejects a User when `is_active = false` via Django's built-in `ModelBackend.user_can_authenticate()`, invoked transparently by `TokenObtainPairSerializer.validate()` — no custom service class, per AR-01/Simplicity Over Premature Scale |
 | BR-17 | Not a DB constraint — `UserService.delete_user` (UM-US-06) checks `is_active = false` before issuing the delete; deletion then relies on `ON DELETE CASCADE` FKs (`wallets.user_id`, `categories.user_id`, `financial_goals.user_id`, `investment_portfolios.user_id`, `notifications.user_id`) to remove all owned rows in one transaction (AR-05) |
 | *(no SRS BR yet)* | `categories.user_id`, `investment_portfolios.user_id`, and `notifications.user_id` are all `NOT NULL` FK → `users.id` ON DELETE CASCADE (mirrors BR-01/BR-09's treatment of `wallets`/`financial_goals`) — recommend adding a matching BR to SRS §2.4 if this becomes load-bearing beyond BR-17 |
-| BR-18 | `holdings.asset_id` is `NOT NULL` FK → `assets.id` with no `ON DELETE` clause (defaults to `RESTRICT`/`NO ACTION`) — the DB rejects deleting a referenced Asset; `AssetService.delete_asset` (AM-US-05) checks for referencing Holdings first and raises a clear business error rather than surfacing the raw FK violation |
+| BR-18 | `holdings.asset_id` is `NOT NULL` FK → `assets.id` with no `ON DELETE` clause (defaults to `RESTRICT`/`NO ACTION`) — the DB rejects deleting a referenced Asset; `AssetService.delete_asset` (AM-US-06) checks for referencing Holdings first and raises a clear business error rather than surfacing the raw FK violation |
 | *(no SRS BR yet)* | Partial unique index on `wallets (user_id) WHERE is_default = true` — at most one default Wallet per User; recommend adding a matching BR to SRS §2.4 if this becomes load-bearing |
 | *(no SRS BR yet)* | `user_roles` composite PK `(user_id, role_id)` prevents duplicate Role assignment; every User row MUST have at least one linked Role, enforced in `users.services.create_user` at account creation (UM-US-01) |
 
@@ -1025,43 +1054,70 @@ This chapter provides build-ready design details per Feature and User Story, ali
 
 *(Details to be defined)*
 
-#### 5.2.2 UM-US-02: Verify My Email Address (Visitor) [MVP]
+#### 5.2.2 UM-US-02: List Users (ADMIN)
 
 *(Details to be defined)*
 
-#### 5.2.3 UM-US-03: View My Profile (ADMIN, PARENT, CHILD)
+#### 5.2.3 UM-US-03: Search Users (ADMIN)
 
 *(Details to be defined)*
 
-#### 5.2.4 UM-US-04: Update My Profile (ADMIN, PARENT, CHILD)
+#### 5.2.4 UM-US-04: View My Profile (ADMIN, PARENT, CHILD)
+
+*(Details to be defined)*
+
+#### 5.2.5 UM-US-05: Update My Profile (ADMIN, PARENT, CHILD)
+
+*(Details to be defined)*
+
+#### 5.2.6 UM-US-06: Verify My Email Address (Visitor) [MVP]
+
+*(Details to be defined)*
+
+#### 5.2.7 UM-US-07: Change My Password (ADMIN, PARENT, CHILD)
 
 *(Details to be defined)*
 
 ### 5.3 Family Management (FM)
 
-> The ADMIN stories (FM-US-04..08) act on a Family's operational information only — never on its financial data (SRS BR-24).
+> The ADMIN stories (FM-US-01, FM-US-02, FM-US-04, FM-US-06, FM-US-08, FM-US-09) act on a Family's operational information only — never on its financial data (SRS BR-24).
 
-#### 5.3.1 FM-US-01: View My Family (PARENT, CHILD)
-
-*(Details to be defined)*
-
-#### 5.3.2 FM-US-02: Update the Family Settings (PARENT)
+#### 5.3.1 FM-US-01: List Families (ADMIN)
 
 *(Details to be defined)*
 
-#### 5.3.3 FM-US-03: Maintain Exchange Rates (PARENT)
+#### 5.3.2 FM-US-02: Search Families (ADMIN)
 
 *(Details to be defined)*
 
-#### 5.3.4 FM-US-04: List Families (ADMIN)
+#### 5.3.3 FM-US-03: View My Family (PARENT, CHILD)
 
 *(Details to be defined)*
 
-#### 5.3.5 FM-US-05: View a Family (ADMIN)
+#### 5.3.4 FM-US-04: View a Family (ADMIN)
 
 *(Details to be defined)*
 
-#### 5.3.6 FM-US-06: Suspend a Family (ADMIN)
+#### 5.3.5 FM-US-05: Update the Family Settings (PARENT)
+
+*(Details to be defined)*
+
+#### 5.3.6 FM-US-06: Close a Family (ADMIN)
+
+**Goal:** Allow an ADMIN to permanently delete a customer Family that is already suspended (BR-17); cascades to everything the Family composes (Members, Users, Invitations, Wallets with Transactions/RecurringTransactions, Categories, Budgets, Assets, Liabilities, InvestmentPortfolios with Investments, FinancialGoals, FinancialPlans, DataImports, Notifications) in one transaction (AR-05).
+
+**Error Responses**
+- `403` (caller lacks ADMIN role)
+- `404` Family not found
+- `409` — Family is still active (must be suspended first, BR-17)
+
+*(Remaining details to be defined)*
+
+#### 5.3.7 FM-US-07: Maintain Exchange Rates (PARENT)
+
+*(Details to be defined)*
+
+#### 5.3.8 FM-US-08: Suspend a Family (ADMIN)
 
 **Goal:** Allow an ADMIN to set a customer Family's operational status to suspended so none of its Users can authenticate, without touching any of its data (BR-16).
 
@@ -1074,20 +1130,9 @@ This chapter provides build-ready design details per Feature and User Story, ali
 
 *(Remaining details to be defined)*
 
-#### 5.3.7 FM-US-07: Reactivate a Family (ADMIN)
+#### 5.3.9 FM-US-09: Reactivate a Family (ADMIN)
 
 *(Details to be defined)*
-
-#### 5.3.8 FM-US-08: Close a Family (ADMIN)
-
-**Goal:** Allow an ADMIN to permanently delete a customer Family that is already suspended (BR-17); cascades to everything the Family composes (Members, Users, Invitations, Wallets with Transactions/RecurringTransactions, Categories, Budgets, Assets, Liabilities, InvestmentPortfolios with Investments, FinancialGoals, FinancialPlans, DataImports, Notifications) in one transaction (AR-05).
-
-**Error Responses**
-- `403` (caller lacks ADMIN role)
-- `404` Family not found
-- `409` — Family is still active (must be suspended first, BR-17)
-
-*(Remaining details to be defined)*
 
 ### 5.4 Member Management (MM)
 
@@ -1095,15 +1140,15 @@ This chapter provides build-ready design details per Feature and User Story, ali
 
 *(Details to be defined)*
 
-#### 5.4.2 MM-US-02: Accept an Invitation (Visitor)
+#### 5.4.2 MM-US-02: List Members and Pending Invitations (PARENT)
 
 *(Details to be defined)*
 
-#### 5.4.3 MM-US-03: List Members and Pending Invitations (PARENT)
+#### 5.4.3 MM-US-03: Search Members (PARENT)
 
 *(Details to be defined)*
 
-#### 5.4.4 MM-US-04: Cancel a Pending Invitation (PARENT)
+#### 5.4.4 MM-US-04: View a Member (PARENT)
 
 *(Details to be defined)*
 
@@ -1112,6 +1157,14 @@ This chapter provides build-ready design details per Feature and User Story, ali
 *(Details to be defined)*
 
 #### 5.4.6 MM-US-06: Remove a Member (PARENT)
+
+*(Details to be defined)*
+
+#### 5.4.7 MM-US-07: Cancel a Pending Invitation (PARENT)
+
+*(Details to be defined)*
+
+#### 5.4.8 MM-US-08: Accept an Invitation (Visitor)
 
 *(Details to be defined)*
 
@@ -1125,15 +1178,15 @@ This chapter provides build-ready design details per Feature and User Story, ali
 
 *(Details to be defined)*
 
-#### 5.5.3 WM-US-03: View a Wallet (PARENT, CHILD) [MVP]
+#### 5.5.3 WM-US-03: Search Wallets (PARENT, CHILD)
 
 *(Details to be defined)*
 
-#### 5.5.4 WM-US-04: Update a Wallet (PARENT, CHILD)
+#### 5.5.4 WM-US-04: View a Wallet (PARENT, CHILD) [MVP]
 
 *(Details to be defined)*
 
-#### 5.5.5 WM-US-05: Set a Wallet as default (PARENT, CHILD)
+#### 5.5.5 WM-US-05: Update a Wallet (PARENT, CHILD)
 
 *(Details to be defined)*
 
@@ -1147,6 +1200,10 @@ This chapter provides build-ready design details per Feature and User Story, ali
 
 *(Remaining details to be defined)*
 
+#### 5.5.7 WM-US-07: Set a Wallet as default (PARENT, CHILD)
+
+*(Details to be defined)*
+
 ### 5.6 Category Management (CM)
 
 #### 5.6.1 CM-US-01: Create a Category (PARENT) [MVP]
@@ -1157,15 +1214,19 @@ This chapter provides build-ready design details per Feature and User Story, ali
 
 *(Details to be defined)*
 
-#### 5.6.3 CM-US-03: View a Category (PARENT, CHILD)
+#### 5.6.3 CM-US-03: Search Categories (PARENT, CHILD)
 
 *(Details to be defined)*
 
-#### 5.6.4 CM-US-04: Update a Category (PARENT)
+#### 5.6.4 CM-US-04: View a Category (PARENT, CHILD)
 
 *(Details to be defined)*
 
-#### 5.6.5 CM-US-05: Delete a Category (PARENT)
+#### 5.6.5 CM-US-05: Update a Category (PARENT)
+
+*(Details to be defined)*
+
+#### 5.6.6 CM-US-06: Delete a Category (PARENT)
 
 *(Details to be defined)*
 
@@ -1212,19 +1273,7 @@ This chapter provides build-ready design details per Feature and User Story, ali
 
 *(Details to be defined)*
 
-#### 5.7.3 TM-US-03: View a Transaction (PARENT, CHILD) [MVP]
-
-*(Details to be defined)*
-
-#### 5.7.4 TM-US-04: Update a Transaction (PARENT, CHILD)
-
-*(Details to be defined)*
-
-#### 5.7.5 TM-US-05: Delete a Transaction (PARENT, CHILD)
-
-*(Details to be defined)*
-
-#### 5.7.6 TM-US-06: Filter Transactions by Wallet, Category, Type, or Date Range (PARENT, CHILD)
+#### 5.7.3 TM-US-03: Search Transactions by Wallet, Category, Type, or Date Range (PARENT, CHILD)
 
 **Goal:** Allow a User to narrow the Transaction list (GET /transactions) via query parameters, scoped to the Wallets/Categories of their Family they are permitted to see (BR-25).
 
@@ -1233,19 +1282,39 @@ This chapter provides build-ready design details per Feature and User Story, ali
 
 *(Remaining details to be defined)*
 
-#### 5.7.7 TM-US-07: Transfer Money Between Wallets (PARENT, CHILD)
+#### 5.7.4 TM-US-04: View a Transaction (PARENT, CHILD) [MVP]
 
 *(Details to be defined)*
 
-#### 5.7.8 TM-US-08: Create a RecurringTransaction (PARENT, CHILD)
+#### 5.7.5 TM-US-05: Update a Transaction (PARENT, CHILD)
 
 *(Details to be defined)*
 
-#### 5.7.9 TM-US-09: Stop a RecurringTransaction (PARENT, CHILD)
+#### 5.7.6 TM-US-06: Delete a Transaction (PARENT, CHILD)
 
 *(Details to be defined)*
 
-#### 5.7.10 TM-US-10: View a Transaction's Change History (PARENT, CHILD)
+#### 5.7.7 TM-US-07: Create a RecurringTransaction (PARENT, CHILD)
+
+*(Details to be defined)*
+
+#### 5.7.8 TM-US-08: List RecurringTransactions (PARENT, CHILD)
+
+*(Details to be defined)*
+
+#### 5.7.9 TM-US-09: Update a RecurringTransaction (PARENT, CHILD)
+
+*(Details to be defined)*
+
+#### 5.7.10 TM-US-10: Delete a RecurringTransaction (PARENT, CHILD)
+
+*(Details to be defined)*
+
+#### 5.7.11 TM-US-11: Transfer Money Between Wallets (PARENT, CHILD)
+
+*(Details to be defined)*
+
+#### 5.7.12 TM-US-12: View a Transaction's Change History (PARENT, CHILD)
 
 *(Details to be defined)*
 
@@ -1259,19 +1328,23 @@ This chapter provides build-ready design details per Feature and User Story, ali
 
 *(Details to be defined)*
 
-#### 5.8.3 BM-US-03: View a Budget (PARENT, CHILD) [MVP]
+#### 5.8.3 BM-US-03: Search Budgets (PARENT, CHILD)
 
 *(Details to be defined)*
 
-#### 5.8.4 BM-US-04: Update a Budget (PARENT, CHILD)
+#### 5.8.4 BM-US-04: View a Budget (PARENT, CHILD) [MVP]
 
 *(Details to be defined)*
 
-#### 5.8.5 BM-US-05: Delete a Budget (PARENT, CHILD)
+#### 5.8.5 BM-US-05: Update a Budget (PARENT, CHILD)
 
 *(Details to be defined)*
 
-#### 5.8.6 BM-US-06: View Family Budget Performance (PARENT)
+#### 5.8.6 BM-US-06: Delete a Budget (PARENT, CHILD)
+
+*(Details to be defined)*
+
+#### 5.8.7 BM-US-07: View Family Budget Performance (PARENT)
 
 *(Details to be defined)*
 
@@ -1285,19 +1358,27 @@ This chapter provides build-ready design details per Feature and User Story, ali
 
 *(Details to be defined)*
 
-#### 5.9.3 AM-US-03: View an Asset (PARENT, CHILD)
+#### 5.9.3 AM-US-03: Search Assets (PARENT, CHILD)
 
 *(Details to be defined)*
 
-#### 5.9.4 AM-US-04: Update an Asset's Valuation (PARENT, CHILD)
+#### 5.9.4 AM-US-04: View an Asset (PARENT, CHILD)
 
 *(Details to be defined)*
 
-#### 5.9.5 AM-US-05: Delete an Asset (PARENT, CHILD)
+#### 5.9.5 AM-US-05: Update an Asset (PARENT, CHILD)
 
 *(Details to be defined)*
 
-#### 5.9.6 AM-US-06: Record an Asset Acquisition or Disposal (PARENT, CHILD)
+#### 5.9.6 AM-US-06: Delete an Asset (PARENT, CHILD)
+
+*(Details to be defined)*
+
+#### 5.9.7 AM-US-07: Update an Asset's Valuation (PARENT, CHILD)
+
+*(Details to be defined)*
+
+#### 5.9.8 AM-US-08: Record an Asset Acquisition or Disposal (PARENT, CHILD)
 
 *(Details to be defined)*
 
@@ -1311,15 +1392,15 @@ This chapter provides build-ready design details per Feature and User Story, ali
 
 *(Details to be defined)*
 
-#### 5.10.3 LM-US-03: View a Liability (PARENT, CHILD)
+#### 5.10.3 LM-US-03: Search Liabilities (PARENT, CHILD)
 
 *(Details to be defined)*
 
-#### 5.10.4 LM-US-04: Update a Liability (PARENT, CHILD)
+#### 5.10.4 LM-US-04: View a Liability (PARENT, CHILD)
 
 *(Details to be defined)*
 
-#### 5.10.5 LM-US-05: Record a Liability Activity (PARENT, CHILD)
+#### 5.10.5 LM-US-05: Update a Liability (PARENT, CHILD)
 
 *(Details to be defined)*
 
@@ -1327,85 +1408,101 @@ This chapter provides build-ready design details per Feature and User Story, ali
 
 *(Details to be defined)*
 
-### 5.11 InvestmentPortfolio (IP)
-
-#### 5.11.1 IP-US-01: Create an InvestmentPortfolio (PARENT, CHILD)
+#### 5.10.7 LM-US-07: Record a Liability Activity (PARENT, CHILD)
 
 *(Details to be defined)*
 
-#### 5.11.2 IP-US-02: List InvestmentPortfolios (PARENT, CHILD)
+### 5.11 Investment Management (IM)
+
+#### 5.11.1 IM-US-01: Create an InvestmentPortfolio (PARENT, CHILD)
 
 *(Details to be defined)*
 
-#### 5.11.3 IP-US-03: View an InvestmentPortfolio (PARENT, CHILD)
+#### 5.11.2 IM-US-02: List InvestmentPortfolios (PARENT, CHILD)
 
 *(Details to be defined)*
 
-#### 5.11.4 IP-US-04: Update the InvestmentPortfolio Settings (PARENT, CHILD)
+#### 5.11.3 IM-US-03: View an InvestmentPortfolio (PARENT, CHILD)
 
 *(Details to be defined)*
 
-#### 5.11.5 IP-US-05: Delete an InvestmentPortfolio (PARENT, CHILD)
+#### 5.11.4 IM-US-04: Update the InvestmentPortfolio Settings (PARENT, CHILD)
 
 *(Details to be defined)*
 
-#### 5.11.6 IP-US-06: Add an Investment (PARENT, CHILD)
+#### 5.11.5 IM-US-05: Delete an InvestmentPortfolio (PARENT, CHILD)
 
 *(Details to be defined)*
 
-#### 5.11.7 IP-US-07: Update an Investment (PARENT, CHILD)
+#### 5.11.6 IM-US-06: Add an Investment (PARENT, CHILD)
 
 *(Details to be defined)*
 
-#### 5.11.8 IP-US-08: Delete an Investment (PARENT, CHILD)
+#### 5.11.7 IM-US-07: Search Investments (PARENT, CHILD)
 
 *(Details to be defined)*
 
-#### 5.11.9 IP-US-09: Record an Investment Activity (PARENT, CHILD)
+#### 5.11.8 IM-US-08: View an Investment (PARENT, CHILD)
 
 *(Details to be defined)*
 
-#### 5.11.10 IP-US-10: View InvestmentPortfolio Performance (PARENT, CHILD)
+#### 5.11.9 IM-US-09: Update an Investment (PARENT, CHILD)
 
 *(Details to be defined)*
 
-#### 5.11.11 IP-US-11: View Rebalancing Adjustments (PARENT, CHILD)
+#### 5.11.10 IM-US-10: Delete an Investment (PARENT, CHILD)
 
 *(Details to be defined)*
 
-### 5.12 FinancialGoal (FG)
-
-#### 5.12.1 FG-US-01: Create a FinancialGoal (PARENT, CHILD)
+#### 5.11.11 IM-US-11: Record an Investment Activity (PARENT, CHILD)
 
 *(Details to be defined)*
 
-#### 5.12.2 FG-US-02: List FinancialGoals (PARENT, CHILD)
+#### 5.11.12 IM-US-12: View InvestmentPortfolio Performance (PARENT, CHILD)
 
 *(Details to be defined)*
 
-#### 5.12.3 FG-US-03: View a FinancialGoal (PARENT, CHILD)
+#### 5.11.13 IM-US-13: View Rebalancing Adjustments (PARENT, CHILD)
 
 *(Details to be defined)*
 
-#### 5.12.4 FG-US-04: Update a FinancialGoal (PARENT, CHILD)
+### 5.12 Goal Management (GM)
+
+#### 5.12.1 GM-US-01: Create a FinancialGoal (PARENT, CHILD)
 
 *(Details to be defined)*
 
-#### 5.12.5 FG-US-05: Close a FinancialGoal (PARENT, CHILD)
+#### 5.12.2 GM-US-02: List FinancialGoals (PARENT, CHILD)
 
 *(Details to be defined)*
 
-#### 5.12.6 FG-US-06: Delete a FinancialGoal (PARENT, CHILD)
+#### 5.12.3 GM-US-03: Search FinancialGoals (PARENT, CHILD)
+
+*(Details to be defined)*
+
+#### 5.12.4 GM-US-04: View a FinancialGoal (PARENT, CHILD)
+
+*(Details to be defined)*
+
+#### 5.12.5 GM-US-05: Update a FinancialGoal (PARENT, CHILD)
+
+*(Details to be defined)*
+
+#### 5.12.6 GM-US-06: Delete a FinancialGoal (PARENT, CHILD)
 
 **Goal:** Allow a User to delete a FinancialGoal they manage; linked Transactions are unlinked, not deleted (`transactions.financial_goal_id` ON DELETE SET NULL), and its earmarked allocations are released (BR-14).
 
 *(Remaining details to be defined)*
 
-#### 5.12.7 FG-US-07: Earmark a Resource for a FinancialGoal (PARENT, CHILD)
+#### 5.12.7 GM-US-07: Close a FinancialGoal (PARENT, CHILD)
 
 *(Details to be defined)*
 
-#### 5.12.8 FG-US-08: Record a FinancialGoal Contribution or Withdrawal (PARENT, CHILD)
+#### 5.12.8 GM-US-08: Earmark a Resource for a FinancialGoal (PARENT, CHILD)
+
+*(Details to be defined)*
+
+#### 5.12.9 GM-US-09: Record a FinancialGoal Contribution or Withdrawal (PARENT, CHILD)
 
 *(Details to be defined)*
 
@@ -1419,23 +1516,31 @@ This chapter provides build-ready design details per Feature and User Story, ali
 
 *(Details to be defined)*
 
-#### 5.13.3 FP-US-03: View a FinancialPlan against Actual Results (PARENT, CHILD)
+#### 5.13.3 FP-US-03: Search FinancialPlans (PARENT, CHILD)
 
 *(Details to be defined)*
 
-#### 5.13.4 FP-US-04: Update a FinancialPlan (PARENT, CHILD)
+#### 5.13.4 FP-US-04: View a FinancialPlan (PARENT, CHILD)
 
 *(Details to be defined)*
 
-#### 5.13.5 FP-US-05: Delete a FinancialPlan (PARENT, CHILD)
+#### 5.13.5 FP-US-05: Update a FinancialPlan (PARENT, CHILD)
 
 *(Details to be defined)*
 
-#### 5.13.6 FP-US-06: Project the Future Financial Position (PARENT, CHILD)
+#### 5.13.6 FP-US-06: Delete a FinancialPlan (PARENT, CHILD)
 
 *(Details to be defined)*
 
-#### 5.13.7 FP-US-07: Compare Financial Scenarios (PARENT, CHILD)
+#### 5.13.7 FP-US-07: Compare a FinancialPlan against Actual Results (PARENT, CHILD)
+
+*(Details to be defined)*
+
+#### 5.13.8 FP-US-08: Project the Future Financial Position (PARENT, CHILD)
+
+*(Details to be defined)*
+
+#### 5.13.9 FP-US-09: Compare Financial Scenarios (PARENT, CHILD)
 
 *(Details to be defined)*
 
@@ -1445,27 +1550,31 @@ This chapter provides build-ready design details per Feature and User Story, ali
 
 *(Details to be defined)*
 
-#### 5.14.2 NH-US-02: View a Notification (PARENT, CHILD) [MVP]
+#### 5.14.2 NH-US-02: Search Notifications (PARENT, CHILD)
 
 *(Details to be defined)*
 
-#### 5.14.3 NH-US-03: Mark a Notification as Read (PARENT, CHILD)
+#### 5.14.3 NH-US-03: View a Notification (PARENT, CHILD) [MVP]
 
 *(Details to be defined)*
 
-#### 5.14.4 NH-US-04: Mark a Notification as Unread (PARENT, CHILD)
-
-**Goal:** Allow a User to set `notifications.is_read = false` on a previously-read Notification (reverse of NH-US-03); see the now-bidirectional Notification STD (§2.4).
-
-*(Remaining details to be defined)*
-
-#### 5.14.5 NH-US-05: Dismiss a Notification (PARENT, CHILD)
+#### 5.14.4 NH-US-04: Dismiss a Notification (PARENT, CHILD)
 
 **Goal:** Allow a User to permanently delete a Notification row they no longer want to see. Not a state transition — see §2.4 note under the Notification STD.
 
 *(Remaining details to be defined)*
 
-#### 5.14.6 NH-US-06: Manage Notification Preferences (PARENT, CHILD)
+#### 5.14.5 NH-US-05: Mark a Notification as Read (PARENT, CHILD)
+
+*(Details to be defined)*
+
+#### 5.14.6 NH-US-06: Mark a Notification as Unread (PARENT, CHILD)
+
+**Goal:** Allow a User to set `notifications.is_read = false` on a previously-read Notification (reverse of NH-US-05); see the now-bidirectional Notification STD (§2.4).
+
+*(Remaining details to be defined)*
+
+#### 5.14.7 NH-US-07: Manage Notification Preferences (PARENT, CHILD)
 
 *(Details to be defined)*
 
@@ -1505,25 +1614,29 @@ This chapter provides build-ready design details per Feature and User Story, ali
 
 *(Details to be defined)*
 
-#### 5.16.5 ADC-US-05: Review and Confirm a TransactionDraft (PARENT, CHILD)
+#### 5.16.5 ADC-US-05: List Pending TransactionDrafts (PARENT, CHILD)
 
 *(Details to be defined)*
 
-#### 5.16.6 ADC-US-06: Give Feedback on a Suggestion (PARENT, CHILD)
+#### 5.16.6 ADC-US-06: Review and Confirm a TransactionDraft (PARENT, CHILD)
+
+*(Details to be defined)*
+
+#### 5.16.7 ADC-US-07: Give Feedback on a Suggestion (PARENT, CHILD)
 
 *(Details to be defined)*
 
 ### 5.17 Financial Insights (FI)
 
-#### 5.17.1 FI-US-01: View My FinancialInsights (PARENT, CHILD)
+#### 5.17.1 FI-US-01: List My FinancialInsights (PARENT, CHILD)
 
 *(Details to be defined)*
 
-#### 5.17.2 FI-US-02: View a FinancialInsight's Explanation (PARENT, CHILD)
+#### 5.17.2 FI-US-02: Search FinancialInsights (PARENT, CHILD)
 
 *(Details to be defined)*
 
-#### 5.17.3 FI-US-03: Get Notified of a Proactive FinancialInsight (PARENT, CHILD)
+#### 5.17.3 FI-US-03: View a FinancialInsight's Explanation (PARENT, CHILD)
 
 *(Details to be defined)*
 
@@ -1531,11 +1644,15 @@ This chapter provides build-ready design details per Feature and User Story, ali
 
 *(Details to be defined)*
 
-#### 5.17.5 FI-US-05: Rate a FinancialInsight (PARENT, CHILD)
+#### 5.17.5 FI-US-05: Get Notified of a Proactive FinancialInsight (PARENT, CHILD)
 
 *(Details to be defined)*
 
-#### 5.17.6 FI-US-06: View Family-wide FinancialInsights (PARENT)
+#### 5.17.6 FI-US-06: Rate a FinancialInsight (PARENT, CHILD)
+
+*(Details to be defined)*
+
+#### 5.17.7 FI-US-07: View Family-wide FinancialInsights (PARENT)
 
 *(Details to be defined)*
 
@@ -1545,19 +1662,27 @@ This chapter provides build-ready design details per Feature and User Story, ali
 
 *(Details to be defined)*
 
-#### 5.18.2 AFA-US-02: Evaluate a Scenario with the AI Financial Assistant (PARENT, CHILD)
+#### 5.18.2 AFA-US-02: List My AssistantConversations (PARENT, CHILD)
 
 *(Details to be defined)*
 
-#### 5.18.3 AFA-US-03: Prepare a Financial Activity with the AI Financial Assistant (PARENT, CHILD)
+#### 5.18.3 AFA-US-03: Search AssistantConversations (PARENT, CHILD)
 
 *(Details to be defined)*
 
-#### 5.18.4 AFA-US-04: View My AssistantConversations (PARENT, CHILD)
+#### 5.18.4 AFA-US-04: View an AssistantConversation (PARENT, CHILD)
 
 *(Details to be defined)*
 
 #### 5.18.5 AFA-US-05: Delete an AssistantConversation (PARENT, CHILD)
+
+*(Details to be defined)*
+
+#### 5.18.6 AFA-US-06: Evaluate a Scenario with the AI Financial Assistant (PARENT, CHILD)
+
+*(Details to be defined)*
+
+#### 5.18.7 AFA-US-07: Prepare a Financial Activity with the AI Financial Assistant (PARENT, CHILD)
 
 *(Details to be defined)*
 
@@ -1618,7 +1743,7 @@ This chapter provides build-ready design details per Feature and User Story, ali
 
 #### 5.20.3 DB-US-03: Navigate from a Dashboard Summary to its Detail Screen (PARENT, CHILD)
 
-**Goal:** Pure client-side navigation from a Dashboard summary card to the corresponding Wallet (WM-US-03) or Budget (BM-US-03) detail screen — no new API, reuses existing detail endpoints.
+**Goal:** Pure client-side navigation from a Dashboard summary card to the corresponding Wallet (WM-US-04) or Budget (BM-US-04) detail screen — no new API, reuses existing detail endpoints.
 
 *(Remaining details to be defined)*
 
@@ -1788,18 +1913,85 @@ Users can only access data they own (e.g., Wallet, Transaction, Category).
 
 ## 9. Design Decisions and Tradeoffs (ADRs)
 
-- Monolith chosen for early simplicity and clarity.
-- Design allows future evolution without rewriting fundamentals.
+Design decisions are grouped into three categories: **Architecture Decisions** (cross-cutting choices that shape the whole system), **Backend Decisions**, and **Frontend Decisions**. Each decision records its options, their pros and cons, the decision, its rationale, and how its risks are mitigated.
 
-### 9.1 Technology Stack Selection
+### 9.1 Architecture Decisions
+
+#### 9.1.1 Technology Stack
+
+**Status:** Accepted — matches the approved stack in [constitution.md § Technology Stack](.specify/memory/constitution.md) and the code already in the repository.
+
+**Context:** FFM is a multi-tenant web service for Families (SRS §1.2) with a REST API, a browser front end, and AI capabilities (SRS §3.16–§3.18). It is built incrementally by a small team in a course setting, so the stack must be productive, well documented, and easy to learn, while able to grow from a home-LAN MVP into an internet-hosted service (SRS §1.3.1).
+
+**Options — Backend**
+
+| Option | Pros | Cons |
+|--------|------|------|
+| **A. Python · Django · Django REST Framework** | Batteries included: ORM, migrations, admin, auth, and validation in one framework; DRF serializers and permissions map directly to SDS §6 DTOs and access rules; very large ecosystem and documentation; Python is the main language of the AI/ML ecosystem (Classic AI libraries and GenAI SDKs), which suits SRS §3.16–§3.18 | Synchronous by default — long AI calls need background jobs or async views; heavier than micro-frameworks; conventions must be learned |
+| B. Python · FastAPI · SQLAlchemy | Async-first and fast; automatic OpenAPI documentation; same AI ecosystem as A | Assemble-it-yourself: migrations, admin, auth, and permissions are separate libraries to choose and wire; more design decisions for a small team |
+| C. Java · Spring Boot | Mature, strongly typed, excellent for large enterprise systems | Verbose and slower to iterate; heavier runtime; weaker fit with Python-centric AI tooling |
+| D. TypeScript · Node.js · NestJS | One language across front end and back end; good async I/O | ORM and migration ecosystem less mature than Django's; AI/ML ecosystem thinner than Python's |
+
+**Options — Frontend**
+
+| Option | Pros | Cons |
+|--------|------|------|
+| **A. Next.js · React · TypeScript · Tailwind CSS** | Most widely used React framework; file-based routing, server rendering, and built-in optimizations; TypeScript catches contract errors early; Tailwind gives consistent styling without a component library | Server vs client component model adds learning curve; frequent major releases |
+| B. React SPA (Vite) · TypeScript | Simple mental model, fast dev server, no server runtime | Routing, data loading, and rendering strategy must be assembled by hand; no server rendering |
+| C. Angular | Complete opinionated framework with DI, forms, and routing | Steeper learning curve; heavier; smaller share of new projects |
+
+**Options — Database**
+
+| Option | Pros | Cons |
+|--------|------|------|
+| **A. SQLite for the MVP → PostgreSQL before internet deployment** | Zero setup for development and the home-LAN MVP; Django ORM makes the switch a configuration change | SQLite allows one writer at a time and has no network access — unsuitable for a multi-tenant internet service; switch must be planned |
+| B. PostgreSQL from day one | Production-grade concurrency, transactions, JSON, and row-level security (useful for Tenant isolation) from the start | Extra setup for every developer and the home-LAN host during the MVP |
+| C. MySQL | Widely hosted and well known | Fewer advanced features than PostgreSQL; no advantage over A or B here |
+| D. MongoDB | Flexible documents | Financial data is relational and needs multi-row transactions (AR-05); weaker fit with Django ORM |
+
+**Decision:**
+
+| Layer | Choice |
+|-------|--------|
+| Backend | Python 3.12 · Django 6 · Django REST Framework · SimpleJWT (authentication detail in §9.1.4) |
+| Frontend | Node.js · Next.js 16 · React 19 · TypeScript 5 · Tailwind CSS v4 |
+| Database | SQLite for the MVP and home-LAN environment → PostgreSQL before the first internet deployment |
+| AI | External AI service (SRS §8.1); approach per capability in §9.1.5 |
+
+**Rationale:**
+- Django + DRF gives the most built-in capability per line of code — ORM, migrations, admin, permissions, and validation — which fits a small team delivering many CRUD-heavy Features (SRS §7) and the layered rules of the constitution (AR-01..05).
+- Python keeps the backend in the same language as the AI tooling needed for SRS §3.16–§3.18, so AI services can live inside the backend rather than in a separate stack.
+- Next.js + TypeScript is the mainstream choice for React applications, with strong documentation and typing that keeps the front end aligned with the API contract (SDS §6).
+- SQLite keeps the MVP setup trivial; the Django ORM keeps the later move to PostgreSQL low-risk.
+- The stack is already approved and in use, so choosing it avoids rework.
+
+**Mitigation:**
+
+| Risk | Mitigation |
+|------|------------|
+| SQLite cannot serve a concurrent, internet-facing, multi-tenant service | Use only the Django ORM (no SQLite-specific SQL); migrate to PostgreSQL before the first internet deployment and run the test suite against PostgreSQL from then on |
+| Long-running AI calls block synchronous Django request handling | Run AI work (extraction, insight generation) as background jobs and stream Assistant answers; record the mechanism as a Backend Decision (§9.2) |
+| Two languages (Python and TypeScript) can let the API contract drift | Treat SDS §6 (API Index, DTO Registry) as the contract; consider generating an OpenAPI schema from DRF — a new dependency needs approval per the constitution |
+| Frequent major releases of Next.js / React / Django | Pin versions as listed in the constitution; upgrade only with explicit approval and a full regression run |
+| No containerization yet, so environments can diverge once the service leaves the home LAN | Decide the deployment and packaging approach (e.g. container images) before the first internet deployment, as a separate Architecture Decision |
+
+#### 9.1.2 Architecture Style
+
+**Status:** Accepted
+
+**Decision:** A modular monolith — one Django backend with one app per domain entity (constitution § Layered Architecture) and one Next.js front end — serving all Families from a single deployment.
+
+**Rationale:** Chosen for early simplicity and clarity; the module-per-entity structure allows later evolution (e.g. extracting AI processing into a separate service) without rewriting fundamentals.
+
+#### 9.1.3 Multi-Tenancy Model
+
+*(To be defined — how Tenant isolation (SRS BR-24) is enforced: e.g. a `family_id` on every Tenant-owned table with queryset scoping, PostgreSQL row-level security, or schema-per-Tenant.)*
+
+#### 9.1.4 Authentication Mechanism Selection
 
 *(To be defined)*
 
-### 9.2 Authentication Mechanism Selection
-
-*(To be defined)*
-
-### 9.3 AI Capability Approach Selection
+#### 9.1.5 AI Capability Approach Selection
 
 **Status:** Proposed — the approach per capability is to be decided; this matrix lists the candidate AI approaches for each AI capability FFM needs.
 
@@ -1807,22 +1999,30 @@ Users can only access data they own (e.g., Wallet, Transaction, Category).
 
 | Capability | Classic AI | GenAI | Agentic AI | SRS trace |
 |------------|:----------:|:-----:|:----------:|-----------|
-| Transaction Categorization | ✓ | ✓ | | §3.16 — ADC-US-01..05 (Category / Wallet suggestion) |
+| Transaction Categorization | ✓ | ✓ | | §3.16 — ADC-US-01..04, ADC-US-06 (Category / Wallet suggestion) |
 | Receipt Information Extraction | ✓ | ✓ | | §3.16 — ADC-US-03, ADC-US-04 |
-| Financial Anomaly Detection | ✓ | | | §3.17 — FI-US-01, FI-US-03 |
+| Financial Anomaly Detection | ✓ | | | §3.17 — FI-US-01, FI-US-05 |
 | Spending Pattern Analysis | ✓ | ✓ | | §3.17 — FI-US-01 |
-| Cash Flow Forecasting | ✓ | | | §3.13, §3.17 — FP-US-06, FI-US-01 |
-| Financial Insight Generation | | ✓ | | §3.17 — FI-US-01, FI-US-02 (BR-36) |
+| Cash Flow Forecasting | ✓ | | | §3.13, §3.17 — FP-US-08, FI-US-01 |
+| Financial Insight Generation | | ✓ | | §3.17 — FI-US-01, FI-US-03 (BR-36) |
 | Natural Language Financial Query | | ✓ | | §3.18 — AFA-US-01 |
 | Financial Report Explanation | | ✓ | | §3.18, §3.19 — AFA-US-01 |
-| Multi-step Financial Analysis | | ✓ | ✓ | §3.18 — AFA-US-01, AFA-US-02 |
-| Goal-based Financial Planning Assistance | | ✓ | ✓ | §3.12, §3.13, §3.18 — AFA-US-02 |
-| Proactive Financial Monitoring | ✓ | | ✓ | §3.17 — FI-US-03 |
-| Natural Language Financial Operations | | ✓ | ✓ | §3.18 — AFA-US-03 (BR-34) |
+| Multi-step Financial Analysis | | ✓ | ✓ | §3.18 — AFA-US-01, AFA-US-06 |
+| Goal-based Financial Planning Assistance | | ✓ | ✓ | §3.12, §3.13, §3.18 — AFA-US-06 |
+| Proactive Financial Monitoring | ✓ | | ✓ | §3.17 — FI-US-05 |
+| Natural Language Financial Operations | | ✓ | ✓ | §3.18 — AFA-US-07 (BR-34) |
 
-> **Not yet in the matrix:** SRS capabilities with no row above — natural-language Transaction capture (ADC-US-01), voice input / speech-to-text (ADC-US-02), and duplicate / incomplete / inconsistent record detection (ADC-US-05). Add rows for them when the decision is made.
+> **Not yet in the matrix:** SRS capabilities with no row above — natural-language Transaction capture (ADC-US-01), voice input / speech-to-text (ADC-US-02), and duplicate / incomplete / inconsistent record detection (ADC-US-06). Add rows for them when the decision is made.
 
 **Decision:** *(To be defined — pick the approach per capability, then record the model / provider choice and its consequences for cost, latency, privacy (SRS §4.5), and the confirmation guardrail (BR-34).)*
+
+### 9.2 Backend Decisions
+
+*(To be defined)*
+
+### 9.3 Frontend Decisions
+
+*(To be defined)*
 
 ---
 

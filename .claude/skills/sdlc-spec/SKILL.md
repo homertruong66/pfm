@@ -1,7 +1,7 @@
 ---
 name: "sdlc-spec"
 description: "Run Step 1 (Spec, BA) of the PFM AIF-SDLC for a User Story: step branch, SRS §7 entry and ToCs, spec.md and its requirements checklist via /speckit-specify, and a review gate."
-argument-hint: "WM-US-01 title=\"Create a Wallet\" actor=USER goal=\"what the actor wants\" reason=\"business value\" ac=\"AC 1|AC 2|AC 3\""
+argument-hint: "WM-US-01 title=\"Create a Wallet\" actor=\"PARENT, CHILD\" goal=\"what the actor wants\" reason=\"business value\" ac=\"AC 1|AC 2|AC 3\""
 user-invocable: true
 disable-model-invocation: false
 ---

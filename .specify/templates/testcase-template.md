@@ -21,7 +21,7 @@
   a fresh file per US; a re-verification of the same US overwrites that US's report with the
   latest run (state the date) rather than creating a second file.
 
-  PFM has no ticket tracker (aif-sdlc.md) — there are no Jira fields; git branches and the
+  FFM has no ticket tracker (aif-sdlc.md) — there are no Jira fields; git branches and the
   SRS/SDS documents are the only source of truth for status.
 -->
 
@@ -55,8 +55,8 @@
 
 <!--
   ACTION REQUIRED: (ACTOR) must match the actor tag on this US's SRS §7 header verbatim —
-  a single actor (e.g. `(USER)`) or a comma-separated list (e.g. `(ADMIN, USER)`), using
-  only the roles defined in SRS §1.5 (ADMIN, USER; one User may hold both). The heading is
+  a single actor (e.g. `(PARENT)`) or a comma-separated list (e.g. `(PARENT, CHILD)`), using
+  only the actors defined in SRS §1.5 (Visitor, ADMIN, PARENT, CHILD; each User holds exactly one Role). The heading is
   per US — never omit it, and never reuse another US's heading.
 -->
 

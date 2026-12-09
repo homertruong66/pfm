@@ -58,15 +58,15 @@ pfm/
 ├── frontend/            # Next.js 16 · React 19 · TypeScript · Tailwind CSS v4 (port 3000)
 ├── backend/              # Django 6 · DRF · SimpleJWT (JWT) · SQLite (port 8000)
 │   ├── config/            # settings.py, urls.py, api_router.py — all routes under /api/v1/
-│   ├── users/              # AUTH_USER_MODEL (User ↔ Role); login and account-creation endpoints are built by SS-US-01 / UM-US-01
-│   ├── roles/               # Role (ADMIN | USER), seeded by migration; User ↔ Role via user_roles
+│   ├── users/              # AUTH_USER_MODEL (User ↔ Role); login is SS-US-01, self-registration is UM-US-01
+│   ├── roles/               # Role seeded by migration; SRS: ADMIN | PARENT | CHILD, one per User (code still has PFM ADMIN | USER — constitution drift)
 │   ├── wallets/             # one Django app per Aggregate Root / entity (SDS §2.1)
 │   ├── categories/
 │   ├── budgets/
 │   ├── transactions/
-│   └── notifications/        # financial_goals / investment_portfolios (with holdings) / assets
-│                              #   are designed in SDS §2.2 but not yet scaffolded as apps —
-│                              #   assets is its own app (system-level, ADMIN-only, SRS §7.9), not nested under investment_portfolios
+│   └── notifications/        # families, assets, liabilities, investment_portfolios, financial_goals, financial_plans
+│                              #   and the AI entities are in SRS §2 but not yet scaffolded as apps
+│                              #   (SDS §2 FFM redesign pending; constitution § Technical Principles II)
 ├── ui/                   # Wireframe screenshots referenced from SDS §3.2
 ├── docs/                 # Supporting docs (debug guide, harness engineering, onboarding, …)
 ├── specs/                # spec-kit feature folders: specs/[feature-id]-[slug]/spec.md, plan.md, test_cases.md, tasks.md
@@ -102,7 +102,7 @@ cd testing && npx playwright test                                        # e2e t
 - Frontend: http://localhost:3000
 - Backend API: http://localhost:8000/api/v1/ · Health: http://localhost:8000/health/ · Admin: http://localhost:8000/admin/
 - Auth: JWT Bearer (SimpleJWT is configured; the `/api/v1/auth/` login and refresh routes arrive with SS-US-01); send `Authorization: Bearer <access_token>`
-- No seeded default credentials — create the first ADMIN via `python manage.py createsuperuser` (RUNBOOK §9); family accounts are created by the ADMIN once UM-US-01 (`POST /api/v1/users/`) is built
+- No seeded default credentials — create the first ADMIN via `python manage.py createsuperuser` (RUNBOOK §9); family accounts come from self-registration (UM-US-01) and invitations (MM-US-01) once built
 
 ### Key Conventions
 

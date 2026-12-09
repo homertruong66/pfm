@@ -54,11 +54,11 @@ host_ip: ""                        # LAN IP of the deployment host (RUNBOOK §2)
 stories:
   WM-US-01:
     title: "Create a Wallet"
-    actor: "USER"
+    actor: "PARENT, CHILD"
 ```
 
 5. **Report:** the path written, the field values, and the next command:
    ```
-   /sdlc-spec WM-US-01 title="Create a Wallet" actor=USER goal="..." reason="..." ac="AC 1|AC 2|AC 3"
+   /sdlc-spec WM-US-01 title="Create a Wallet" actor="PARENT, CHILD" goal="..." reason="..." ac="AC 1|AC 2|AC 3"
    ```
    If the feature has no folder yet, say that `/sdlc-spec` creates `spec.md` and `/speckit-specify` is not needed first.

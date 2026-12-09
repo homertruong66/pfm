@@ -12,6 +12,7 @@
 - [1. Introduction](#1-introduction)
   - [1.1 Purpose](#11-purpose)
   - [1.2 Scope](#12-scope)
+    - [1.2.1 Product Positioning](#121-product-positioning)
   - [1.3 Assumptions and Constraints](#13-assumptions-and-constraints)
     - [1.3.1 Assumptions](#131-assumptions)
     - [1.3.2 Constraints](#132-constraints)
@@ -36,7 +37,7 @@
   - [3.9 Asset Management](#39-asset-management)
   - [3.10 Liability Management](#310-liability-management)
   - [3.11 Investment Management](#311-investment-management)
-  - [3.12 FinancialGoal Tracking](#312-financialgoal-tracking)
+  - [3.12 Goal Tracking](#312-goal-tracking)
   - [3.13 Financial Planning](#313-financial-planning)
   - [3.14 Financial Notification](#314-financial-notification)
   - [3.15 Financial Data Import & Export](#315-financial-data-import--export)
@@ -69,7 +70,7 @@
   - [6.8 Supporting BF — Budget Management](#68-supporting-bf--budget-management)
   - [6.9 Supporting BF — Asset and Liability Management](#69-supporting-bf--asset-and-liability-management)
   - [6.10 Supporting BF — Investment Management](#610-supporting-bf--investment-management)
-  - [6.11 Supporting BF — FinancialGoal Management](#611-supporting-bf--financialgoal-management)
+  - [6.11 Supporting BF — Goal Management](#611-supporting-bf--goal-management)
   - [6.12 Supporting BF — Financial Planning](#612-supporting-bf--financial-planning)
   - [6.13 Supporting BF — Notification Handling](#613-supporting-bf--notification-handling)
   - [6.14 Supporting BF — Data Import and Export](#614-supporting-bf--data-import-and-export)
@@ -84,106 +85,126 @@
     - [7.1.3 SS-US-03: Recover Account Access (ADMIN, PARENT, CHILD)](#713-ss-us-03-recover-account-access-admin-parent-child)
   - [7.2 User Management (UM)](#72-user-management-um)
     - [7.2.1 UM-US-01: Register an FFM Account (Visitor) [MVP]](#721-um-us-01-register-an-ffm-account-visitor-mvp)
-    - [7.2.2 UM-US-02: Verify My Email Address (Visitor) [MVP]](#722-um-us-02-verify-my-email-address-visitor-mvp)
-    - [7.2.3 UM-US-03: View My Profile (ADMIN, PARENT, CHILD)](#723-um-us-03-view-my-profile-admin-parent-child)
-    - [7.2.4 UM-US-04: Update My Profile (ADMIN, PARENT, CHILD)](#724-um-us-04-update-my-profile-admin-parent-child)
+    - [7.2.2 UM-US-02: List Users (ADMIN)](#722-um-us-02-list-users-admin)
+    - [7.2.3 UM-US-03: Search Users (ADMIN)](#723-um-us-03-search-users-admin)
+    - [7.2.4 UM-US-04: View My Profile (ADMIN, PARENT, CHILD)](#724-um-us-04-view-my-profile-admin-parent-child)
+    - [7.2.5 UM-US-05: Update My Profile (ADMIN, PARENT, CHILD)](#725-um-us-05-update-my-profile-admin-parent-child)
+    - [7.2.6 UM-US-06: Verify My Email Address (Visitor) [MVP]](#726-um-us-06-verify-my-email-address-visitor-mvp)
+    - [7.2.7 UM-US-07: Change My Password (ADMIN, PARENT, CHILD)](#727-um-us-07-change-my-password-admin-parent-child)
   - [7.3 Family Management (FM)](#73-family-management-fm)
-    - [7.3.1 FM-US-01: View My Family (PARENT, CHILD)](#731-fm-us-01-view-my-family-parent-child)
-    - [7.3.2 FM-US-02: Update the Family Settings (PARENT)](#732-fm-us-02-update-the-family-settings-parent)
-    - [7.3.3 FM-US-03: Maintain Exchange Rates (PARENT)](#733-fm-us-03-maintain-exchange-rates-parent)
-    - [7.3.4 FM-US-04: List Families (ADMIN)](#734-fm-us-04-list-families-admin)
-    - [7.3.5 FM-US-05: View a Family (ADMIN)](#735-fm-us-05-view-a-family-admin)
-    - [7.3.6 FM-US-06: Suspend a Family (ADMIN)](#736-fm-us-06-suspend-a-family-admin)
-    - [7.3.7 FM-US-07: Reactivate a Family (ADMIN)](#737-fm-us-07-reactivate-a-family-admin)
-    - [7.3.8 FM-US-08: Close a Family (ADMIN)](#738-fm-us-08-close-a-family-admin)
+    - [7.3.1 FM-US-01: List Families (ADMIN)](#731-fm-us-01-list-families-admin)
+    - [7.3.2 FM-US-02: Search Families (ADMIN)](#732-fm-us-02-search-families-admin)
+    - [7.3.3 FM-US-03: View My Family (PARENT, CHILD)](#733-fm-us-03-view-my-family-parent-child)
+    - [7.3.4 FM-US-04: View a Family (ADMIN)](#734-fm-us-04-view-a-family-admin)
+    - [7.3.5 FM-US-05: Update the Family Settings (PARENT)](#735-fm-us-05-update-the-family-settings-parent)
+    - [7.3.6 FM-US-06: Close a Family (ADMIN)](#736-fm-us-06-close-a-family-admin)
+    - [7.3.7 FM-US-07: Maintain Exchange Rates (PARENT)](#737-fm-us-07-maintain-exchange-rates-parent)
+    - [7.3.8 FM-US-08: Suspend a Family (ADMIN)](#738-fm-us-08-suspend-a-family-admin)
+    - [7.3.9 FM-US-09: Reactivate a Family (ADMIN)](#739-fm-us-09-reactivate-a-family-admin)
   - [7.4 Member Management (MM)](#74-member-management-mm)
     - [7.4.1 MM-US-01: Invite a Member (PARENT)](#741-mm-us-01-invite-a-member-parent)
-    - [7.4.2 MM-US-02: Accept an Invitation (Visitor)](#742-mm-us-02-accept-an-invitation-visitor)
-    - [7.4.3 MM-US-03: List Members and Pending Invitations (PARENT)](#743-mm-us-03-list-members-and-pending-invitations-parent)
-    - [7.4.4 MM-US-04: Cancel a Pending Invitation (PARENT)](#744-mm-us-04-cancel-a-pending-invitation-parent)
+    - [7.4.2 MM-US-02: List Members and Pending Invitations (PARENT)](#742-mm-us-02-list-members-and-pending-invitations-parent)
+    - [7.4.3 MM-US-03: Search Members (PARENT)](#743-mm-us-03-search-members-parent)
+    - [7.4.4 MM-US-04: View a Member (PARENT)](#744-mm-us-04-view-a-member-parent)
     - [7.4.5 MM-US-05: Change a Member's Role (PARENT)](#745-mm-us-05-change-a-members-role-parent)
     - [7.4.6 MM-US-06: Remove a Member (PARENT)](#746-mm-us-06-remove-a-member-parent)
+    - [7.4.7 MM-US-07: Cancel a Pending Invitation (PARENT)](#747-mm-us-07-cancel-a-pending-invitation-parent)
+    - [7.4.8 MM-US-08: Accept an Invitation (Visitor)](#748-mm-us-08-accept-an-invitation-visitor)
   - [7.5 Wallet Management (WM)](#75-wallet-management-wm)
     - [7.5.1 WM-US-01: Create a Wallet (PARENT, CHILD) [MVP]](#751-wm-us-01-create-a-wallet-parent-child-mvp)
     - [7.5.2 WM-US-02: List Wallets (PARENT, CHILD) [MVP]](#752-wm-us-02-list-wallets-parent-child-mvp)
-    - [7.5.3 WM-US-03: View a Wallet (PARENT, CHILD) [MVP]](#753-wm-us-03-view-a-wallet-parent-child-mvp)
-    - [7.5.4 WM-US-04: Update a Wallet (PARENT, CHILD)](#754-wm-us-04-update-a-wallet-parent-child)
-    - [7.5.5 WM-US-05: Set a Wallet as default (PARENT, CHILD)](#755-wm-us-05-set-a-wallet-as-default-parent-child)
+    - [7.5.3 WM-US-03: Search Wallets (PARENT, CHILD)](#753-wm-us-03-search-wallets-parent-child)
+    - [7.5.4 WM-US-04: View a Wallet (PARENT, CHILD) [MVP]](#754-wm-us-04-view-a-wallet-parent-child-mvp)
+    - [7.5.5 WM-US-05: Update a Wallet (PARENT, CHILD)](#755-wm-us-05-update-a-wallet-parent-child)
     - [7.5.6 WM-US-06: Delete a Wallet (PARENT, CHILD)](#756-wm-us-06-delete-a-wallet-parent-child)
+    - [7.5.7 WM-US-07: Set a Wallet as default (PARENT, CHILD)](#757-wm-us-07-set-a-wallet-as-default-parent-child)
   - [7.6 Category Management (CM)](#76-category-management-cm)
     - [7.6.1 CM-US-01: Create a Category (PARENT) [MVP]](#761-cm-us-01-create-a-category-parent-mvp)
     - [7.6.2 CM-US-02: List Categories (PARENT, CHILD) [MVP]](#762-cm-us-02-list-categories-parent-child-mvp)
-    - [7.6.3 CM-US-03: View a Category (PARENT, CHILD)](#763-cm-us-03-view-a-category-parent-child)
-    - [7.6.4 CM-US-04: Update a Category (PARENT)](#764-cm-us-04-update-a-category-parent)
-    - [7.6.5 CM-US-05: Delete a Category (PARENT)](#765-cm-us-05-delete-a-category-parent)
+    - [7.6.3 CM-US-03: Search Categories (PARENT, CHILD)](#763-cm-us-03-search-categories-parent-child)
+    - [7.6.4 CM-US-04: View a Category (PARENT, CHILD)](#764-cm-us-04-view-a-category-parent-child)
+    - [7.6.5 CM-US-05: Update a Category (PARENT)](#765-cm-us-05-update-a-category-parent)
+    - [7.6.6 CM-US-06: Delete a Category (PARENT)](#766-cm-us-06-delete-a-category-parent)
   - [7.7 Transaction Management (TM)](#77-transaction-management-tm)
     - [7.7.1 TM-US-01: Create a Transaction for a Wallet (PARENT, CHILD) [MVP]](#771-tm-us-01-create-a-transaction-for-a-wallet-parent-child-mvp)
     - [7.7.2 TM-US-02: List Transactions (PARENT, CHILD) [MVP]](#772-tm-us-02-list-transactions-parent-child-mvp)
-    - [7.7.3 TM-US-03: View a Transaction (PARENT, CHILD) [MVP]](#773-tm-us-03-view-a-transaction-parent-child-mvp)
-    - [7.7.4 TM-US-04: Update a Transaction (PARENT, CHILD)](#774-tm-us-04-update-a-transaction-parent-child)
-    - [7.7.5 TM-US-05: Delete a Transaction (PARENT, CHILD)](#775-tm-us-05-delete-a-transaction-parent-child)
-    - [7.7.6 TM-US-06: Filter Transactions by Wallet, Category, Type, or Date Range (PARENT, CHILD)](#776-tm-us-06-filter-transactions-by-wallet-category-type-or-date-range-parent-child)
-    - [7.7.7 TM-US-07: Transfer Money Between Wallets (PARENT, CHILD)](#777-tm-us-07-transfer-money-between-wallets-parent-child)
-    - [7.7.8 TM-US-08: Create a RecurringTransaction (PARENT, CHILD)](#778-tm-us-08-create-a-recurringtransaction-parent-child)
-    - [7.7.9 TM-US-09: Stop a RecurringTransaction (PARENT, CHILD)](#779-tm-us-09-stop-a-recurringtransaction-parent-child)
-    - [7.7.10 TM-US-10: View a Transaction's Change History (PARENT, CHILD)](#7710-tm-us-10-view-a-transactions-change-history-parent-child)
+    - [7.7.3 TM-US-03: Search Transactions by Wallet, Category, Type, or Date Range (PARENT, CHILD)](#773-tm-us-03-search-transactions-by-wallet-category-type-or-date-range-parent-child)
+    - [7.7.4 TM-US-04: View a Transaction (PARENT, CHILD) [MVP]](#774-tm-us-04-view-a-transaction-parent-child-mvp)
+    - [7.7.5 TM-US-05: Update a Transaction (PARENT, CHILD)](#775-tm-us-05-update-a-transaction-parent-child)
+    - [7.7.6 TM-US-06: Delete a Transaction (PARENT, CHILD)](#776-tm-us-06-delete-a-transaction-parent-child)
+    - [7.7.7 TM-US-07: Create a RecurringTransaction (PARENT, CHILD)](#777-tm-us-07-create-a-recurringtransaction-parent-child)
+    - [7.7.8 TM-US-08: List RecurringTransactions (PARENT, CHILD)](#778-tm-us-08-list-recurringtransactions-parent-child)
+    - [7.7.9 TM-US-09: Update a RecurringTransaction (PARENT, CHILD)](#779-tm-us-09-update-a-recurringtransaction-parent-child)
+    - [7.7.10 TM-US-10: Delete a RecurringTransaction (PARENT, CHILD)](#7710-tm-us-10-delete-a-recurringtransaction-parent-child)
+    - [7.7.11 TM-US-11: Transfer Money Between Wallets (PARENT, CHILD)](#7711-tm-us-11-transfer-money-between-wallets-parent-child)
+    - [7.7.12 TM-US-12: View a Transaction's Change History (PARENT, CHILD)](#7712-tm-us-12-view-a-transactions-change-history-parent-child)
   - [7.8 Budget Management (BM)](#78-budget-management-bm)
     - [7.8.1 BM-US-01: Create a Budget (PARENT, CHILD) [MVP]](#781-bm-us-01-create-a-budget-parent-child-mvp)
     - [7.8.2 BM-US-02: List Budgets (PARENT, CHILD) [MVP]](#782-bm-us-02-list-budgets-parent-child-mvp)
-    - [7.8.3 BM-US-03: View a Budget (PARENT, CHILD) [MVP]](#783-bm-us-03-view-a-budget-parent-child-mvp)
-    - [7.8.4 BM-US-04: Update a Budget (PARENT, CHILD)](#784-bm-us-04-update-a-budget-parent-child)
-    - [7.8.5 BM-US-05: Delete a Budget (PARENT, CHILD)](#785-bm-us-05-delete-a-budget-parent-child)
-    - [7.8.6 BM-US-06: View Family Budget Performance (PARENT)](#786-bm-us-06-view-family-budget-performance-parent)
+    - [7.8.3 BM-US-03: Search Budgets (PARENT, CHILD)](#783-bm-us-03-search-budgets-parent-child)
+    - [7.8.4 BM-US-04: View a Budget (PARENT, CHILD) [MVP]](#784-bm-us-04-view-a-budget-parent-child-mvp)
+    - [7.8.5 BM-US-05: Update a Budget (PARENT, CHILD)](#785-bm-us-05-update-a-budget-parent-child)
+    - [7.8.6 BM-US-06: Delete a Budget (PARENT, CHILD)](#786-bm-us-06-delete-a-budget-parent-child)
+    - [7.8.7 BM-US-07: View Family Budget Performance (PARENT)](#787-bm-us-07-view-family-budget-performance-parent)
   - [7.9 Asset Management (AM)](#79-asset-management-am)
     - [7.9.1 AM-US-01: Create an Asset (PARENT, CHILD)](#791-am-us-01-create-an-asset-parent-child)
     - [7.9.2 AM-US-02: List Assets (PARENT, CHILD)](#792-am-us-02-list-assets-parent-child)
-    - [7.9.3 AM-US-03: View an Asset (PARENT, CHILD)](#793-am-us-03-view-an-asset-parent-child)
-    - [7.9.4 AM-US-04: Update an Asset's Valuation (PARENT, CHILD)](#794-am-us-04-update-an-assets-valuation-parent-child)
-    - [7.9.5 AM-US-05: Delete an Asset (PARENT, CHILD)](#795-am-us-05-delete-an-asset-parent-child)
-    - [7.9.6 AM-US-06: Record an Asset Acquisition or Disposal (PARENT, CHILD)](#796-am-us-06-record-an-asset-acquisition-or-disposal-parent-child)
+    - [7.9.3 AM-US-03: Search Assets (PARENT, CHILD)](#793-am-us-03-search-assets-parent-child)
+    - [7.9.4 AM-US-04: View an Asset (PARENT, CHILD)](#794-am-us-04-view-an-asset-parent-child)
+    - [7.9.5 AM-US-05: Update an Asset (PARENT, CHILD)](#795-am-us-05-update-an-asset-parent-child)
+    - [7.9.6 AM-US-06: Delete an Asset (PARENT, CHILD)](#796-am-us-06-delete-an-asset-parent-child)
+    - [7.9.7 AM-US-07: Update an Asset's Valuation (PARENT, CHILD)](#797-am-us-07-update-an-assets-valuation-parent-child)
+    - [7.9.8 AM-US-08: Record an Asset Acquisition or Disposal (PARENT, CHILD)](#798-am-us-08-record-an-asset-acquisition-or-disposal-parent-child)
   - [7.10 Liability Management (LM)](#710-liability-management-lm)
     - [7.10.1 LM-US-01: Create a Liability (PARENT, CHILD)](#7101-lm-us-01-create-a-liability-parent-child)
     - [7.10.2 LM-US-02: List Liabilities (PARENT, CHILD)](#7102-lm-us-02-list-liabilities-parent-child)
-    - [7.10.3 LM-US-03: View a Liability (PARENT, CHILD)](#7103-lm-us-03-view-a-liability-parent-child)
-    - [7.10.4 LM-US-04: Update a Liability (PARENT, CHILD)](#7104-lm-us-04-update-a-liability-parent-child)
-    - [7.10.5 LM-US-05: Record a Liability Activity (PARENT, CHILD)](#7105-lm-us-05-record-a-liability-activity-parent-child)
+    - [7.10.3 LM-US-03: Search Liabilities (PARENT, CHILD)](#7103-lm-us-03-search-liabilities-parent-child)
+    - [7.10.4 LM-US-04: View a Liability (PARENT, CHILD)](#7104-lm-us-04-view-a-liability-parent-child)
+    - [7.10.5 LM-US-05: Update a Liability (PARENT, CHILD)](#7105-lm-us-05-update-a-liability-parent-child)
     - [7.10.6 LM-US-06: Delete a Liability (PARENT, CHILD)](#7106-lm-us-06-delete-a-liability-parent-child)
-  - [7.11 InvestmentPortfolio (IP)](#711-investmentportfolio-ip)
-    - [7.11.1 IP-US-01: Create an InvestmentPortfolio (PARENT, CHILD)](#7111-ip-us-01-create-an-investmentportfolio-parent-child)
-    - [7.11.2 IP-US-02: List InvestmentPortfolios (PARENT, CHILD)](#7112-ip-us-02-list-investmentportfolios-parent-child)
-    - [7.11.3 IP-US-03: View an InvestmentPortfolio (PARENT, CHILD)](#7113-ip-us-03-view-an-investmentportfolio-parent-child)
-    - [7.11.4 IP-US-04: Update the InvestmentPortfolio Settings (PARENT, CHILD)](#7114-ip-us-04-update-the-investmentportfolio-settings-parent-child)
-    - [7.11.5 IP-US-05: Delete an InvestmentPortfolio (PARENT, CHILD)](#7115-ip-us-05-delete-an-investmentportfolio-parent-child)
-    - [7.11.6 IP-US-06: Add an Investment (PARENT, CHILD)](#7116-ip-us-06-add-an-investment-parent-child)
-    - [7.11.7 IP-US-07: Update an Investment (PARENT, CHILD)](#7117-ip-us-07-update-an-investment-parent-child)
-    - [7.11.8 IP-US-08: Delete an Investment (PARENT, CHILD)](#7118-ip-us-08-delete-an-investment-parent-child)
-    - [7.11.9 IP-US-09: Record an Investment Activity (PARENT, CHILD)](#7119-ip-us-09-record-an-investment-activity-parent-child)
-    - [7.11.10 IP-US-10: View InvestmentPortfolio Performance (PARENT, CHILD)](#71110-ip-us-10-view-investmentportfolio-performance-parent-child)
-    - [7.11.11 IP-US-11: View Rebalancing Adjustments (PARENT, CHILD)](#71111-ip-us-11-view-rebalancing-adjustments-parent-child)
-  - [7.12 FinancialGoal (FG)](#712-financialgoal-fg)
-    - [7.12.1 FG-US-01: Create a FinancialGoal (PARENT, CHILD)](#7121-fg-us-01-create-a-financialgoal-parent-child)
-    - [7.12.2 FG-US-02: List FinancialGoals (PARENT, CHILD)](#7122-fg-us-02-list-financialgoals-parent-child)
-    - [7.12.3 FG-US-03: View a FinancialGoal (PARENT, CHILD)](#7123-fg-us-03-view-a-financialgoal-parent-child)
-    - [7.12.4 FG-US-04: Update a FinancialGoal (PARENT, CHILD)](#7124-fg-us-04-update-a-financialgoal-parent-child)
-    - [7.12.5 FG-US-05: Close a FinancialGoal (PARENT, CHILD)](#7125-fg-us-05-close-a-financialgoal-parent-child)
-    - [7.12.6 FG-US-06: Delete a FinancialGoal (PARENT, CHILD)](#7126-fg-us-06-delete-a-financialgoal-parent-child)
-    - [7.12.7 FG-US-07: Earmark a Resource for a FinancialGoal (PARENT, CHILD)](#7127-fg-us-07-earmark-a-resource-for-a-financialgoal-parent-child)
-    - [7.12.8 FG-US-08: Record a FinancialGoal Contribution or Withdrawal (PARENT, CHILD)](#7128-fg-us-08-record-a-financialgoal-contribution-or-withdrawal-parent-child)
+    - [7.10.7 LM-US-07: Record a Liability Activity (PARENT, CHILD)](#7107-lm-us-07-record-a-liability-activity-parent-child)
+  - [7.11 Investment Management (IM)](#711-investment-management-im)
+    - [7.11.1 IM-US-01: Create an InvestmentPortfolio (PARENT, CHILD)](#7111-im-us-01-create-an-investmentportfolio-parent-child)
+    - [7.11.2 IM-US-02: List InvestmentPortfolios (PARENT, CHILD)](#7112-im-us-02-list-investmentportfolios-parent-child)
+    - [7.11.3 IM-US-03: View an InvestmentPortfolio (PARENT, CHILD)](#7113-im-us-03-view-an-investmentportfolio-parent-child)
+    - [7.11.4 IM-US-04: Update the InvestmentPortfolio Settings (PARENT, CHILD)](#7114-im-us-04-update-the-investmentportfolio-settings-parent-child)
+    - [7.11.5 IM-US-05: Delete an InvestmentPortfolio (PARENT, CHILD)](#7115-im-us-05-delete-an-investmentportfolio-parent-child)
+    - [7.11.6 IM-US-06: Add an Investment (PARENT, CHILD)](#7116-im-us-06-add-an-investment-parent-child)
+    - [7.11.7 IM-US-07: Search Investments (PARENT, CHILD)](#7117-im-us-07-search-investments-parent-child)
+    - [7.11.8 IM-US-08: View an Investment (PARENT, CHILD)](#7118-im-us-08-view-an-investment-parent-child)
+    - [7.11.9 IM-US-09: Update an Investment (PARENT, CHILD)](#7119-im-us-09-update-an-investment-parent-child)
+    - [7.11.10 IM-US-10: Delete an Investment (PARENT, CHILD)](#71110-im-us-10-delete-an-investment-parent-child)
+    - [7.11.11 IM-US-11: Record an Investment Activity (PARENT, CHILD)](#71111-im-us-11-record-an-investment-activity-parent-child)
+    - [7.11.12 IM-US-12: View InvestmentPortfolio Performance (PARENT, CHILD)](#71112-im-us-12-view-investmentportfolio-performance-parent-child)
+    - [7.11.13 IM-US-13: View Rebalancing Adjustments (PARENT, CHILD)](#71113-im-us-13-view-rebalancing-adjustments-parent-child)
+  - [7.12 Goal Management (GM)](#712-goal-management-gm)
+    - [7.12.1 GM-US-01: Create a FinancialGoal (PARENT, CHILD)](#7121-gm-us-01-create-a-financialgoal-parent-child)
+    - [7.12.2 GM-US-02: List FinancialGoals (PARENT, CHILD)](#7122-gm-us-02-list-financialgoals-parent-child)
+    - [7.12.3 GM-US-03: Search FinancialGoals (PARENT, CHILD)](#7123-gm-us-03-search-financialgoals-parent-child)
+    - [7.12.4 GM-US-04: View a FinancialGoal (PARENT, CHILD)](#7124-gm-us-04-view-a-financialgoal-parent-child)
+    - [7.12.5 GM-US-05: Update a FinancialGoal (PARENT, CHILD)](#7125-gm-us-05-update-a-financialgoal-parent-child)
+    - [7.12.6 GM-US-06: Delete a FinancialGoal (PARENT, CHILD)](#7126-gm-us-06-delete-a-financialgoal-parent-child)
+    - [7.12.7 GM-US-07: Close a FinancialGoal (PARENT, CHILD)](#7127-gm-us-07-close-a-financialgoal-parent-child)
+    - [7.12.8 GM-US-08: Earmark a Resource for a FinancialGoal (PARENT, CHILD)](#7128-gm-us-08-earmark-a-resource-for-a-financialgoal-parent-child)
+    - [7.12.9 GM-US-09: Record a FinancialGoal Contribution or Withdrawal (PARENT, CHILD)](#7129-gm-us-09-record-a-financialgoal-contribution-or-withdrawal-parent-child)
   - [7.13 Financial Planning (FP)](#713-financial-planning-fp)
     - [7.13.1 FP-US-01: Create a FinancialPlan (PARENT, CHILD)](#7131-fp-us-01-create-a-financialplan-parent-child)
     - [7.13.2 FP-US-02: List FinancialPlans (PARENT, CHILD)](#7132-fp-us-02-list-financialplans-parent-child)
-    - [7.13.3 FP-US-03: View a FinancialPlan against Actual Results (PARENT, CHILD)](#7133-fp-us-03-view-a-financialplan-against-actual-results-parent-child)
-    - [7.13.4 FP-US-04: Update a FinancialPlan (PARENT, CHILD)](#7134-fp-us-04-update-a-financialplan-parent-child)
-    - [7.13.5 FP-US-05: Delete a FinancialPlan (PARENT, CHILD)](#7135-fp-us-05-delete-a-financialplan-parent-child)
-    - [7.13.6 FP-US-06: Project the Future Financial Position (PARENT, CHILD)](#7136-fp-us-06-project-the-future-financial-position-parent-child)
-    - [7.13.7 FP-US-07: Compare Financial Scenarios (PARENT, CHILD)](#7137-fp-us-07-compare-financial-scenarios-parent-child)
+    - [7.13.3 FP-US-03: Search FinancialPlans (PARENT, CHILD)](#7133-fp-us-03-search-financialplans-parent-child)
+    - [7.13.4 FP-US-04: View a FinancialPlan (PARENT, CHILD)](#7134-fp-us-04-view-a-financialplan-parent-child)
+    - [7.13.5 FP-US-05: Update a FinancialPlan (PARENT, CHILD)](#7135-fp-us-05-update-a-financialplan-parent-child)
+    - [7.13.6 FP-US-06: Delete a FinancialPlan (PARENT, CHILD)](#7136-fp-us-06-delete-a-financialplan-parent-child)
+    - [7.13.7 FP-US-07: Compare a FinancialPlan against Actual Results (PARENT, CHILD)](#7137-fp-us-07-compare-a-financialplan-against-actual-results-parent-child)
+    - [7.13.8 FP-US-08: Project the Future Financial Position (PARENT, CHILD)](#7138-fp-us-08-project-the-future-financial-position-parent-child)
+    - [7.13.9 FP-US-09: Compare Financial Scenarios (PARENT, CHILD)](#7139-fp-us-09-compare-financial-scenarios-parent-child)
   - [7.14 Notification Handling (NH)](#714-notification-handling-nh)
     - [7.14.1 NH-US-01: View the list of Notifications (PARENT, CHILD) [MVP]](#7141-nh-us-01-view-the-list-of-notifications-parent-child-mvp)
-    - [7.14.2 NH-US-02: View a Notification (PARENT, CHILD) [MVP]](#7142-nh-us-02-view-a-notification-parent-child-mvp)
-    - [7.14.3 NH-US-03: Mark a Notification as Read (PARENT, CHILD)](#7143-nh-us-03-mark-a-notification-as-read-parent-child)
-    - [7.14.4 NH-US-04: Mark a Notification as Unread (PARENT, CHILD)](#7144-nh-us-04-mark-a-notification-as-unread-parent-child)
-    - [7.14.5 NH-US-05: Dismiss a Notification (PARENT, CHILD)](#7145-nh-us-05-dismiss-a-notification-parent-child)
-    - [7.14.6 NH-US-06: Manage Notification Preferences (PARENT, CHILD)](#7146-nh-us-06-manage-notification-preferences-parent-child)
+    - [7.14.2 NH-US-02: Search Notifications (PARENT, CHILD)](#7142-nh-us-02-search-notifications-parent-child)
+    - [7.14.3 NH-US-03: View a Notification (PARENT, CHILD) [MVP]](#7143-nh-us-03-view-a-notification-parent-child-mvp)
+    - [7.14.4 NH-US-04: Dismiss a Notification (PARENT, CHILD)](#7144-nh-us-04-dismiss-a-notification-parent-child)
+    - [7.14.5 NH-US-05: Mark a Notification as Read (PARENT, CHILD)](#7145-nh-us-05-mark-a-notification-as-read-parent-child)
+    - [7.14.6 NH-US-06: Mark a Notification as Unread (PARENT, CHILD)](#7146-nh-us-06-mark-a-notification-as-unread-parent-child)
+    - [7.14.7 NH-US-07: Manage Notification Preferences (PARENT, CHILD)](#7147-nh-us-07-manage-notification-preferences-parent-child)
   - [7.15 Import and Export (IE)](#715-import-and-export-ie)
     - [7.15.1 IE-US-01: Import Financial Data from a File (PARENT, CHILD)](#7151-ie-us-01-import-financial-data-from-a-file-parent-child)
     - [7.15.2 IE-US-02: Review and Confirm an Import (PARENT, CHILD)](#7152-ie-us-02-review-and-confirm-an-import-parent-child)
@@ -194,21 +215,25 @@
     - [7.16.2 ADC-US-02: Capture a Transaction from Voice Input (PARENT, CHILD)](#7162-adc-us-02-capture-a-transaction-from-voice-input-parent-child)
     - [7.16.3 ADC-US-03: Capture a Transaction from a Receipt Image (PARENT, CHILD)](#7163-adc-us-03-capture-a-transaction-from-a-receipt-image-parent-child)
     - [7.16.4 ADC-US-04: Capture Transactions from a Financial Document (PARENT, CHILD)](#7164-adc-us-04-capture-transactions-from-a-financial-document-parent-child)
-    - [7.16.5 ADC-US-05: Review and Confirm a TransactionDraft (PARENT, CHILD)](#7165-adc-us-05-review-and-confirm-a-transactiondraft-parent-child)
-    - [7.16.6 ADC-US-06: Give Feedback on a Suggestion (PARENT, CHILD)](#7166-adc-us-06-give-feedback-on-a-suggestion-parent-child)
+    - [7.16.5 ADC-US-05: List Pending TransactionDrafts (PARENT, CHILD)](#7165-adc-us-05-list-pending-transactiondrafts-parent-child)
+    - [7.16.6 ADC-US-06: Review and Confirm a TransactionDraft (PARENT, CHILD)](#7166-adc-us-06-review-and-confirm-a-transactiondraft-parent-child)
+    - [7.16.7 ADC-US-07: Give Feedback on a Suggestion (PARENT, CHILD)](#7167-adc-us-07-give-feedback-on-a-suggestion-parent-child)
   - [7.17 Financial Insights (FI)](#717-financial-insights-fi)
-    - [7.17.1 FI-US-01: View My FinancialInsights (PARENT, CHILD)](#7171-fi-us-01-view-my-financialinsights-parent-child)
-    - [7.17.2 FI-US-02: View a FinancialInsight's Explanation (PARENT, CHILD)](#7172-fi-us-02-view-a-financialinsights-explanation-parent-child)
-    - [7.17.3 FI-US-03: Get Notified of a Proactive FinancialInsight (PARENT, CHILD)](#7173-fi-us-03-get-notified-of-a-proactive-financialinsight-parent-child)
+    - [7.17.1 FI-US-01: List My FinancialInsights (PARENT, CHILD)](#7171-fi-us-01-list-my-financialinsights-parent-child)
+    - [7.17.2 FI-US-02: Search FinancialInsights (PARENT, CHILD)](#7172-fi-us-02-search-financialinsights-parent-child)
+    - [7.17.3 FI-US-03: View a FinancialInsight's Explanation (PARENT, CHILD)](#7173-fi-us-03-view-a-financialinsights-explanation-parent-child)
     - [7.17.4 FI-US-04: Dismiss a FinancialInsight (PARENT, CHILD)](#7174-fi-us-04-dismiss-a-financialinsight-parent-child)
-    - [7.17.5 FI-US-05: Rate a FinancialInsight (PARENT, CHILD)](#7175-fi-us-05-rate-a-financialinsight-parent-child)
-    - [7.17.6 FI-US-06: View Family-wide FinancialInsights (PARENT)](#7176-fi-us-06-view-family-wide-financialinsights-parent)
+    - [7.17.5 FI-US-05: Get Notified of a Proactive FinancialInsight (PARENT, CHILD)](#7175-fi-us-05-get-notified-of-a-proactive-financialinsight-parent-child)
+    - [7.17.6 FI-US-06: Rate a FinancialInsight (PARENT, CHILD)](#7176-fi-us-06-rate-a-financialinsight-parent-child)
+    - [7.17.7 FI-US-07: View Family-wide FinancialInsights (PARENT)](#7177-fi-us-07-view-family-wide-financialinsights-parent)
   - [7.18 AI Financial Assistant (AFA)](#718-ai-financial-assistant-afa)
     - [7.18.1 AFA-US-01: Ask the AI Financial Assistant about My Finances (PARENT, CHILD)](#7181-afa-us-01-ask-the-ai-financial-assistant-about-my-finances-parent-child)
-    - [7.18.2 AFA-US-02: Evaluate a Scenario with the AI Financial Assistant (PARENT, CHILD)](#7182-afa-us-02-evaluate-a-scenario-with-the-ai-financial-assistant-parent-child)
-    - [7.18.3 AFA-US-03: Prepare a Financial Activity with the AI Financial Assistant (PARENT, CHILD)](#7183-afa-us-03-prepare-a-financial-activity-with-the-ai-financial-assistant-parent-child)
-    - [7.18.4 AFA-US-04: View My AssistantConversations (PARENT, CHILD)](#7184-afa-us-04-view-my-assistantconversations-parent-child)
+    - [7.18.2 AFA-US-02: List My AssistantConversations (PARENT, CHILD)](#7182-afa-us-02-list-my-assistantconversations-parent-child)
+    - [7.18.3 AFA-US-03: Search AssistantConversations (PARENT, CHILD)](#7183-afa-us-03-search-assistantconversations-parent-child)
+    - [7.18.4 AFA-US-04: View an AssistantConversation (PARENT, CHILD)](#7184-afa-us-04-view-an-assistantconversation-parent-child)
     - [7.18.5 AFA-US-05: Delete an AssistantConversation (PARENT, CHILD)](#7185-afa-us-05-delete-an-assistantconversation-parent-child)
+    - [7.18.6 AFA-US-06: Evaluate a Scenario with the AI Financial Assistant (PARENT, CHILD)](#7186-afa-us-06-evaluate-a-scenario-with-the-ai-financial-assistant-parent-child)
+    - [7.18.7 AFA-US-07: Prepare a Financial Activity with the AI Financial Assistant (PARENT, CHILD)](#7187-afa-us-07-prepare-a-financial-activity-with-the-ai-financial-assistant-parent-child)
   - [7.19 Financial Reporting (RPT)](#719-financial-reporting-rpt)
     - [7.19.1 RPT-US-01: View the Summary Report (PARENT, CHILD) [MVP]](#7191-rpt-us-01-view-the-summary-report-parent-child-mvp)
     - [7.19.2 RPT-US-02: View Income Report (PARENT, CHILD)](#7192-rpt-us-02-view-income-report-parent-child)
@@ -266,6 +291,24 @@ Within the context of this course, FFM is used as a case study product to demons
 - Incrementally delivered using an MVP-first approach.
 
 While the course focuses on building and demonstrating an MVP implementation, this SRS remains the authoritative requirements document that continues to evolve as the product matures.
+
+#### 1.2.1 Product Positioning
+
+With Financial Intelligence included, FFM covers five fundamental financial management activities:
+
+| Activity | Fundamental customer question | Covered by (FR) |
+|----------|-------------------------------|-----------------|
+| Financial Tracking | Where does our money go? | §3.5 Wallet, §3.6 Category, §3.7 Transaction, §3.15 Import & Export, §3.19 Reporting |
+| Financial Control | Are we managing our money effectively? | §3.8 Budget, §3.14 Notification, §3.19 Reporting, §3.20 Dashboard |
+| Wealth Management | How much wealth have we accumulated? | §3.9 Asset, §3.10 Liability, §3.11 Investment, §3.19 Reporting (Net Worth) |
+| Financial Planning | Are we prepared for our future? | §3.12 Goal Tracking, §3.13 Financial Planning |
+| Financial Intelligence | What should we know, and what can we do better? | §3.16 Intelligent Data Processing, §3.17 Intelligent Analysis, §3.18 AI Financial Assistant |
+
+This leads to the product positioning:
+
+> **FFM – AI-powered Family Finance Management**
+>
+> *Manage Money. Accumulate Wealth. Plan the Future. Make Smarter Financial Decisions.*
 
 ### 1.3 Assumptions and Constraints
 
@@ -538,7 +581,7 @@ classDiagram
 | BR-21 | A User account MUST NOT be activated until its email address is verified. Activating a self-registered account MUST create a new customer Family whose single Member's User has the PARENT Role; activating through an accepted Invitation MUST create a Member in the inviting Family with the Invitation's intended Role and MUST NOT create a new Family. | User, Member, Family, Invitation | §3.2, §3.3, §3.4 |
 | BR-22 | An Invitation MUST expire after a defined validity period; a cancelled or expired Invitation cannot be accepted; an Invitation MUST NOT be issued to an email that already belongs to a User. | Invitation, User | §3.4 |
 | BR-23 | Removing a Member MUST delete its User (revoking access immediately) but MUST retain the Member record with status removed. All Transactions and other historical records keep their attribution to the removed Member; the removed Member's personal resources are retained within the Family and become manageable by the Family's PARENTs. | Member, User, Transaction, personal resources | §3.2, §3.4 |
-| BR-24 | No User may access data belonging to another Family. The ADMIN may see only a customer Family's operational information (name, status, number of Members, creation date) and never its financial information. The Platform Family MUST NOT hold financial data. | Family, User, all financial entities | §3.3, §4.4.2 |
+| BR-24 | No User may access data belonging to another Family. The ADMIN may see only a customer Family's operational information (name, status, number of Members, creation date) and its Users' account information (full name, email, Role, account status), and never its financial information. The Platform Family MUST NOT hold financial data. | Family, User, all financial entities | §3.3, §4.4.2 |
 | BR-25 | Financial access within a Family: a **personal** resource is viewed and managed by its owner Member, and PARENTs may also view (not manage) a CHILD Member's personal resources; a PARENT's personal resources are visible only to that PARENT. A **shared** resource is viewed by all active Members and managed by PARENTs; CHILDs may additionally record Transactions against shared Wallets. | Member, Role, all financial entities | §3.1, §3.5–§3.20 |
 | BR-26 | Only income and expense Transactions count as income or expense. A transfer between Wallets, an Asset acquisition or disposal (other than its gain or loss), borrowing, a loan principal repayment, and an Investment contribution or withdrawal MUST NOT be recognized as income or expense. An interest payment is an expense; a realized Investment return is income. | Transaction, Asset, Liability, Investment | §3.7, §3.19 |
 | BR-27 | Net Worth MUST equal total Assets minus total Liabilities, where total Assets = Wallet balances + Investment current values + Asset current values, and total Liabilities = outstanding Liability amounts. Each resource MUST be counted exactly once — shared resources once per Family, and internal transfers never. | Wallet, Investment, Asset, Liability | §3.9, §3.10, §3.19 |
@@ -757,7 +800,7 @@ The System shall allow Users to determine the financial adjustments required to 
 
 The purpose is to support investment monitoring and wealth accumulation rather than detailed trading or investment transaction execution.
 
-### 3.12 FinancialGoal Tracking
+### 3.12 Goal Tracking
 
 **Rationale:** FinancialGoals give Users and Families concrete financial targets, providing motivation and a measurable sense of progress toward their financial objectives.
 
@@ -1008,193 +1051,224 @@ After adding or editing data, Users should instantly see updated balances, budge
 
 ### 6.1 Main Business Flow — End-to-End Family Journey
 
-This flow describes the typical end-to-end interaction of a Family with the FFM system, from registration to daily financial management. An Individual follows the same flow and simply skips step 5.
+This flow describes the typical end-to-end journey through the FFM system, from platform setup through the five financial management activities of §1.2.1. It touches every supporting flow at least once; each step names the supporting flow (§6.2–§6.18) that elaborates it. In the example, Family F1 has Member M1 (PARENT) and Member M2 (CHILD). An Individual follows the same flow alone: they skip step 7 and perform M2's steps themselves.
 
-1. A Visitor registers an FFM account with a unique email address (UM-US-01).
-2. The Visitor verifies the email address; the System activates the account and creates a new Family F1 whose single Member M1 has the PARENT Role, seeded with predefined Categories (UM-US-02; BR-21).
-3. M1 logs into the System (SS-US-01).
-4. M1 sets the Family's reporting currency (FM-US-02).
-5. M1 invites another family member as a PARENT or CHILD (MM-US-01); the invitee accepts the invitation and verifies their email, becoming Member M2 of F1 (MM-US-02).
-6. M1 creates a shared Wallet W1 (e.g. Family Bank Account) and M2 creates a personal Wallet W2 (e.g. Pocket Money) (WM-US-01).
-7. M1 defines a shared Budget B1 for Category "Food" (BM-US-01).
-8. M1 records an income Transaction T1 (e.g. Salary) into W1 (TM-US-01).
-9. M2 records an expense Transaction T2 under "Food" from W1 (TM-US-01).
-10. M1 transfers money from W1 to W2 (TM-US-07).
-11. Members view the status of their Wallets and of Budget B1 (WM-US-03, BM-US-03).
-12. Members view Notifications if a Budget threshold or another condition is reached (NH-US-01).
-13. M1 views the consolidated Family Dashboard, including Net Worth (DB-US-04).
-14. Members log out of the System (SS-US-02).
+**Platform setup and onboarding**
+
+1. At first-time platform setup, the System is initialized with the Platform Family, its Platform Member, and the Platform User with the ADMIN Role (BR-32; RUNBOOK).
+2. A Visitor registers an FFM account with a unique email address (§6.2).
+3. The Visitor verifies the email address; the System activates the account and creates a new customer Family F1 whose single Member M1 has the PARENT Role, seeded with predefined Categories (BR-21) (§6.2).
+4. The ADMIN logs in, lists and searches customer Families and User accounts, and views F1's operational status without seeing any of its financial information (BR-24) (§6.4).
+5. M1 logs into the System (§6.2).
+6. M1 sets the Family's reporting currency and maintains exchange rates (§6.3).
+7. M1 invites another family member as a CHILD; the invitee accepts the invitation and verifies their email, becoming Member M2 of F1 (BR-22) (§6.3).
+
+**Financial Tracking — where does our money go?**
+
+8. M1 creates a shared Wallet W1 (e.g. Family Bank Account) and M2 creates a personal Wallet W2 (e.g. Pocket Money) (BR-25) (§6.5).
+9. M1 adds a Subcategory "Groceries" under the predefined Category "Food" (§6.6).
+10. M1 imports last month's bank statement into W1, reviews the records the System flags as invalid or duplicate, and confirms the import (BR-30) (§6.14).
+11. M1 records an income Transaction T1 (e.g. Salary) into W1 and sets up a RecurringTransaction for the monthly rent (§6.7).
+12. M2 photographs a grocery receipt; the System drafts an expense Transaction T2 from W1 with a suggested Category "Groceries"; M2 corrects the amount and confirms the draft (BR-34) (§6.15).
+13. M1 transfers money from W1 to W2 (§6.7).
+
+**Financial Control — are we managing our money effectively?**
+
+14. M1 defines a shared Budget B1 for Category "Food" (§6.8).
+15. When spending against B1 reaches its threshold, the System notifies the Members; they view the Notification and the status of B1 (§6.13, §6.8).
+
+**Wealth Management — how much wealth have we accumulated?**
+
+16. M1 records the Family apartment as a shared Asset and its mortgage as a shared Liability, then records a monthly mortgage repayment from W1 (BR-33) (§6.9).
+17. M1 creates a shared InvestmentPortfolio with a target asset allocation, adds an Investment, records a contribution from W1, and reviews the portfolio's performance (§6.10).
+
+**Financial Planning — are we prepared for our future?**
+
+18. M1 creates a shared FinancialGoal "Travel" with a target amount and date and earmarks part of W1 for it, then records a contribution to the Goal; the System updates the Goal's progress (BR-10, BR-28) (§6.11).
+19. M1 creates a FinancialPlan for the year that includes the "Travel" Goal and projects the Family's future financial position (§6.12).
+
+**Financial Intelligence — what should we know, and what can we do better?**
+
+20. The System detects that "Food" spending is trending above B1 and generates a FinancialInsight; M1 views its explanation and supporting information (BR-35, BR-36) (§6.16).
+21. M2 asks the AI Financial Assistant how much they can still spend this month; M1 asks it to put a fixed amount into the "Travel" Goal every month, and the Assistant prepares the activity for M1 to confirm (BR-34) (§6.17).
+
+**Review and close**
+
+22. M1 views the consolidated Family Dashboard, including Net Worth, opens a Financial Report, and exports it (§6.18, §6.14).
+23. The Members and the ADMIN log out of the System (§6.2).
 
 ### 6.2 Supporting BF — Account Access and Recovery
 
 This flow describes how a person gets and keeps access to the System.
 
-1. A Visitor registers an account and verifies the email address (UM-US-01, UM-US-02); an unverified account cannot sign in (BR-21).
-2. The User logs in and logs out (SS-US-01, SS-US-02).
-3. A User who has lost access requests account recovery and regains access via the verified email address (SS-US-03).
-4. The User views and updates their own profile and account information (UM-US-03, UM-US-04).
+1. A Visitor registers an account and verifies the email address; an unverified account cannot sign in (BR-21).
+2. The User logs in and logs out.
+3. A User who has lost access requests account recovery and regains access via the verified email address.
+4. The User views and updates their own profile and changes their password.
 
 ### 6.3 Supporting BF — Family and Member Management
 
 This flow describes how a PARENT manages the Family and its Members.
 
-1. The PARENT views the Family and updates its settings, including reporting currency and exchange rates (FM-US-01, FM-US-02, FM-US-03).
-2. The PARENT invites a person by email with an intended Role (MM-US-01); the invitation expires if not accepted in time (BR-22).
-3. The invitee accepts the invitation and verifies their email (MM-US-02).
-4. The PARENT lists Members and pending invitations, and cancels an invitation that is no longer wanted (MM-US-03, MM-US-04).
-5. The PARENT changes a Member's Role (MM-US-05); a change that would leave the Family without a PARENT is rejected (BR-20).
-6. The PARENT removes a Member (MM-US-06); the Member's User is deleted while history and personal resources are preserved (BR-23); a removal that would leave the Family without a PARENT is rejected (BR-20).
+1. The PARENT views the Family and updates its settings, including reporting currency, and maintains exchange rates.
+2. The PARENT invites a person by email with an intended Role; the invitation expires if not accepted in time (BR-22).
+3. The invitee accepts the invitation and verifies their email.
+4. The PARENT lists Members and pending invitations, views a Member, and cancels an invitation that is no longer wanted.
+5. The PARENT changes a Member's Role; a change that would leave the Family without a PARENT is rejected (BR-20).
+6. The PARENT removes a Member; the Member's User is deleted while history and personal resources are preserved (BR-23); a removal that would leave the Family without a PARENT is rejected (BR-20).
 
 ### 6.4 Supporting BF — Platform Administration
 
 This flow describes how the ADMIN operates the platform. The ADMIN never sees a customer Family's financial information (BR-24).
 
-1. The ADMIN lists customer Families with their operational information (FM-US-04).
-2. The ADMIN views a customer Family's operational details (FM-US-05).
-3. The ADMIN suspends a Family (e.g. for abuse or at the Family's request); its Users can no longer log in (FM-US-06; BR-16).
-4. The ADMIN reactivates a suspended Family (FM-US-07).
-5. The ADMIN closes a suspended Family, permanently deleting its data (FM-US-08; BR-17).
+1. The ADMIN lists customer Families with their operational information and searches for a Family by name or status.
+2. The ADMIN lists User accounts with their Family, Role, and account status (e.g. to locate a Family from a support request) (BR-24).
+3. The ADMIN views a customer Family's operational details.
+4. The ADMIN suspends a Family (e.g. for abuse or at the Family's request); its Users can no longer log in (BR-16).
+5. The ADMIN reactivates a suspended Family.
+6. The ADMIN closes a suspended Family, permanently deleting its data (BR-17).
 
 ### 6.5 Supporting BF — Wallet Management
 
 This flow describes how Users manage Wallets as sources of money.
 
-1. The User views the list of Wallets they may see — their own personal Wallets and the Family's shared Wallets (WM-US-02; BR-25).
-2. The User selects a Wallet W1 to view details (WM-US-03).
-3. The User updates a Wallet or sets it as default if needed (WM-US-04, WM-US-05).
-4. The User deletes a Wallet that is no longer used (WM-US-06).
+1. The User views the list of Wallets they may see — their own personal Wallets and the Family's shared Wallets (BR-25).
+2. The User selects a Wallet W1 to view details.
+3. The User updates a Wallet or sets it as default if needed.
+4. The User deletes a Wallet that is no longer used.
 
 ### 6.6 Supporting BF — Category Management
 
 This flow describes how a Family maintains its Category structure.
 
-1. The User views the Family's Categories, including predefined Categories and Subcategories (CM-US-02).
-2. The User selects a Category C1 to view details (CM-US-03).
-3. A PARENT creates, updates, or deletes a Category if needed (CM-US-01, CM-US-04, CM-US-05).
+1. The User views the Family's Categories, including predefined Categories and Subcategories.
+2. The User selects a Category C1 to view details.
+3. A PARENT creates, updates, or deletes a Category if needed.
 
 ### 6.7 Supporting BF — Transaction Management
 
 This flow describes how Users record financial activities.
 
-1. The User records an income or expense Transaction (TM-US-01) or a transfer between Wallets (TM-US-07).
-2. The User sets up a RecurringTransaction for a regular activity (TM-US-08); the System generates its Transactions when due and notifies the User (NH-US-01). The User stops the schedule when no longer needed (TM-US-09).
-3. The User views and filters the list of Transactions (TM-US-02, TM-US-06) and views details of a Transaction (TM-US-03).
-4. The User updates or deletes a Transaction (TM-US-04, TM-US-05); the System updates balances and derived figures (BR-31).
-5. The User views the change history of a Transaction (TM-US-10).
-6. Activities involving Assets, Liabilities, and Investments are recorded from those Features (AM-US-06, LM-US-05, IP-US-09) and appear in the Transaction list.
+1. The User records an income or expense Transaction or a transfer between Wallets.
+2. The User sets up a RecurringTransaction for a regular activity; the System generates its Transactions when due and notifies the User. The User lists, updates, or deletes schedules; deleting a schedule keeps the Transactions it already generated.
+3. The User views and searches the list of Transactions and views details of a Transaction.
+4. The User updates or deletes a Transaction; the System updates balances and derived figures (BR-31).
+5. The User views the change history of a Transaction.
+6. Activities involving Assets, Liabilities, and Investments are recorded from those Features and appear in the Transaction list.
 
 ### 6.8 Supporting BF — Budget Management
 
 This flow describes how Users plan and monitor Budgets.
 
-1. The User views the list of personal and shared Budgets (BM-US-02).
-2. The User views detailed Budget status and remaining amount (BM-US-03).
-3. The User updates a Budget if needed (BM-US-04).
-4. The User deletes a Budget when it is no longer required (BM-US-05).
-5. A PARENT reviews consolidated Family Budget performance (BM-US-06).
+1. The User views the list of personal and shared Budgets.
+2. The User views detailed Budget status and remaining amount.
+3. The User updates a Budget if needed.
+4. The User deletes a Budget when it is no longer required.
+5. A PARENT reviews consolidated Family Budget performance.
 
 ### 6.9 Supporting BF — Asset and Liability Management
 
 This flow describes how Users track what they own and what they owe.
 
-1. The User records an Asset (e.g. gold, an apartment) with its acquisition value (AM-US-01) and views Assets (AM-US-02, AM-US-03).
-2. The User updates an Asset's valuation as its value changes (AM-US-04; BR-15) and records acquisitions and disposals (AM-US-06).
-3. The User records a Liability (e.g. a mortgage) with its terms (LM-US-01) and views Liabilities (LM-US-02, LM-US-03).
-4. The User records repayments and other Liability activities (LM-US-05); the System reduces the outstanding amount and marks the Liability settled at 0 (BR-33).
-5. The User updates a Liability's terms if needed, and deletes an Asset or Liability recorded by mistake (LM-US-04, AM-US-05, LM-US-06).
-6. The System notifies the User of upcoming repayments and Asset maturity dates (NH-US-01).
+1. The User records an Asset (e.g. gold, an apartment) with its acquisition value and views Assets.
+2. The User updates an Asset's valuation as its value changes (BR-15) and records acquisitions and disposals.
+3. The User records a Liability (e.g. a mortgage) with its terms and views Liabilities.
+4. The User records repayments and other Liability activities; the System reduces the outstanding amount and marks the Liability settled at 0 (BR-33).
+5. The User updates an Asset's or a Liability's details if needed, and deletes one recorded by mistake.
+6. The System notifies the User of upcoming repayments and Asset maturity dates.
 
 ### 6.10 Supporting BF — Investment Management
 
 This flow describes how Users monitor Investments. A Family may hold several personal or shared InvestmentPortfolios (BR-11).
 
-1. The User creates an InvestmentPortfolio and defines its target asset allocation (IP-US-01, IP-US-04).
-2. The User adds Investments and records contributions, acquisitions, disposals, withdrawals, and returns (IP-US-06, IP-US-09).
-3. The User updates Investment current values (IP-US-07; BR-15).
-4. The User lists and views InvestmentPortfolios (IP-US-02, IP-US-03) and their performance, including Profit/Loss and XIRR (IP-US-10).
-5. The User reviews the adjustments required to reach the target allocation (IP-US-11).
-6. The User deletes an Investment or an InvestmentPortfolio that is no longer held (IP-US-08, IP-US-05).
+1. The User creates an InvestmentPortfolio and defines its target asset allocation.
+2. The User adds Investments and records contributions, acquisitions, disposals, withdrawals, and returns.
+3. The User views an Investment and updates its current value (BR-15).
+4. The User lists and views InvestmentPortfolios and their performance, including Profit/Loss and XIRR.
+5. The User reviews the adjustments required to reach the target allocation.
+6. The User deletes an Investment or an InvestmentPortfolio that is no longer held.
 
-### 6.11 Supporting BF — FinancialGoal Management
+### 6.11 Supporting BF — Goal Management
 
 This flow describes how Users manage FinancialGoals.
 
-1. The User creates a personal or shared FinancialGoal with a target amount and time frame (FG-US-01).
-2. The User earmarks financial resources for the Goal (FG-US-07; BR-28) and records contributions or withdrawals (FG-US-08; BR-10).
-3. The User views Goal progress and achievement status (FG-US-02, FG-US-03).
-4. The User updates the Goal if needed (FG-US-04).
-5. The User closes the Goal when completed (FG-US-05).
-6. The User deletes a Goal that is no longer needed (FG-US-06; BR-14).
+1. The User creates a personal or shared FinancialGoal with a target amount and time frame.
+2. The User earmarks financial resources for the Goal (BR-28) and records contributions or withdrawals (BR-10).
+3. The User views Goal progress and achievement status.
+4. The User updates the Goal if needed.
+5. The User closes the Goal when completed.
+6. The User deletes a Goal that is no longer needed (BR-14).
 
 ### 6.12 Supporting BF — Financial Planning
 
 This flow describes how Users plan their financial future.
 
-1. The User creates a FinancialPlan for a period with expected income, expenses, savings, investments, debt repayments, and included FinancialGoals (FP-US-01).
-2. The User lists FinancialPlans (FP-US-02) and compares a plan against actual results (FP-US-03).
-3. The User projects the future financial position from defined assumptions (FP-US-06).
-4. The User compares alternative scenarios and their impact on the future position and FinancialGoals (FP-US-07).
-5. The User updates or deletes the plan (FP-US-04, FP-US-05).
+1. The User creates a FinancialPlan for a period with expected income, expenses, savings, investments, debt repayments, and included FinancialGoals.
+2. The User lists and views FinancialPlans and compares a plan against actual results.
+3. The User projects the future financial position from defined assumptions.
+4. The User compares alternative scenarios and their impact on the future position and FinancialGoals.
+5. The User updates or deletes the plan.
 
 ### 6.13 Supporting BF — Notification Handling
 
 This flow describes how the System communicates important events.
 
-1. The User sets Notification preferences (NH-US-06).
-2. The User views the list of Notifications (NH-US-01).
-3. The User views a Notification (NH-US-02).
-4. The User marks a Notification as read or unread, or dismisses it (NH-US-03, NH-US-04, NH-US-05).
+1. The User sets Notification preferences.
+2. The User views the list of Notifications.
+3. The User views a Notification.
+4. The User marks a Notification as read or unread, or dismisses it.
 
 ### 6.14 Supporting BF — Data Import and Export
 
 This flow describes how Users move financial data in and out of the System.
 
-1. The User uploads a supported file (e.g. a spreadsheet or transaction statement) for a Wallet (IE-US-01).
+1. The User uploads a supported file (e.g. a spreadsheet or transaction statement) for a Wallet.
 2. The System validates the records and flags invalid records and potential duplicates (BR-30).
-3. The User reviews the staged records, chooses which to keep, and confirms or discards the import (IE-US-02).
-4. The User exports financial data or a Financial Report in a supported format (IE-US-03, IE-US-04).
+3. The User reviews the staged records, chooses which to keep, and confirms or discards the import.
+4. The User exports financial data or a Financial Report in a supported format.
 
 ### 6.15 Supporting BF — AI Data Capture
 
 This flow describes how Users record financial information with AI assistance instead of typing every field.
 
-1. The User describes a Transaction in natural language or by voice, photographs a receipt, or uploads a financial document (ADC-US-01, ADC-US-02, ADC-US-03, ADC-US-04).
+1. The User describes a Transaction in natural language or by voice, photographs a receipt, or uploads a financial document.
 2. The System extracts the amount, date, description, and other available details, suggests a Category and Wallet from the Family's history, and flags potential duplicates and incomplete or inconsistent records (BR-30, BR-37).
-3. The User reviews and corrects the TransactionDraft, then confirms or discards it (ADC-US-05); only a confirmed draft becomes a Transaction (BR-34).
-4. The User gives feedback on a suggestion (ADC-US-06; BR-37).
-5. *Alternative:* if the System cannot extract the required details, it says what is missing; the User completes the draft or records the Transaction manually (TM-US-01).
+3. The User lists pending TransactionDrafts, then reviews and corrects a draft and confirms or discards it; only a confirmed draft becomes a Transaction (BR-34).
+4. The User gives feedback on a suggestion (BR-37).
+5. *Alternative:* if the System cannot extract the required details, it says what is missing; the User completes the draft or records the Transaction manually.
 
 ### 6.16 Supporting BF — Financial Insights
 
 This flow describes how the System analyzes financial information and surfaces insights.
 
-1. The System analyzes the financial information each User may see and generates FinancialInsights — spending patterns, trends, unusual activities, potential Budget overruns, risks, FinancialPlan deviations, and improvement opportunities (BR-35). *System-internal step; no User Story.*
-2. When a significant financial event or potential problem is identified, the System notifies the affected Users (FI-US-03, NH-US-01).
-3. The User views their FinancialInsights (FI-US-01) and each insight's explanation and supporting information (FI-US-02; BR-36).
-4. The User dismisses or rates an insight (FI-US-04, FI-US-05; BR-37).
-5. A PARENT views Family-wide insights (FI-US-06; BR-35).
+1. The System analyzes the financial information each User may see and generates FinancialInsights — spending patterns, trends, unusual activities, potential Budget overruns, risks, FinancialPlan deviations, and improvement opportunities (BR-35).
+2. When a significant financial event or potential problem is identified, the System notifies the affected Users.
+3. The User lists their FinancialInsights and views each insight's explanation and supporting information (BR-36).
+4. The User dismisses or rates an insight (BR-37).
+5. A PARENT views Family-wide insights (BR-35).
 
 ### 6.17 Supporting BF — AI Financial Assistant
 
 This flow describes how Users interact with their financial information in natural language.
 
-1. The User asks a question about their finances (AFA-US-01); the AI Financial Assistant answers with supporting information, labels facts versus estimates, or states that the information is insufficient (BR-35, BR-36).
-2. The User evaluates a scenario or the feasibility of a FinancialGoal (AFA-US-02).
-3. The User states an intention (e.g. "put 2,000,000 into the Travel goal every month"); the Assistant prepares the corresponding financial activity, and the User confirms, edits, or rejects it (AFA-US-03; BR-34).
-4. The User reviews or deletes past conversations (AFA-US-04, AFA-US-05).
+1. The User asks a question about their finances; the AI Financial Assistant answers with supporting information, labels facts versus estimates, or states that the information is insufficient (BR-35, BR-36).
+2. The User evaluates a scenario or the feasibility of a FinancialGoal.
+3. The User states an intention (e.g. "put 2,000,000 into the Travel goal every month"); the Assistant prepares the corresponding financial activity, and the User confirms, edits, or rejects it (BR-34).
+4. The User lists, reopens, or deletes past conversations.
 
 ### 6.18 Supporting BF — Reporting and Dashboard
 
 This flow describes how Users review financial information.
 
-1. The User opens the Dashboard (DB-US-01) or a Financial Report (RPT-US-01..03, RPT-US-06, RPT-US-07).
-2. The User filters by date range and scope (DB-US-02, RPT-US-04, RPT-US-05).
-3. A PARENT views the consolidated Family Dashboard and Financial Reports (DB-US-04, RPT-US-08).
-4. The User navigates from a summary to its detail screen (DB-US-03).
+1. The User opens the Dashboard or a Financial Report.
+2. The User filters by date range and scope.
+3. A PARENT views the consolidated Family Dashboard and Financial Reports.
+4. The User navigates from a summary to its detail screen.
 
-> **Forward traceability:** every step in a flow that requires a user action or a system decision
-> MUST map to at least one User Story in §7. If a step has no corresponding story, either the
-> story is missing or the step is purely internal — document which in a note on the step.
+> **Traceability:** Business flows are written before Features and User Stories and do not reference them.
+> Traceability runs the other way: every Feature and User Story in §7 MUST trace to a §2 Domain Entity or to a
+> step of a flow in this section (see the §7 derivation principle). A flow step that requires a user action or a
+> system decision but has no corresponding story means §7 is incomplete; a purely internal step needs no story.
 
 ---
 
@@ -1231,7 +1305,9 @@ Ensures secure access to the System by allowing Users to log in, log out, and re
 
 **As a/an** ADMIN, PARENT, or CHILD, **I want to** log in to the System with my email and password **so that** I can securely access my own account and the data/actions permitted to my Role.
 
+
 #### 7.1.2 SS-US-02: Logout (ADMIN, PARENT, CHILD) [MVP]
+
 
 #### 7.1.3 SS-US-03: Recover Account Access (ADMIN, PARENT, CHILD)
 
@@ -1239,13 +1315,18 @@ Ensures secure access to the System by allowing Users to log in, log out, and re
 
 ### 7.2 User Management (UM)
 
-Lets a Visitor register and activate an FFM account, and lets every User manage their own account information. Registering creates a new Family (BR-21); joining an existing Family happens through an Invitation instead (§7.4 MM-US-02).
+Lets a Visitor register and activate an FFM account, and lets every User manage their own account information. The ADMIN can list User accounts across the platform (e.g. to locate a Family from a support request) without any access to financial information (BR-24). Registering creates a new Family (BR-21); joining an existing Family happens through an Invitation instead (§7.4 MM-US-08).
 
 #### 7.2.1 UM-US-01: Register an FFM Account (Visitor) [MVP]
 
-#### 7.2.2 UM-US-02: Verify My Email Address (Visitor) [MVP]
 
-#### 7.2.3 UM-US-03: View My Profile (ADMIN, PARENT, CHILD)
+#### 7.2.2 UM-US-02: List Users (ADMIN)
+
+
+#### 7.2.3 UM-US-03: Search Users (ADMIN)
+
+
+#### 7.2.4 UM-US-04: View My Profile (ADMIN, PARENT, CHILD)
 
 **As a/an** ADMIN, PARENT, or CHILD, **I want to** view my own profile details **so that** I can confirm my account information before editing it.
 
@@ -1261,7 +1342,14 @@ Scenario: View own profile successfully
     And the System does not show any other User's profile information
 ```
 
-#### 7.2.4 UM-US-04: Update My Profile (ADMIN, PARENT, CHILD)
+
+#### 7.2.5 UM-US-05: Update My Profile (ADMIN, PARENT, CHILD)
+
+
+#### 7.2.6 UM-US-06: Verify My Email Address (Visitor) [MVP]
+
+
+#### 7.2.7 UM-US-07: Change My Password (ADMIN, PARENT, CHILD)
 
 ---
 
@@ -1269,13 +1357,7 @@ Scenario: View own profile successfully
 
 Lets Members see and configure their Family, and lets the ADMIN manage customer Families' operational status without ever seeing their financial information (BR-24).
 
-#### 7.3.1 FM-US-01: View My Family (PARENT, CHILD)
-
-#### 7.3.2 FM-US-02: Update the Family Settings (PARENT)
-
-#### 7.3.3 FM-US-03: Maintain Exchange Rates (PARENT)
-
-#### 7.3.4 FM-US-04: List Families (ADMIN)
+#### 7.3.1 FM-US-01: List Families (ADMIN)
 
 **As an** ADMIN, **I want to** list the customer Families on the platform **so that** I can see their operational status before suspending, reactivating, or closing one.
 
@@ -1292,9 +1374,48 @@ Scenario: List Families successfully
     And the System does not show any Family's Wallets, Transactions, Budgets, Assets, Liabilities, InvestmentPortfolios, FinancialGoals, FinancialPlans, or Notifications (BR-24)
 ```
 
-#### 7.3.5 FM-US-05: View a Family (ADMIN)
 
-#### 7.3.6 FM-US-06: Suspend a Family (ADMIN)
+#### 7.3.2 FM-US-02: Search Families (ADMIN)
+
+
+#### 7.3.3 FM-US-03: View My Family (PARENT, CHILD)
+
+
+#### 7.3.4 FM-US-04: View a Family (ADMIN)
+
+
+#### 7.3.5 FM-US-05: Update the Family Settings (PARENT)
+
+
+#### 7.3.6 FM-US-06: Close a Family (ADMIN)
+
+**As an** ADMIN, **I want to** permanently close a customer Family **so that** Families that will never use the platform again — and their data — don't remain in the System indefinitely.
+
+**Acceptance Criteria:**
+
+```gherkin
+Background:
+  Given the ADMIN is logged in
+
+Scenario: Reject closing an active Family
+  Given a customer Family "Truong Family" is active
+  When the ADMIN selects the Family and taps "Close"
+  Then the System does not close the Family
+    And the System shows error "Family must be suspended before it can be closed" (BR-17)
+
+Scenario: Close a suspended Family successfully
+  Given a customer Family "Truong Family" is suspended
+  When the ADMIN selects the Family and taps "Close"
+    And the ADMIN confirms the closure
+  Then the System permanently deletes the Family together with its Members, Users, and all of its financial data (BR-17, §2.3 Composition)
+    And the System shows message "Family closed"
+```
+
+
+#### 7.3.7 FM-US-07: Maintain Exchange Rates (PARENT)
+
+
+#### 7.3.8 FM-US-08: Suspend a Family (ADMIN)
 
 **As an** ADMIN, **I want to** suspend a customer Family **so that** its Members can no longer access the platform, without losing the Family's financial data.
 
@@ -1319,31 +1440,8 @@ Scenario: Reject login for a User of a suspended Family
     And the System shows error "Account is suspended"
 ```
 
-#### 7.3.7 FM-US-07: Reactivate a Family (ADMIN)
 
-#### 7.3.8 FM-US-08: Close a Family (ADMIN)
-
-**As an** ADMIN, **I want to** permanently close a customer Family **so that** Families that will never use the platform again — and their data — don't remain in the System indefinitely.
-
-**Acceptance Criteria:**
-
-```gherkin
-Background:
-  Given the ADMIN is logged in
-
-Scenario: Reject closing an active Family
-  Given a customer Family "Truong Family" is active
-  When the ADMIN selects the Family and taps "Close"
-  Then the System does not close the Family
-    And the System shows error "Family must be suspended before it can be closed" (BR-17)
-
-Scenario: Close a suspended Family successfully
-  Given a customer Family "Truong Family" is suspended
-  When the ADMIN selects the Family and taps "Close"
-    And the ADMIN confirms the closure
-  Then the System permanently deletes the Family together with its Members, Users, and all of its financial data (BR-17, §2.3 Composition)
-    And the System shows message "Family closed"
-```
+#### 7.3.9 FM-US-09: Reactivate a Family (ADMIN)
 
 ---
 
@@ -1353,15 +1451,26 @@ Lets PARENTs grow and maintain their Family: invite people by email with an inte
 
 #### 7.4.1 MM-US-01: Invite a Member (PARENT)
 
-#### 7.4.2 MM-US-02: Accept an Invitation (Visitor)
 
-#### 7.4.3 MM-US-03: List Members and Pending Invitations (PARENT)
+#### 7.4.2 MM-US-02: List Members and Pending Invitations (PARENT)
 
-#### 7.4.4 MM-US-04: Cancel a Pending Invitation (PARENT)
+
+#### 7.4.3 MM-US-03: Search Members (PARENT)
+
+
+#### 7.4.4 MM-US-04: View a Member (PARENT)
+
 
 #### 7.4.5 MM-US-05: Change a Member's Role (PARENT)
 
+
 #### 7.4.6 MM-US-06: Remove a Member (PARENT)
+
+
+#### 7.4.7 MM-US-07: Cancel a Pending Invitation (PARENT)
+
+
+#### 7.4.8 MM-US-08: Accept an Invitation (Visitor)
 
 ---
 
@@ -1371,13 +1480,18 @@ Allows Users to create and manage personal and shared Wallets that represent dif
 
 #### 7.5.1 WM-US-01: Create a Wallet (PARENT, CHILD) [MVP]
 
+
 #### 7.5.2 WM-US-02: List Wallets (PARENT, CHILD) [MVP]
 
-#### 7.5.3 WM-US-03: View a Wallet (PARENT, CHILD) [MVP]
 
-#### 7.5.4 WM-US-04: Update a Wallet (PARENT, CHILD)
+#### 7.5.3 WM-US-03: Search Wallets (PARENT, CHILD)
 
-#### 7.5.5 WM-US-05: Set a Wallet as default (PARENT, CHILD)
+
+#### 7.5.4 WM-US-04: View a Wallet (PARENT, CHILD) [MVP]
+
+
+#### 7.5.5 WM-US-05: Update a Wallet (PARENT, CHILD)
+
 
 #### 7.5.6 WM-US-06: Delete a Wallet (PARENT, CHILD)
 
@@ -1403,6 +1517,9 @@ Scenario: Warn before deleting a Wallet with existing Transactions
   Then the System shows a confirmation warning that its Transactions and RecurringTransactions will also be permanently deleted
 ```
 
+
+#### 7.5.7 WM-US-07: Set a Wallet as default (PARENT, CHILD)
+
 ---
 
 ### 7.6 Category Management (CM)
@@ -1411,13 +1528,20 @@ Enables a Family to maintain its own Category structure — predefined and Famil
 
 #### 7.6.1 CM-US-01: Create a Category (PARENT) [MVP]
 
+
 #### 7.6.2 CM-US-02: List Categories (PARENT, CHILD) [MVP]
 
-#### 7.6.3 CM-US-03: View a Category (PARENT, CHILD)
 
-#### 7.6.4 CM-US-04: Update a Category (PARENT)
+#### 7.6.3 CM-US-03: Search Categories (PARENT, CHILD)
 
-#### 7.6.5 CM-US-05: Delete a Category (PARENT)
+
+#### 7.6.4 CM-US-04: View a Category (PARENT, CHILD)
+
+
+#### 7.6.5 CM-US-05: Update a Category (PARENT)
+
+
+#### 7.6.6 CM-US-06: Delete a Category (PARENT)
 
 ---
 
@@ -1507,15 +1631,11 @@ Scenario: Link an income transaction to a FinancialGoal (BR-10)
    And the System shows message "Transaction created successfully"
 ```
 
+
 #### 7.7.2 TM-US-02: List Transactions (PARENT, CHILD) [MVP]
 
-#### 7.7.3 TM-US-03: View a Transaction (PARENT, CHILD) [MVP]
 
-#### 7.7.4 TM-US-04: Update a Transaction (PARENT, CHILD)
-
-#### 7.7.5 TM-US-05: Delete a Transaction (PARENT, CHILD)
-
-#### 7.7.6 TM-US-06: Filter Transactions by Wallet, Category, Type, or Date Range (PARENT, CHILD)
+#### 7.7.3 TM-US-03: Search Transactions by Wallet, Category, Type, or Date Range (PARENT, CHILD)
 
 **As a** PARENT or CHILD, **I want to** filter the Transaction list by Wallet, Category, type, or date range **so that** I can find specific Transactions quickly as the history grows.
 
@@ -1544,13 +1664,32 @@ Scenario: No Transactions match the filter
   Then the System shows an empty state message "No transactions found"
 ```
 
-#### 7.7.7 TM-US-07: Transfer Money Between Wallets (PARENT, CHILD)
 
-#### 7.7.8 TM-US-08: Create a RecurringTransaction (PARENT, CHILD)
+#### 7.7.4 TM-US-04: View a Transaction (PARENT, CHILD) [MVP]
 
-#### 7.7.9 TM-US-09: Stop a RecurringTransaction (PARENT, CHILD)
 
-#### 7.7.10 TM-US-10: View a Transaction's Change History (PARENT, CHILD)
+#### 7.7.5 TM-US-05: Update a Transaction (PARENT, CHILD)
+
+
+#### 7.7.6 TM-US-06: Delete a Transaction (PARENT, CHILD)
+
+
+#### 7.7.7 TM-US-07: Create a RecurringTransaction (PARENT, CHILD)
+
+
+#### 7.7.8 TM-US-08: List RecurringTransactions (PARENT, CHILD)
+
+
+#### 7.7.9 TM-US-09: Update a RecurringTransaction (PARENT, CHILD)
+
+
+#### 7.7.10 TM-US-10: Delete a RecurringTransaction (PARENT, CHILD)
+
+
+#### 7.7.11 TM-US-11: Transfer Money Between Wallets (PARENT, CHILD)
+
+
+#### 7.7.12 TM-US-12: View a Transaction's Change History (PARENT, CHILD)
 
 ---
 
@@ -1560,15 +1699,23 @@ Allows Users to plan and monitor spending by defining personal or shared Budgets
 
 #### 7.8.1 BM-US-01: Create a Budget (PARENT, CHILD) [MVP]
 
+
 #### 7.8.2 BM-US-02: List Budgets (PARENT, CHILD) [MVP]
 
-#### 7.8.3 BM-US-03: View a Budget (PARENT, CHILD) [MVP]
 
-#### 7.8.4 BM-US-04: Update a Budget (PARENT, CHILD)
+#### 7.8.3 BM-US-03: Search Budgets (PARENT, CHILD)
 
-#### 7.8.5 BM-US-05: Delete a Budget (PARENT, CHILD)
 
-#### 7.8.6 BM-US-06: View Family Budget Performance (PARENT)
+#### 7.8.4 BM-US-04: View a Budget (PARENT, CHILD) [MVP]
+
+
+#### 7.8.5 BM-US-05: Update a Budget (PARENT, CHILD)
+
+
+#### 7.8.6 BM-US-06: Delete a Budget (PARENT, CHILD)
+
+
+#### 7.8.7 BM-US-07: View Family Budget Performance (PARENT)
 
 ---
 
@@ -1578,15 +1725,26 @@ Allows Users to record personal and shared Assets that are not already represent
 
 #### 7.9.1 AM-US-01: Create an Asset (PARENT, CHILD)
 
+
 #### 7.9.2 AM-US-02: List Assets (PARENT, CHILD)
 
-#### 7.9.3 AM-US-03: View an Asset (PARENT, CHILD)
 
-#### 7.9.4 AM-US-04: Update an Asset's Valuation (PARENT, CHILD)
+#### 7.9.3 AM-US-03: Search Assets (PARENT, CHILD)
 
-#### 7.9.5 AM-US-05: Delete an Asset (PARENT, CHILD)
 
-#### 7.9.6 AM-US-06: Record an Asset Acquisition or Disposal (PARENT, CHILD)
+#### 7.9.4 AM-US-04: View an Asset (PARENT, CHILD)
+
+
+#### 7.9.5 AM-US-05: Update an Asset (PARENT, CHILD)
+
+
+#### 7.9.6 AM-US-06: Delete an Asset (PARENT, CHILD)
+
+
+#### 7.9.7 AM-US-07: Update an Asset's Valuation (PARENT, CHILD)
+
+
+#### 7.9.8 AM-US-08: Record an Asset Acquisition or Disposal (PARENT, CHILD)
 
 ---
 
@@ -1596,61 +1754,90 @@ Allows Users to record personal and shared Liabilities, track outstanding amount
 
 #### 7.10.1 LM-US-01: Create a Liability (PARENT, CHILD)
 
+
 #### 7.10.2 LM-US-02: List Liabilities (PARENT, CHILD)
 
-#### 7.10.3 LM-US-03: View a Liability (PARENT, CHILD)
 
-#### 7.10.4 LM-US-04: Update a Liability (PARENT, CHILD)
+#### 7.10.3 LM-US-03: Search Liabilities (PARENT, CHILD)
 
-#### 7.10.5 LM-US-05: Record a Liability Activity (PARENT, CHILD)
+
+#### 7.10.4 LM-US-04: View a Liability (PARENT, CHILD)
+
+
+#### 7.10.5 LM-US-05: Update a Liability (PARENT, CHILD)
+
 
 #### 7.10.6 LM-US-06: Delete a Liability (PARENT, CHILD)
 
+
+#### 7.10.7 LM-US-07: Record a Liability Activity (PARENT, CHILD)
+
 ---
 
-### 7.11 InvestmentPortfolio (IP)
+### 7.11 Investment Management (IM)
 
 Enables Users to create personal or shared InvestmentPortfolios, record Investments and their activities, and monitor performance (Profit/Loss, XIRR) and allocation against a target.
 
-#### 7.11.1 IP-US-01: Create an InvestmentPortfolio (PARENT, CHILD)
+#### 7.11.1 IM-US-01: Create an InvestmentPortfolio (PARENT, CHILD)
 
-#### 7.11.2 IP-US-02: List InvestmentPortfolios (PARENT, CHILD)
 
-#### 7.11.3 IP-US-03: View an InvestmentPortfolio (PARENT, CHILD)
+#### 7.11.2 IM-US-02: List InvestmentPortfolios (PARENT, CHILD)
 
-#### 7.11.4 IP-US-04: Update the InvestmentPortfolio Settings (PARENT, CHILD)
 
-#### 7.11.5 IP-US-05: Delete an InvestmentPortfolio (PARENT, CHILD)
+#### 7.11.3 IM-US-03: View an InvestmentPortfolio (PARENT, CHILD)
 
-#### 7.11.6 IP-US-06: Add an Investment (PARENT, CHILD)
 
-#### 7.11.7 IP-US-07: Update an Investment (PARENT, CHILD)
+#### 7.11.4 IM-US-04: Update the InvestmentPortfolio Settings (PARENT, CHILD)
 
-#### 7.11.8 IP-US-08: Delete an Investment (PARENT, CHILD)
 
-#### 7.11.9 IP-US-09: Record an Investment Activity (PARENT, CHILD)
+#### 7.11.5 IM-US-05: Delete an InvestmentPortfolio (PARENT, CHILD)
 
-#### 7.11.10 IP-US-10: View InvestmentPortfolio Performance (PARENT, CHILD)
 
-#### 7.11.11 IP-US-11: View Rebalancing Adjustments (PARENT, CHILD)
+#### 7.11.6 IM-US-06: Add an Investment (PARENT, CHILD)
+
+
+#### 7.11.7 IM-US-07: Search Investments (PARENT, CHILD)
+
+
+#### 7.11.8 IM-US-08: View an Investment (PARENT, CHILD)
+
+
+#### 7.11.9 IM-US-09: Update an Investment (PARENT, CHILD)
+
+
+#### 7.11.10 IM-US-10: Delete an Investment (PARENT, CHILD)
+
+
+#### 7.11.11 IM-US-11: Record an Investment Activity (PARENT, CHILD)
+
+
+#### 7.11.12 IM-US-12: View InvestmentPortfolio Performance (PARENT, CHILD)
+
+
+#### 7.11.13 IM-US-13: View Rebalancing Adjustments (PARENT, CHILD)
 
 ---
 
-### 7.12 FinancialGoal (FG)
+### 7.12 Goal Management (GM)
 
 Allows Users to define personal or shared FinancialGoals, earmark financial resources for them, and track progress toward achieving them.
 
-#### 7.12.1 FG-US-01: Create a FinancialGoal (PARENT, CHILD)
+#### 7.12.1 GM-US-01: Create a FinancialGoal (PARENT, CHILD)
 
-#### 7.12.2 FG-US-02: List FinancialGoals (PARENT, CHILD)
 
-#### 7.12.3 FG-US-03: View a FinancialGoal (PARENT, CHILD)
+#### 7.12.2 GM-US-02: List FinancialGoals (PARENT, CHILD)
 
-#### 7.12.4 FG-US-04: Update a FinancialGoal (PARENT, CHILD)
 
-#### 7.12.5 FG-US-05: Close a FinancialGoal (PARENT, CHILD)
+#### 7.12.3 GM-US-03: Search FinancialGoals (PARENT, CHILD)
 
-#### 7.12.6 FG-US-06: Delete a FinancialGoal (PARENT, CHILD)
+
+#### 7.12.4 GM-US-04: View a FinancialGoal (PARENT, CHILD)
+
+
+#### 7.12.5 GM-US-05: Update a FinancialGoal (PARENT, CHILD)
+
+
+#### 7.12.6 GM-US-06: Delete a FinancialGoal (PARENT, CHILD)
 
 **As a** PARENT or CHILD, **I want to** delete a FinancialGoal I no longer want to track **so that** the Goals list only reflects targets that still matter.
 
@@ -1670,9 +1857,14 @@ Scenario: Delete a FinancialGoal successfully
     And the System shows message "FinancialGoal deleted successfully"
 ```
 
-#### 7.12.7 FG-US-07: Earmark a Resource for a FinancialGoal (PARENT, CHILD)
 
-#### 7.12.8 FG-US-08: Record a FinancialGoal Contribution or Withdrawal (PARENT, CHILD)
+#### 7.12.7 GM-US-07: Close a FinancialGoal (PARENT, CHILD)
+
+
+#### 7.12.8 GM-US-08: Earmark a Resource for a FinancialGoal (PARENT, CHILD)
+
+
+#### 7.12.9 GM-US-09: Record a FinancialGoal Contribution or Withdrawal (PARENT, CHILD)
 
 ---
 
@@ -1682,17 +1874,29 @@ Allows Users to create personal or shared FinancialPlans for a period, compare t
 
 #### 7.13.1 FP-US-01: Create a FinancialPlan (PARENT, CHILD)
 
+
 #### 7.13.2 FP-US-02: List FinancialPlans (PARENT, CHILD)
 
-#### 7.13.3 FP-US-03: View a FinancialPlan against Actual Results (PARENT, CHILD)
 
-#### 7.13.4 FP-US-04: Update a FinancialPlan (PARENT, CHILD)
+#### 7.13.3 FP-US-03: Search FinancialPlans (PARENT, CHILD)
 
-#### 7.13.5 FP-US-05: Delete a FinancialPlan (PARENT, CHILD)
 
-#### 7.13.6 FP-US-06: Project the Future Financial Position (PARENT, CHILD)
+#### 7.13.4 FP-US-04: View a FinancialPlan (PARENT, CHILD)
 
-#### 7.13.7 FP-US-07: Compare Financial Scenarios (PARENT, CHILD)
+
+#### 7.13.5 FP-US-05: Update a FinancialPlan (PARENT, CHILD)
+
+
+#### 7.13.6 FP-US-06: Delete a FinancialPlan (PARENT, CHILD)
+
+
+#### 7.13.7 FP-US-07: Compare a FinancialPlan against Actual Results (PARENT, CHILD)
+
+
+#### 7.13.8 FP-US-08: Project the Future Financial Position (PARENT, CHILD)
+
+
+#### 7.13.9 FP-US-09: Compare Financial Scenarios (PARENT, CHILD)
 
 ---
 
@@ -1702,28 +1906,14 @@ Informs Users in-app about important financial events — upcoming payments, rec
 
 #### 7.14.1 NH-US-01: View the list of Notifications (PARENT, CHILD) [MVP]
 
-#### 7.14.2 NH-US-02: View a Notification (PARENT, CHILD) [MVP]
 
-#### 7.14.3 NH-US-03: Mark a Notification as Read (PARENT, CHILD)
+#### 7.14.2 NH-US-02: Search Notifications (PARENT, CHILD)
 
-#### 7.14.4 NH-US-04: Mark a Notification as Unread (PARENT, CHILD)
 
-**As a** PARENT or CHILD, **I want to** mark a previously-read Notification as unread **so that** I can flag it for follow-up later, the same way I would with an email.
+#### 7.14.3 NH-US-03: View a Notification (PARENT, CHILD) [MVP]
 
-**Acceptance Criteria:**
 
-```gherkin
-Background:
-  Given the User is logged in
-    And a Notification is currently marked as read
-
-Scenario: Mark a Notification as unread successfully
-  When the User selects the Notification and taps "Mark as Unread"
-  Then the System marks the Notification as unread
-    And the Notification counts toward the User's unread badge again (NH-US-01)
-```
-
-#### 7.14.5 NH-US-05: Dismiss a Notification (PARENT, CHILD)
+#### 7.14.4 NH-US-04: Dismiss a Notification (PARENT, CHILD)
 
 **As a** PARENT or CHILD, **I want to** dismiss a Notification I no longer need to see **so that** my Notification list only shows items that are still relevant.
 
@@ -1741,7 +1931,29 @@ Scenario: Dismiss a Notification successfully
     And the System shows message "Notification dismissed"
 ```
 
-#### 7.14.6 NH-US-06: Manage Notification Preferences (PARENT, CHILD)
+
+#### 7.14.5 NH-US-05: Mark a Notification as Read (PARENT, CHILD)
+
+
+#### 7.14.6 NH-US-06: Mark a Notification as Unread (PARENT, CHILD)
+
+**As a** PARENT or CHILD, **I want to** mark a previously-read Notification as unread **so that** I can flag it for follow-up later, the same way I would with an email.
+
+**Acceptance Criteria:**
+
+```gherkin
+Background:
+  Given the User is logged in
+    And a Notification is currently marked as read
+
+Scenario: Mark a Notification as unread successfully
+  When the User selects the Notification and taps "Mark as Unread"
+  Then the System marks the Notification as unread
+    And the Notification counts toward the User's unread badge again (NH-US-01)
+```
+
+
+#### 7.14.7 NH-US-07: Manage Notification Preferences (PARENT, CHILD)
 
 ---
 
@@ -1751,9 +1963,12 @@ Lets Users import financial data from supported files with validation, duplicate
 
 #### 7.15.1 IE-US-01: Import Financial Data from a File (PARENT, CHILD)
 
+
 #### 7.15.2 IE-US-02: Review and Confirm an Import (PARENT, CHILD)
 
+
 #### 7.15.3 IE-US-03: Export Financial Data (PARENT, CHILD)
+
 
 #### 7.15.4 IE-US-04: Export a Financial Report (PARENT, CHILD)
 
@@ -1765,13 +1980,20 @@ Lets Users record Transactions from natural-language descriptions, voice input, 
 
 #### 7.16.1 ADC-US-01: Capture a Transaction from a Natural-Language Description (PARENT, CHILD)
 
+
 #### 7.16.2 ADC-US-02: Capture a Transaction from Voice Input (PARENT, CHILD)
+
 
 #### 7.16.3 ADC-US-03: Capture a Transaction from a Receipt Image (PARENT, CHILD)
 
+
 #### 7.16.4 ADC-US-04: Capture Transactions from a Financial Document (PARENT, CHILD)
 
-#### 7.16.5 ADC-US-05: Review and Confirm a TransactionDraft (PARENT, CHILD)
+
+#### 7.16.5 ADC-US-05: List Pending TransactionDrafts (PARENT, CHILD)
+
+
+#### 7.16.6 ADC-US-06: Review and Confirm a TransactionDraft (PARENT, CHILD)
 
 **As a** PARENT or CHILD, **I want to** review, correct, and confirm the Transaction the System extracted for me **so that** nothing enters my financial records unless I have checked it.
 
@@ -1802,7 +2024,8 @@ Scenario: Warn about a potential duplicate
   Then the System flags the draft as a potential duplicate and shows the existing Transaction (BR-30)
 ```
 
-#### 7.16.6 ADC-US-06: Give Feedback on a Suggestion (PARENT, CHILD)
+
+#### 7.16.7 ADC-US-07: Give Feedback on a Suggestion (PARENT, CHILD)
 
 ---
 
@@ -1810,17 +2033,25 @@ Scenario: Warn about a potential duplicate
 
 Analyzes the financial information each User may see and presents explained FinancialInsights — patterns, trends, unusual activities, risks, FinancialPlan deviations, and improvement opportunities — proactively when something significant happens (BR-35, BR-36).
 
-#### 7.17.1 FI-US-01: View My FinancialInsights (PARENT, CHILD)
+#### 7.17.1 FI-US-01: List My FinancialInsights (PARENT, CHILD)
 
-#### 7.17.2 FI-US-02: View a FinancialInsight's Explanation (PARENT, CHILD)
 
-#### 7.17.3 FI-US-03: Get Notified of a Proactive FinancialInsight (PARENT, CHILD)
+#### 7.17.2 FI-US-02: Search FinancialInsights (PARENT, CHILD)
+
+
+#### 7.17.3 FI-US-03: View a FinancialInsight's Explanation (PARENT, CHILD)
+
 
 #### 7.17.4 FI-US-04: Dismiss a FinancialInsight (PARENT, CHILD)
 
-#### 7.17.5 FI-US-05: Rate a FinancialInsight (PARENT, CHILD)
 
-#### 7.17.6 FI-US-06: View Family-wide FinancialInsights (PARENT)
+#### 7.17.5 FI-US-05: Get Notified of a Proactive FinancialInsight (PARENT, CHILD)
+
+
+#### 7.17.6 FI-US-06: Rate a FinancialInsight (PARENT, CHILD)
+
+
+#### 7.17.7 FI-US-07: View Family-wide FinancialInsights (PARENT)
 
 ---
 
@@ -1830,9 +2061,23 @@ Lets Users ask questions about their authorized financial information in natural
 
 #### 7.18.1 AFA-US-01: Ask the AI Financial Assistant about My Finances (PARENT, CHILD)
 
-#### 7.18.2 AFA-US-02: Evaluate a Scenario with the AI Financial Assistant (PARENT, CHILD)
 
-#### 7.18.3 AFA-US-03: Prepare a Financial Activity with the AI Financial Assistant (PARENT, CHILD)
+#### 7.18.2 AFA-US-02: List My AssistantConversations (PARENT, CHILD)
+
+
+#### 7.18.3 AFA-US-03: Search AssistantConversations (PARENT, CHILD)
+
+
+#### 7.18.4 AFA-US-04: View an AssistantConversation (PARENT, CHILD)
+
+
+#### 7.18.5 AFA-US-05: Delete an AssistantConversation (PARENT, CHILD)
+
+
+#### 7.18.6 AFA-US-06: Evaluate a Scenario with the AI Financial Assistant (PARENT, CHILD)
+
+
+#### 7.18.7 AFA-US-07: Prepare a Financial Activity with the AI Financial Assistant (PARENT, CHILD)
 
 **As a** PARENT or CHILD, **I want to** tell the AI Financial Assistant what I want to do in my own words and have it prepare the matching financial activity **so that** I can act quickly without the System ever changing my records on its own.
 
@@ -1848,7 +2093,7 @@ Scenario: Confirm a prepared financial activity
   Then the AI Financial Assistant shows a prepared FinancialGoal contribution of 2,000,000 from "Main Wallet" to "Travel" for confirmation
     And no financial record has changed yet (BR-34)
   When the User taps "Confirm"
-  Then the System records the contribution (FG-US-08)
+  Then the System records the contribution (GM-US-09)
 
 Scenario: Reject a prepared financial activity
   Given the AI Financial Assistant has prepared an activity
@@ -1862,10 +2107,6 @@ Scenario: Refuse an activity outside the User's permissions
     And it explains that the User is not permitted to manage that Wallet (BR-25, BR-35)
 ```
 
-#### 7.18.4 AFA-US-04: View My AssistantConversations (PARENT, CHILD)
-
-#### 7.18.5 AFA-US-05: Delete an AssistantConversation (PARENT, CHILD)
-
 ---
 
 ### 7.19 Financial Reporting (RPT)
@@ -1874,17 +2115,24 @@ Provides Users with Financial Reports on income, expenses, cash flow, and Net Wo
 
 #### 7.19.1 RPT-US-01: View the Summary Report (PARENT, CHILD) [MVP]
 
+
 #### 7.19.2 RPT-US-02: View Income Report (PARENT, CHILD)
+
 
 #### 7.19.3 RPT-US-03: View Expense Report (PARENT, CHILD)
 
+
 #### 7.19.4 RPT-US-04: Filter Reports by Date (PARENT, CHILD)
+
 
 #### 7.19.5 RPT-US-05: Filter Reports by Member, Wallet, or Category (PARENT, CHILD)
 
+
 #### 7.19.6 RPT-US-06: View the Net Worth Report (PARENT, CHILD)
 
+
 #### 7.19.7 RPT-US-07: View the Cash Flow Report (PARENT, CHILD)
+
 
 #### 7.19.8 RPT-US-08: View Consolidated Family Reports (PARENT)
 
@@ -1916,6 +2164,7 @@ Scenario: View the Dashboard successfully
     And the System shows only data the User is permitted to see (BR-13)
 ```
 
+
 #### 7.20.2 DB-US-02: Filter the Dashboard by Date Range (PARENT, CHILD)
 
 **As a** PARENT or CHILD, **I want to** filter the Dashboard's summary and trend information by date range **so that** I can review financial health for a specific period instead of only the default view.
@@ -1934,6 +2183,7 @@ Scenario: Filter the Dashboard by date range successfully
     And the System shows only data the User is permitted to see (BR-13)
 ```
 
+
 #### 7.20.3 DB-US-03: Navigate from a Dashboard Summary to its Detail Screen (PARENT, CHILD)
 
 **As a** PARENT or CHILD, **I want to** tap a summary card on the Dashboard (e.g. a Wallet balance, a Budget's progress bar, a Goal) **so that** I can jump straight to that item's full detail screen without searching for it manually.
@@ -1947,12 +2197,13 @@ Background:
 
 Scenario: Navigate from the Dashboard to a Wallet's detail screen
   When the User taps a Wallet balance card on the Dashboard
-  Then the System opens that Wallet's detail screen (WM-US-03)
+  Then the System opens that Wallet's detail screen (WM-US-04)
 
 Scenario: Navigate from the Dashboard to a Budget's detail screen
   When the User taps a Budget progress bar on the Dashboard
-  Then the System opens that Budget's detail screen (BM-US-03)
+  Then the System opens that Budget's detail screen (BM-US-04)
 ```
+
 
 #### 7.20.4 DB-US-04: View the Consolidated Family Dashboard (PARENT)
 
@@ -1975,8 +2226,8 @@ The MVP lets an Individual (a one-Member Family) register and manage day-to-day 
 | 8 | Budget Management | ✔ | ✔ | ✔ | ✔ | Essential for spending control and planning |
 | 9 | Asset Management | | | ✔ | ✔ | Needed for Net Worth |
 | 10 | Liability Management | | | ✔ | ✔ | Needed for Net Worth |
-| 11 | InvestmentPortfolio | | | ✔ | ✔ | Advanced feature for mature users |
-| 12 | FinancialGoal | | ✔ | ✔ | ✔ | Depends on stable budgeting and reporting |
+| 11 | Investment Management | | | ✔ | ✔ | Advanced feature for mature users |
+| 12 | Goal Management | | ✔ | ✔ | ✔ | Depends on stable budgeting and reporting |
 | 13 | Financial Planning | | | | ✔ | Depends on Assets, Liabilities, Investments, and Goals |
 | 14 | Notification Handling | ✔ | ✔ | ✔ | ✔ | User feedback and engagement |
 | 15 | Import and Export | | | | ✔ | Reduces manual entry for established Families |

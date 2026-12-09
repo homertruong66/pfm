@@ -1,4 +1,27 @@
-# PFM Constitution
+<!--
+Sync Impact Report
+- Version change: none → 1.0.0 (initial ratification of the FFM Constitution)
+- Basis: a new product; the principles were adapted from an earlier PFM sketch, which carries no
+  version history into this document.
+- Principles and sections: Part 1 Common Engineering Principles; Part 2 FFM principles — Layered
+  Architecture, Business Terminology, Business Rules (BR-01..BR-37 in SRS §2.4), Technical
+  Principles, Access Control AC-01..AC-05 (AC-05 AI Guardrails), API Design Standards, Naming
+  Conventions, Frontend Conventions, Validation Rules, Performance Standards, Technology Stack,
+  Security Requirements, Governance
+- Templates requiring updates:
+  - ✅ .specify/templates/plan-template.md — Target Platform: home-LAN dev/QC + internet production
+  - ✅ .specify/templates/spec-template.md — actor examples ADMIN/PARENT/CHILD
+  - ✅ .specify/templates/spec-ac-ec-template.md — data authorization = Family + access scope
+  - ✅ .specify/templates/testcase-template.md — actor list and FFM name
+  - ✅ .specify/templates/tasks-template.md — no product-specific rules (checked, unchanged)
+  - ✅ .claude/skills/sdlc-init, sdlc-spec — example actors "PARENT, CHILD"
+  - ✅ CLAUDE.md — app/role/account-creation notes
+  - ✅ RUNBOOK.md — home-LAN dev/QC environment, ADMIN and test-Family setup, production pending
+  - ✅ specs/001-system-security/spec.md — SS-US-01 re-specified for ADMIN/PARENT/CHILD
+  - ✅ specs/*/sdlc.yaml — story titles/actors aligned (SS-US-01; UM-US-01 is now Register an FFM Account)
+- Deferred TODOs: none
+-->
+# FFM Constitution
 
 ## Table of Contents
 
@@ -66,14 +89,16 @@ SRS, SDS, and code are three views of the same system. Any change to one that af
 
 **SRS sections are internally consistent.** §2 (CDM), §6 (Business Flows), §7 (Features/USs), and the SRS ToC are four views of the same domain. A change to any one that affects another is incomplete until all affected sections are updated in the same PR:
 - Adding or renaming a domain entity in §2 requires reviewing §6 flow steps and §7 acceptance criteria for stale references.
-- Adding, changing, or removing a flow step in §6 requires either a matching story in §7 or an explicit traceability note explaining the gap.
+- Adding, changing, or removing a flow step in §6 requires reviewing §7 for a story that covers it. The §6 Main Business Flow MUST reach every supporting flow, and §6 flows MUST NOT cite story IDs — §6 is written before §7, and traceability runs from §7 back to §2/§6 (Feature Derivation Method).
 - Adding, renaming, or removing a feature or story in §7 requires updating the SRS ToC in the same edit.
 
 **Known open drift (fix opportunistically, not blocking):** the code written so far predates several SDS §2/§4.3.3 decisions. When touching any of the following, reconcile the divergence in the same PR rather than deepening it:
 - Primary keys — SDS §2.2/§4.3.3 specify `uuid`; the current Django models use the default integer `BigAutoField`.
 - Enum values — SDS §2.2 documents upper-case values (e.g. `INCOME`/`EXPENSE`); the current code's `TextChoices` use lower-case values (e.g. `'income'`).
 - `Budget` shape — SDS §2.2.4/§2.3.12 model a many-to-many `Budget ↔ Category` with a `period` enum; the current `Budget` model has a single nullable `category` FK and an explicit `period_start`/`period_end` date range.
-- `Role` — *(resolved by UM-US-01)* `roles.Role` and the `user_roles` many-to-many now exist; `User.has_role()` and the `IsAdmin` permission use them. Remaining drift: the join table has Django's own integer `id` rather than SDS's composite PK, and `Role.code` is upper-case (an NC-05 exception, see specs/002-user-management/plan.md D2).
+- `Role` — the code has `roles.Role` with a `user_roles` many-to-many and the PFM roles `ADMIN`/`USER`, where one User may hold both. FFM requires exactly one Role per User from `ADMIN`/`PARENT`/`CHILD` (SRS BR-18). `Role.code` is upper-case (an NC-05 exception, see specs/002-user-management/plan.md D2).
+- Ownership scoping — existing apps scope data by `user`; FFM scopes by Family (Tenant) and then by the personal/shared access rules (SRS BR-24, BR-25; AC-03).
+- SDS §2, §4, and §6 still describe the PFM-era design (per-User ownership, Asset catalog, Holding) and are pending the FFM redesign; SRS is authoritative until they are updated.
 
 ### Governance
 
@@ -84,6 +109,8 @@ This constitution supersedes all other practices, preferences, and ad-hoc decisi
 
 All code reviews must verify compliance with this constitution. Complexity and exceptions must be justified in the PR description, not in code comments.
 
+**Versioning:** semantic versioning — MAJOR for removed or redefined principles/rules, MINOR for new or materially expanded rules, PATCH for clarifications. The version line at the end of this file and the Sync Impact Report at its top are updated with every amendment.
+
 ### AIF-SDLC Workflow
 
 1. **AIF-SDLC steps**: see [aif-sdlc.md](../../aif-sdlc.md)
@@ -91,7 +118,7 @@ All code reviews must verify compliance with this constitution. Complexity and e
    - **2. Design Step** — Design Prompt: reviews spec → `/speckit-plan` → `plan.md` → plan link on SDS feature header
    - **3. Quality Step** — Quality Prompt: generates `test_cases.md` + automation code (covers all USs in feature)
    - **4. Implementation Step** — Implementation Prompt: `/speckit-implement` → code
-   - **5. Deployment Step** — Deployment Prompt: deploys US to the home-LAN host for QC verification
+   - **5. Deployment Step** — Deployment Prompt: deploys US to the home-LAN host (the development/QC environment) for QC verification
    - **6. Verification Step** — Verification Prompt: runs automated tests + manual E2E/integration → mark the User Story Done per Definition of Done
 2. **Constitution compliance check** is required on every pull request before merge.
 3. **Spec-kit feature folders** live under `specs/{feature-id}-{name}/` and are
@@ -107,9 +134,10 @@ All code reviews must verify compliance with this constitution. Complexity and e
 
 When designing or reviewing Features and User Stories in SRS.md §7, apply this method in order:
 
-1. **Start with §2 CDM.** For every Domain Entity, consider whether CRUD operations are required by an actor. If yes, write one User Story per operation that makes sense (Create, List, Update, Delete). Not every entity needs all four — derive only what the system and its actors genuinely need.
+1. **Start with §2 CDM.** For every Domain Entity, consider whether CRUD operations are required by an actor. If yes, write one User Story per operation that makes sense (Create, List, Search, View, Update, Delete). Not every entity needs all six — derive only what the system and its actors genuinely need.
 
-2. **Enrich from §6 Business Flows.** After CDM-derived stories are written, trace each step in each named flow (§6.1–6.9). If a step has no corresponding User Story yet, add one. Flow steps that are already covered by a CDM-derived story do not need a duplicate.
+2. **Enrich from §6 Business Flows.** After CDM-derived stories are written, trace each step in each named flow in §6. If a step that requires a user action or a system decision has no corresponding User Story yet, add one (business stories). Flow steps already covered by a CDM-derived story do not need a duplicate; purely internal steps need no story. Flows never cite story IDs.
+   The §6 Main Business Flow is the backbone: it MUST touch every supporting flow at least once (naming it by section, e.g. `(§6.9)`), and every supporting flow MUST elaborate at least one main-flow step. A supporting flow — and therefore a Feature — that the main flow never reaches is a spec gap: extend the main flow first.
 
 3. **Traceability is mandatory.** Every Feature MUST trace to a CDM entity (§2.2) or a Business Flow step (§6). Features that cannot be traced to either are spec violations — update §2 or §6 first.
 
@@ -126,11 +154,13 @@ Every story prefix (the code before `-US-`) is the uppercase initials of the Fea
 |---|---|
 | System Security | `SS` |
 | Notification Handling | `NH` |
+| Investment Management | `IM` |
+| AI Financial Assistant | `AFA` |
 
-When a Feature is renamed, its prefix follows the new name. All story IDs must be updated in SRS §7, SDS §5, §4.6 Key Scenarios, and the SDS §6.5 API traceability table — with a version bump to both documents.
+When a Feature is renamed, its prefix follows the new name. All story IDs must be updated in SRS §7 (including acceptance criteria and Feature intros), SDS §5, §4.6 Key Scenarios, §9 Design Decisions, and the SDS §6.5 API traceability table — with a version bump to both documents. (SRS §6 flows cite no story IDs, so they are unaffected.)
 
 **2. Sequential numbering, no gaps.**
-Story numbers within a Feature start at `01` and increment with no gaps: `{PREFIX}-US-01`, `{PREFIX}-US-02`, etc. When a story is removed, all higher-numbered stories in the same Feature are renumbered to close the gap. Renumbering requires updating every reference in SRS §7, SDS §5, §4.6, and SDS §6.5.
+Story numbers within a Feature start at `01` and increment with no gaps: `{PREFIX}-US-01`, `{PREFIX}-US-02`, etc. When a story is removed, all higher-numbered stories in the same Feature are renumbered to close the gap. Renumbering requires updating every reference in SRS §7, SDS §5, §4.6, §9, and SDS §6.5.
 
 **3. ToC synchronisation is mandatory and immediate.**
 Whenever a Feature or story is added, renamed, renumbered, or removed:
@@ -143,18 +173,24 @@ A spec change that touches §7 or §5 body without updating both ToCs is incompl
 **4. SRS §7 ↔ SDS §5 are always 1:1.**
 Feature names, story IDs, and story names must match exactly across both documents at all times. The "Last synced" date at the top of SDS §5 (or §2, whichever governs) must be updated whenever the section changes.
 
+**5. Feature names are plain-English activity names.**
+A Feature (and the SRS §3 Functional Requirement it covers, e.g. `Goal Tracking`) is named for the business activity it supports (e.g. `Wallet Management`, `Investment Management`, `Goal Management`, `Financial Insights`), never as a bare Domain Entity name (not `InvestmentPortfolio`, not `FinancialGoal`). Entity names keep their one-word form wherever they appear inside story titles and prose (Business Terminology).
+
+**6. Story order within a Feature.**
+Stories are ordered CRUD first — Create, List, Search, View, Update, Delete (the order of the AC-EC template, `.specify/templates/spec-ac-ec-template.md`), grouped per entity when a Feature covers more than one — then business stories (state transitions, workflows, analysis). Numbering follows this order (rule 2).
+
 ### Layered Architecture
 
 The backend is Django + Django REST Framework (DRF), not a Java Controller/Service/Repository stack — these rules map the same separation-of-concerns intent onto Django's idioms.
 
 **AR-01: Service Layer for Non-Trivial Business Logic**
-Straightforward CRUD (list/retrieve/create/update/delete scoped only by ownership) may stay directly in the DRF View + Serializer — no service module required (see Simplicity principle). Once a use case spans more than one model, has a business rule beyond field validation, or has side effects (e.g. creating a Transaction that also updates a Budget's derived spend or fires a Notification — TM-US-01), that logic MUST move into a plain module-level service function (e.g. `transactions/services.py`), not live inline in the View or `Serializer.create()`.
+Straightforward CRUD (list/retrieve/create/update/delete scoped only by Family and access rules, AC-03) may stay directly in the DRF View + Serializer — no service module required (see Simplicity principle). Once a use case spans more than one model, has a business rule beyond field validation, or has side effects (e.g. creating a Transaction that also updates a Budget's derived spend or fires a Notification — TM-US-01; or calling the external AI service), that logic MUST move into a plain module-level service function (e.g. `transactions/services.py`), not live inline in the View or `Serializer.create()`.
 
 **AR-02: Thin Views**
-DRF Views (generic or `APIView`) handle HTTP binding, permission checks, ownership-scoped `get_queryset()`, and delegate everything else to a serializer or service function. Views must not contain business logic beyond straightforward ownership filtering.
+DRF Views (generic or `APIView`) handle HTTP binding, permission checks, Family- and access-scoped `get_queryset()` (AC-03), and delegate everything else to a serializer or service function. Views must not contain business logic beyond that scoping.
 
 **AR-03: Django ORM Is the Repository — No Extra Abstraction Layer**
-Django's ORM (`Model.objects` / `QuerySet`) is the persistence layer. Do not introduce a hand-written Repository class wrapping the ORM — SDS §9 fixes Django ORM + SQLite (MVP) / PostgreSQL (later Releases) as the stack; there is no pending requirement to swap persistence engines that would justify the extra indirection.
+Django's ORM (`Model.objects` / `QuerySet`) is the persistence layer. Do not introduce a hand-written Repository class wrapping the ORM — SDS §9.1.1 fixes Django ORM + SQLite (MVP) / PostgreSQL (before the first internet deployment) as the stack; there is no pending requirement to swap persistence engines that would justify the extra indirection.
 
 **AR-04: DTO Anti-Corruption Layer**
 DRF Serializers are the DTOs — the contract between the API and its clients. Keep each serializer's `fields` (and `read_only_fields`) aligned with the SDS §6.2 DTO Registry; never expose internal-only model fields (e.g. `password`) through a serializer without an explicit, reviewed field list.
@@ -165,7 +201,7 @@ Operations that modify multiple models in one request (e.g. a Transaction write 
 ### Integration Testing Over Mocking
 
 Do not mock Django models or querysets in tests that exercise a View/endpoint.
-Backend tests must run against Django's real (throwaway) test database, created automatically by `python manage.py test` — no Testcontainers or external DB needed given SQLite.
+Backend tests must run against Django's real (throwaway) test database, created automatically by `python manage.py test` — no Testcontainers or external DB needed given SQLite. Once PostgreSQL is introduced (SDS §9.1.1), the suite MUST also run against PostgreSQL.
 Unit tests are permitted for pure business logic with no DB/I/O (e.g. a pure calculation function extracted from a service module).
 New API endpoints require at least one `APITestCase` covering the happy path before the PR is merged.
 
@@ -173,7 +209,7 @@ New API endpoints require at least one `APITestCase` covering the happy path bef
 
 ## Part 2: Project-Specific Rules
 
-<!-- PFM business domain rules, technical choices, naming, and operational standards -->
+<!-- FFM business domain rules, technical choices, naming, and operational standards -->
 
 ### Business Terminology
 
@@ -181,17 +217,29 @@ Use these terms consistently across code, API contracts, database, and UI — th
 
 | Term | Not |
 |---|---|
-| User | Account, Member (a User's login/permission is its `Role`, not a separate concept) |
+| Family | Household, Group, Tenant (in UI copy — "Tenant" is fine in design/technical text) |
+| Member | User (a Member is a person's participation in a Family and survives removal for history; the User is that Member's sign-in account) |
+| User | Account, Member |
 | Role | Permission, Group |
+| Invitation | Invite (as a noun in identifiers) |
 | Wallet | Account (ambiguous with the User's own account) |
 | Category | Tag, Label |
 | Budget | Limit, Cap |
 | Transaction | Entry, Record |
-| FinancialGoal | Goal alone, or "Financial Goal" (two words) — the entity name is written as one PascalCase word, `FinancialGoal`, everywhere it appears (headings, story titles, prose, code, API URLs excepted per NC-02 kebab-case) |
-| InvestmentPortfolio | Portfolio alone, or "Investment Portfolio" (two words) — the entity name is written as one PascalCase word, `InvestmentPortfolio`, everywhere it appears (headings, story titles, prose, code, API URLs excepted per NC-02 kebab-case) |
-| Holding | Position, Investment alone |
-| Asset | Instrument, Security |
+| RecurringTransaction | Schedule, Subscription, "Recurring Transaction" (two words) |
+| Asset | Holding, Possession, Property alone |
+| Liability | Debt, Loan alone (a loan is one Liability type) |
+| InvestmentPortfolio | Portfolio alone, or "Investment Portfolio" (two words) |
+| Investment | Holding, Position |
+| FinancialGoal | Goal alone, or "Financial Goal" (two words) |
+| FinancialPlan | Plan alone, or "Financial Plan" (two words) |
 | Notification | Alert, Message (in code/API identifiers — "alert" is fine in casual UI copy) |
+| DataImport | Import alone, Upload |
+| TransactionDraft | Draft alone, Suggestion |
+| FinancialInsight | Insight alone, Tip, or "Financial Insight" (two words) |
+| AssistantConversation | Chat, Session, Thread |
+
+Multi-word entity names are written as one PascalCase word everywhere they appear (headings, story titles, prose, code); API URLs are the exception and use kebab-case per NC-02. Feature names are activity names, not entity names (User Story Conventions rule 5), so e.g. the `Goal Management` Feature and the `Goal Tracking` FR are not a terminology violation.
 
 **Field naming:** Django, DRF, and SQLite/PostgreSQL all use `snake_case` natively — there is no camelCase translation layer between backend and database (unlike a typical Java/JS split). Frontend TypeScript types should mirror the API's `snake_case` field names as returned by DRF unless the team explicitly adds a mapping layer — don't mix `snake_case` and `camelCase` for the same field across frontend/backend.
 
@@ -199,7 +247,7 @@ Use these terms consistently across code, API contracts, database, and UI — th
 
 ### Business Rules
 
-Business Rules (BR-01 through BR-13) are owned by **SRS §2.4** — this constitution does not duplicate them, to avoid the two documents drifting apart. Their DB-level enforcement mapping (constraints, cascade behavior, or "enforced in service layer") is documented in **SDS §4.3.3 Data Integrity Rules**. When a PR touches a Business Rule, update SRS §2.4 and, if enforcement changes, SDS §4.3.3 in the same PR.
+Business Rules (BR-01 through BR-37) are owned by **SRS §2.4** — this constitution does not duplicate them, to avoid the two documents drifting apart. Their DB-level enforcement mapping (constraints, cascade behavior, or "enforced in service layer") is documented in **SDS §4.3.3 Data Integrity Rules** (pending the FFM redesign). When a PR touches a Business Rule, update SRS §2.4 and, if enforcement changes, SDS §4.3.3 in the same PR.
 
 ---
 
@@ -209,7 +257,7 @@ Business Rules (BR-01 through BR-13) are owned by **SRS §2.4** — this constit
 Backend and frontend are separate top-level folders in a single repository. Backend code must not be placed in `frontend/` and vice versa. Each module owns its own dependencies (`requirements.txt` / `package.json`) and build tooling.
 
 **II. Backend Package-by-Feature Structure**
-Backend code is organized package-by-feature (one Django app per Aggregate Root / major entity), not package-by-layer — this mirrors the SDS §2.1 Domain Layer Traceability table 1:1. Current apps: `users`, `roles`, `wallets`, `categories`, `budgets`, `transactions`, `notifications`. `financial_goals`, `investment_portfolios` (with `holdings`), and `assets` are designed in SDS §2.2 but not yet scaffolded — when added, follow the same one-app-per-entity pattern with `models.py` / `serializers.py` / `views.py` / `urls.py` / `tests.py`. `assets` is its own app, separate from `investment_portfolios` — Asset is system-level shared reference data with no `user_id` (SRS §7.9 Asset Management, ADMIN-only), unlike the User-owned `investment_portfolios`/`holdings`. Shared/cross-cutting code (e.g. custom permissions, base serializers) lives in `config/` or a new `common/` app — do not duplicate it per-app.
+Backend code is organized package-by-feature (one Django app per Aggregate Root / major entity), not package-by-layer — this mirrors the SDS §2.1 Domain Layer Traceability table 1:1. Current apps: `users`, `roles`, `wallets`, `categories`, `budgets`, `transactions`, `notifications`. The SRS §2 Aggregate Roots not yet scaffolded — Family (with Member and Invitation), Asset, Liability, InvestmentPortfolio (with Investment), FinancialGoal, FinancialPlan, and the AI entities TransactionDraft, FinancialInsight, and AssistantConversation — get their apps as the SDS §2 FFM redesign defines them; follow the same pattern with `models.py` / `serializers.py` / `views.py` / `urls.py` / `tests.py`. Every Tenant-owned model carries its Family scope; the mechanism is decided in SDS §9.1.3 Multi-Tenancy Model. Shared/cross-cutting code (e.g. custom permissions, Family scoping, base serializers, the AI service client) lives in `config/` or a new `common/` app — do not duplicate it per-app.
 
 **III. Django Migrations Are the Schema Source of Truth**
 All schema changes go through `python manage.py makemigrations` + `migrate`; never hand-edit `db.sqlite3` or bypass migrations with raw DDL. Migration files under `<app>/migrations/` are immutable once merged — create a new migration to amend a previous one, never edit a merged one in place. SQLite has limited `ALTER TABLE` support; prefer additive changes (new nullable columns/tables) and be aware some changes require Django's migration to rebuild the table under the hood.
@@ -218,38 +266,46 @@ All schema changes go through `python manage.py makemigrations` + `migrate`; nev
 The frontend is TypeScript-only. No `.js`/`.jsx` files in `frontend/src/`. No `any` types without an explicit comment justifying the exception. All props, state shapes, and API response shapes must be typed.
 
 **V. Authentication and Authorization**
-All API routes require JWT Bearer authentication (`djangorestframework-simplejwt`) unless explicitly public (`POST /api/v1/auth/login/`, `POST /api/v1/auth/refresh/`, `GET /health/`) — `POST /api/v1/users/` is **not** public: only an ADMIN creates User accounts (SRS §1.6, UM-US-01). Obtain a token via login, send it as `Authorization: Bearer <access_token>` on every subsequent request. Never add a route to the implicit public set without a documented reason. Secrets (`SECRET_KEY`, JWT signing config) must never be hard-coded in committed source — use environment variables (see Security Requirements; `config/settings.py` currently has a hard-coded dev `SECRET_KEY` that must move to an env var before any non-LAN deployment).
+All API routes require JWT Bearer authentication (`djangorestframework-simplejwt`) unless explicitly public: login, token refresh, `GET /health/`, and the Visitor flows — registration and email verification (UM-US-01, UM-US-06), account recovery (SS-US-03), and invitation acceptance (MM-US-08). Public Visitor routes MUST NOT expose whether an email is registered beyond what the SRS acceptance criteria require. Obtain a token via login, send it as `Authorization: Bearer <access_token>` on every subsequent request. Never add a route to the implicit public set without a documented reason. Secrets (`SECRET_KEY`, JWT signing config) must never be hard-coded in committed source — use environment variables (see Security Requirements; `config/settings.py` currently has a hard-coded dev `SECRET_KEY` that must move to an env var before any non-LAN deployment).
 
 **VI. Observability**
-Use Django's standard logging. Log state-changing operations and their outcome at `INFO` (success) / `WARN` (failure); log unexpected errors at `ERROR`. Never log passwords, JWTs, or personal financial data at any level. The `/health/` endpoint must remain functional. No structured-logging or metrics stack (equivalent to Logstash/Prometheus) is adopted yet — revisit if operational needs grow; do not add one unilaterally without updating this section.
+Use Django's standard logging. Log state-changing operations and their outcome at `INFO` (success) / `WARN` (failure); log unexpected errors at `ERROR`. Never log passwords, JWTs, or personal financial data at any level — including content sent to or returned by the external AI service. The `/health/` endpoint must remain functional. No structured-logging or metrics stack (equivalent to Logstash/Prometheus) is adopted yet — revisit if operational needs grow; do not add one unilaterally without updating this section.
 
 ---
 
 ### Access Control
 
 **AC-01: Role-Based Feature Access**
-PFM has exactly two roles (SRS §1.5), and — unlike a typical fixed-role system — **one User may hold both simultaneously** (SDS §2.3.14):
+FFM has exactly three Roles (SRS §1.5, §3.1), and **each User holds exactly one** (SRS BR-18):
 
 | Role | Scope |
 |---|---|
-| `ADMIN` | User account lifecycle management (create/list/deactivate/delete — UM-US-01/04/05/06) and maintenance of the shared, system-level Asset catalog (create/list/view/update-price — AM-US-01..04, SRS §7.9) only. No visibility into any User's Wallets, Transactions, Budgets, Goals, InvestmentPortfolio, or Notifications — including their own, unless they also hold `USER` |
-| `USER` | Full access to their own Wallets, Categories, Budgets, Transactions, FinancialGoals, InvestmentPortfolio, and Notifications only. References (read-only) the ADMIN-maintained Asset catalog when adding a Holding (IP-US-03) — Asset itself is never USER-writable |
+| `ADMIN` | Exists only in the Platform Family (SRS BR-32). Manages the platform: lists, searches, views, suspends, reactivates, and closes customer Families (FM) and lists/searches Users (UM). Sees only Family operational information and User account information — never any customer Family's financial information (SRS BR-24) |
+| `PARENT` | Manages their Family: settings and exchange rates, Members, Roles, and Invitations (FM, MM). Manages their own personal resources and the Family's shared resources; may view (not manage) a CHILD's personal resources; sees consolidated Family reports, dashboard, and insights (SRS BR-25) |
+| `CHILD` | Manages their own personal resources; views the Family's shared resources and records Transactions against shared Wallets; no Family or Member management (SRS BR-25) |
 
 **AC-02: Backend Enforces All Authorization**
-Authorization decisions must be enforced in the backend (DRF permission classes + `get_queryset()` ownership filtering), never only in the frontend. Frontend controls are for UX only. The backend must return `401` for unauthenticated requests and `403` for authenticated-but-disallowed actions (e.g. a `USER`-only account calling an `ADMIN`-only endpoint).
+Authorization decisions must be enforced in the backend (DRF permission classes + `get_queryset()` ownership filtering), never only in the frontend. Frontend controls are for UX only. The backend must return `401` for unauthenticated requests and `403` for authenticated-but-disallowed actions (e.g. a `PARENT` or `CHILD` calling an `ADMIN`-only endpoint, or a `CHILD` calling a `PARENT`-only one).
 
-**AC-03: Ownership Validation via Queryset Scoping**
-Every list/detail/update/delete View filters its queryset by the authenticated User (already the pattern in every existing View, e.g. `Wallet.objects.filter(user=self.request.user)`). Under this pattern, a Wallet/Transaction/Category/Budget that belongs to another User is indistinguishable from one that doesn't exist — both return `404`. This is simpler and avoids ID-enumeration, but note it currently diverges from SDS §6.6's documented `403 WALLET_ACCESS_DENIED` code; reconcile explicitly (pick one behavior and update the other document) before relying on that distinction anywhere.
+**AC-03: Family and Access Scoping via Querysets**
+Every list/detail/update/delete View filters its queryset first by the authenticated User's Family (Tenant isolation, SRS BR-24) and then by the personal/shared access rules for the User's Role (SRS BR-25). A resource of another Family is indistinguishable from one that doesn't exist — both return `404` — which avoids ID enumeration across Families. Within the Family, a resource the User may view but not manage returns `403` on write. Existing Views still filter by `user` (PFM pattern, see "Known open drift") and must move to Family scoping when touched. This also still diverges from SDS §6.6's documented `403 WALLET_ACCESS_DENIED` code; reconcile explicitly before relying on that distinction.
 
 **AC-04: Field-Level Response Filtering**
 Sensitive fields (e.g. `password`, any future payment/credential fields) must never be included in a serializer's output fields, regardless of role.
+
+**AC-05: AI Guardrails**
+AI capabilities (SRS §3.16–§3.18) are subject to the same access control as Users and add four rules:
+- AI features read data only through queries scoped as the requesting User (AC-03, SRS BR-35); a prompt never contains another Family's data.
+- Anything AI-generated that would create, modify, or delete a financial record goes through the normal API endpoints only after the User's explicit confirmation (SRS BR-34) — no AI-only write path.
+- AI answers and insights carry their explanation, supporting data, and fact vs estimate labels (SRS BR-36).
+- Feedback and learned preferences are stored and applied per Family only (SRS BR-37); data sent to the AI provider is limited to the request and not retained or used for training (SRS §4.5).
 
 ---
 
 ### API Design Standards
 
 **API-01: Base Path and Versioning**
-All business APIs are versioned under `/api/v1/` (already configured in `config/urls.py`). Endpoint paths use plural lowercase resource names matching the Django app (e.g. `/api/v1/wallets/`, `/api/v1/transactions/`); multi-word resources not yet added (e.g. Financial Goals) use kebab-case (`/api/v1/financial-goals/`). Do not bump the version without an explicit decision to break the contract.
+All business APIs are versioned under `/api/v1/` (already configured in `config/urls.py`). Endpoint paths use plural lowercase resource names matching the Django app (e.g. `/api/v1/wallets/`, `/api/v1/transactions/`); multi-word resources use kebab-case (e.g. `/api/v1/financial-goals/`, `/api/v1/investment-portfolios/`). Do not bump the version without an explicit decision to break the contract.
 
 **API-02: Response Shape — DRF-Native (No Custom Envelope)**
 Responses follow DRF's default conventions — there is no custom `{success, message, data}` wrapper:
@@ -270,13 +326,14 @@ For the semantic error codes already catalogued in SDS §6.6 (e.g. `WALLET_ACCES
 | 401 | Unauthenticated (missing/expired/invalid JWT) |
 | 403 | Authenticated but forbidden (wrong role, or a documented ownership-denial code per API-03) |
 | 404 | Resource not found (including "exists but you don't own it," per AC-03, unless API-03 applies) |
-| 409 | Business conflict (e.g. duplicate email when an ADMIN creates a User account) |
+| 409 | Business conflict (e.g. duplicate email at registration or invitation; closing an active Family) |
 | 500 | Unexpected server error |
 
 **API-05: Explicit Action Endpoints for State Transitions**
 Never use a generic `PATCH /resource/{id}` to change a lifecycle state. Implement one explicit action endpoint per transition, e.g.:
 - `POST /api/v1/financial-goals/{id}/close/` (OPEN → CLOSED, SDS §2.4)
 - `POST /api/v1/notifications/{id}/read/` (UNREAD → READ, SDS §2.4)
+- `POST /api/v1/families/{id}/suspend/` (active → suspended, SRS BR-16)
 
 **API-06: Pagination on List Endpoints**
 All list endpoints use DRF `PageNumberPagination`. Default page size is 20 (already configured); if a `page_size` query param is exposed, cap it (e.g. 100) to prevent unbounded responses.
@@ -289,7 +346,7 @@ JWT Bearer via `djangorestframework-simplejwt`. Obtain a token pair via `POST /a
 ### Naming Conventions
 
 **NC-01: Model and Serializer Naming**
-- Django models: PascalCase singular, matching SRS §2.2 exactly (`User`, `Wallet`, `Category`, `Budget`, `Transaction`, `FinancialGoal`, `InvestmentPortfolio`, `Holding`, `Asset`, `Notification`, `Role`).
+- Django models: PascalCase singular, matching SRS §2.2 exactly (`Family`, `Member`, `User`, `Role`, `Invitation`, `Wallet`, `Transaction`, `RecurringTransaction`, `Category`, `Budget`, `Asset`, `Liability`, `InvestmentPortfolio`, `Investment`, `FinancialGoal`, `FinancialPlan`, `Notification`, `DataImport`, `TransactionDraft`, `FinancialInsight`, `AssistantConversation`).
 - Serializers: PascalCase model name + `Serializer` suffix (e.g. `WalletSerializer`) — matches existing code. Introduce a second serializer for the same model only when request and response shapes genuinely diverge; don't create parallel `Request`/`Response` classes by default.
 - Serializer/model fields: `snake_case` (e.g. `current_balance`, `is_default`).
 
@@ -332,7 +389,7 @@ Interactive/testable elements should carry a stable `id` per `NC-04`, so they're
 Use HTML5 form validation + React state for forms; do not add React Hook Form, Formik, Zod, or similar until a form's complexity genuinely warrants it. Backend DRF serializer validation remains the source of truth regardless (see Validation Rules).
 
 **FE-03: Role-Aware Navigation**
-Navigation and action visibility must reflect whether the authenticated User holds `ADMIN`, `USER`, or both (SDS §2.3.14). If a role cannot perform an action, hide the control — the backend must still enforce the restriction independently (AC-02).
+Navigation and action visibility must reflect the authenticated User's single Role — `ADMIN`, `PARENT`, or `CHILD` (AC-01) — and whether a resource is personal or shared (SRS BR-25, SRS §5.1). If a User cannot perform an action, hide the control — the backend must still enforce the restriction independently (AC-02).
 
 **FE-04: No Component Library Mandated**
 Build with Tailwind CSS v4 utility classes and hand-written components under `frontend/src/app/`. Revisit shadcn/ui (or similar) only if repeated ad hoc component duplication becomes a real maintenance cost.
@@ -360,7 +417,7 @@ DRF serializer validation is authoritative. Any frontend validation (HTML5, manu
 Fields that must be unique (e.g. `User.email`) are validated at the database level (`unique=True`) and surfaced as a serializer validation error — return a clear per-field error, not a generic 500.
 
 **VL-03: Referential Integrity**
-When a request references another entity (e.g. a Transaction's `category_id`), that entity must exist and belong to the same User (BR-04, BR-06 in SRS §2.4). Return `400`/`404` per API-04 if not found or not owned.
+When a request references another entity (e.g. a Transaction's `category_id`), that entity must exist, belong to the same Family (BR-04, BR-06 in SRS §2.4), and be accessible to the User under BR-25. Return `400`/`404` per API-04 if not found or not accessible.
 
 **VL-04: Date Range Validation**
 Fields with date ranges (e.g. `Budget.period_start`/`period_end` in the current model) must validate `period_start <= period_end` at the serializer level.
@@ -385,7 +442,7 @@ Revisit this section with a concrete log-line format once SDS §7 defines the ac
 ### Performance Standards
 
 **PF-01: Indexed Queries**
-Columns used in `filter()`/`order_by()` (e.g. `wallet_id`, `user_id`, `date`) should be indexed — add `db_index=True` or a composite `Meta.indexes` entry when a query pattern is established.
+Columns used in `filter()`/`order_by()` (e.g. the Family scope column, `wallet_id`, `date`) should be indexed — add `db_index=True` or a composite `Meta.indexes` entry when a query pattern is established.
 
 **PF-02: Narrow Serializer Fields**
 Serializers must not expose fields the client doesn't need; use `fields = [...]` explicitly (already the pattern) rather than `fields = '__all__'`.
@@ -394,7 +451,7 @@ Serializers must not expose fields the client doesn't need; use `fields = [...]`
 Do not invent stricter numeric latency/availability/concurrency targets here. SRS §4 (Performance, Availability, Scalability) is the source of truth — several of its targets are still placeholders (`{X%}`, `{N}`); fill those in SRS §4 first if a concrete target is needed, rather than picking a number in this file.
 
 **PF-04: Pagination Enforced on Large Collections**
-List endpoints for Wallets, Transactions, Categories, Budgets, and Notifications always return paginated results (API-06). Never return an unbounded queryset.
+All list and search endpoints always return paginated results (API-06). Never return an unbounded queryset.
 
 ---
 
@@ -429,7 +486,7 @@ Approved stack — do not upgrade major versions or introduce new core dependenc
 - Django REST Framework 3.17.1
 - djangorestframework-simplejwt 5.5.1 (JWT auth)
 - django-cors-headers 4.9.0
-- SQLite (MVP) → PostgreSQL (later Releases, per SDS §4.3.2/§9)
+- SQLite (MVP, home-LAN dev/QC) → PostgreSQL before the first internet deployment (SDS §9.1.1)
 
 **Frontend**
 - Node.js 18+
@@ -441,9 +498,14 @@ Approved stack — do not upgrade major versions or introduce new core dependenc
 
 No state management, form/validation, HTTP client, icon, or UI component library is adopted yet (Frontend Conventions).
 
+**External services** (SRS §8.1)
+- Email delivery service — provider not yet chosen.
+- AI service (language model, speech-to-text, image/document recognition) — provider and approach per capability decided in SDS §9.1.5. Adding a provider SDK is a new core dependency and requires explicit team approval.
+
 **Infrastructure**
 - No containerization currently — local dev runs directly via Python venv (`backend/.venv`) and `npm`.
-- Single-machine home-LAN deployment (RUNBOOK.md) — not a multi-instance/cloud production setup.
+- Development/QC: single-machine home-LAN deployment (RUNBOOK.md).
+- Production target: internet-hosted multi-tenant service with a public domain and TLS (SRS §1.3.1, §8.3); hosting and packaging approach to be decided as an SDS §9.1 Architecture Decision before the first internet deployment.
 
 ---
 
@@ -462,5 +524,12 @@ No state management, form/validation, HTTP client, icon, or UI component library
 - No secrets, credentials, or tokens in source files or committed `.env`/`.env.local` files.
 - `config/settings.py` currently hard-codes `SECRET_KEY` and defaults `DEBUG = True` — both must move to environment variables (and `DEBUG = False`) before any deployment beyond a trusted home LAN.
 - `ALLOWED_HOSTS` and `CORS_ALLOWED_ORIGINS` must be reviewed whenever the deployment target changes (see RUNBOOK §4–5 for the home-LAN case).
+- An internet deployment MUST serve HTTPS only, with `DEBUG = False` and secrets from the environment.
+- Email and AI service credentials are secrets: environment variables only, never committed.
+- Data sent to the AI service follows AC-05 and SRS §4.5.
 - JWT access/refresh token lifetimes are configured via `SIMPLE_JWT` in `config/settings.py` (currently 1 hour / 7 days) — don't lengthen without a documented reason.
-- The Django admin panel (`/admin/`) must remain restricted to superuser accounts created via `python manage.py createsuperuser` (RUNBOOK §9), not exposed as a general User-facing feature.
+- The Django admin panel (`/admin/`) must remain restricted to superuser accounts created via `python manage.py createsuperuser` (RUNBOOK §9), not exposed as a general User-facing feature. The first-time setup that creates the Platform Family and its ADMIN (SRS BR-32) is documented in RUNBOOK §9.
+
+---
+
+**Version**: 1.0.0 | **Ratified**: 2026-12-09 | **Last Amended**: 2026-12-09
