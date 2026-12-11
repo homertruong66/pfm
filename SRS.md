@@ -13,6 +13,8 @@
   - [1.1 Purpose](#11-purpose)
   - [1.2 Scope](#12-scope)
     - [1.2.1 Product Positioning](#121-product-positioning)
+    - [1.2.2 Target Customers and Business Model](#122-target-customers-and-business-model)
+    - [1.2.3 Success Metrics](#123-success-metrics)
   - [1.3 Assumptions and Constraints](#13-assumptions-and-constraints)
     - [1.3.1 Assumptions](#131-assumptions)
     - [1.3.2 Constraints](#132-constraints)
@@ -59,6 +61,7 @@
   - [5.1 Clarity](#51-clarity)
   - [5.2 Fast Onboarding](#52-fast-onboarding)
   - [5.3 Immediate Feedback](#53-immediate-feedback)
+  - [5.4 Language](#54-language)
 - [6. Business Flows](#6-business-flows)
   - [6.1 Main Business Flow — End-to-End Family Journey](#61-main-business-flow--end-to-end-family-journey)
   - [6.2 Supporting BF — Account Access and Recovery](#62-supporting-bf--account-access-and-recovery)
@@ -102,14 +105,16 @@
     - [7.3.8 FM-US-08: Suspend a Family (ADMIN)](#738-fm-us-08-suspend-a-family-admin)
     - [7.3.9 FM-US-09: Reactivate a Family (ADMIN)](#739-fm-us-09-reactivate-a-family-admin)
   - [7.4 Member Management (MM)](#74-member-management-mm)
-    - [7.4.1 MM-US-01: Invite a Member (PARENT)](#741-mm-us-01-invite-a-member-parent)
-    - [7.4.2 MM-US-02: List Members and Pending Invitations (PARENT)](#742-mm-us-02-list-members-and-pending-invitations-parent)
+    - [7.4.1 MM-US-01: Invite a Member (PARENT) [MVP]](#741-mm-us-01-invite-a-member-parent-mvp)
+    - [7.4.2 MM-US-02: List Members and Pending Invitations (PARENT) [MVP]](#742-mm-us-02-list-members-and-pending-invitations-parent-mvp)
     - [7.4.3 MM-US-03: Search Members (PARENT)](#743-mm-us-03-search-members-parent)
     - [7.4.4 MM-US-04: View a Member (PARENT)](#744-mm-us-04-view-a-member-parent)
     - [7.4.5 MM-US-05: Change a Member's Role (PARENT)](#745-mm-us-05-change-a-members-role-parent)
     - [7.4.6 MM-US-06: Remove a Member (PARENT)](#746-mm-us-06-remove-a-member-parent)
     - [7.4.7 MM-US-07: Cancel a Pending Invitation (PARENT)](#747-mm-us-07-cancel-a-pending-invitation-parent)
-    - [7.4.8 MM-US-08: Accept an Invitation (Visitor)](#748-mm-us-08-accept-an-invitation-visitor)
+    - [7.4.8 MM-US-08: Accept an Invitation (Visitor) [MVP]](#748-mm-us-08-accept-an-invitation-visitor-mvp)
+    - [7.4.9 MM-US-09: Add a Managed Member for a Young Child (PARENT) [MVP]](#749-mm-us-09-add-a-managed-member-for-a-young-child-parent-mvp)
+    - [7.4.10 MM-US-10: Invite a Managed Member to Sign In (PARENT)](#7410-mm-us-10-invite-a-managed-member-to-sign-in-parent)
   - [7.5 Wallet Management (WM)](#75-wallet-management-wm)
     - [7.5.1 WM-US-01: Create a Wallet (PARENT, CHILD) [MVP]](#751-wm-us-01-create-a-wallet-parent-child-mvp)
     - [7.5.2 WM-US-02: List Wallets (PARENT, CHILD) [MVP]](#752-wm-us-02-list-wallets-parent-child-mvp)
@@ -119,7 +124,7 @@
     - [7.5.6 WM-US-06: Delete a Wallet (PARENT, CHILD)](#756-wm-us-06-delete-a-wallet-parent-child)
     - [7.5.7 WM-US-07: Set a Wallet as default (PARENT, CHILD)](#757-wm-us-07-set-a-wallet-as-default-parent-child)
   - [7.6 Category Management (CM)](#76-category-management-cm)
-    - [7.6.1 CM-US-01: Create a Category (PARENT) [MVP]](#761-cm-us-01-create-a-category-parent-mvp)
+    - [7.6.1 CM-US-01: Create a Category (PARENT)](#761-cm-us-01-create-a-category-parent)
     - [7.6.2 CM-US-02: List Categories (PARENT, CHILD) [MVP]](#762-cm-us-02-list-categories-parent-child-mvp)
     - [7.6.3 CM-US-03: Search Categories (PARENT, CHILD)](#763-cm-us-03-search-categories-parent-child)
     - [7.6.4 CM-US-04: View a Category (PARENT, CHILD)](#764-cm-us-04-view-a-category-parent-child)
@@ -130,14 +135,18 @@
     - [7.7.2 TM-US-02: List Transactions (PARENT, CHILD) [MVP]](#772-tm-us-02-list-transactions-parent-child-mvp)
     - [7.7.3 TM-US-03: Search Transactions by Wallet, Category, Type, or Date Range (PARENT, CHILD)](#773-tm-us-03-search-transactions-by-wallet-category-type-or-date-range-parent-child)
     - [7.7.4 TM-US-04: View a Transaction (PARENT, CHILD) [MVP]](#774-tm-us-04-view-a-transaction-parent-child-mvp)
-    - [7.7.5 TM-US-05: Update a Transaction (PARENT, CHILD)](#775-tm-us-05-update-a-transaction-parent-child)
-    - [7.7.6 TM-US-06: Delete a Transaction (PARENT, CHILD)](#776-tm-us-06-delete-a-transaction-parent-child)
+    - [7.7.5 TM-US-05: Update a Transaction (PARENT, CHILD) [MVP]](#775-tm-us-05-update-a-transaction-parent-child-mvp)
+    - [7.7.6 TM-US-06: Delete a Transaction (PARENT, CHILD) [MVP]](#776-tm-us-06-delete-a-transaction-parent-child-mvp)
     - [7.7.7 TM-US-07: Create a RecurringTransaction (PARENT, CHILD)](#777-tm-us-07-create-a-recurringtransaction-parent-child)
     - [7.7.8 TM-US-08: List RecurringTransactions (PARENT, CHILD)](#778-tm-us-08-list-recurringtransactions-parent-child)
     - [7.7.9 TM-US-09: Update a RecurringTransaction (PARENT, CHILD)](#779-tm-us-09-update-a-recurringtransaction-parent-child)
     - [7.7.10 TM-US-10: Delete a RecurringTransaction (PARENT, CHILD)](#7710-tm-us-10-delete-a-recurringtransaction-parent-child)
-    - [7.7.11 TM-US-11: Transfer Money Between Wallets (PARENT, CHILD)](#7711-tm-us-11-transfer-money-between-wallets-parent-child)
+    - [7.7.11 TM-US-11: Transfer Money Between Wallets (PARENT, CHILD) [MVP]](#7711-tm-us-11-transfer-money-between-wallets-parent-child-mvp)
     - [7.7.12 TM-US-12: View a Transaction's Change History (PARENT, CHILD)](#7712-tm-us-12-view-a-transactions-change-history-parent-child)
+    - [7.7.13 TM-US-13: Give Pocket Money to a CHILD (PARENT) [MVP]](#7713-tm-us-13-give-pocket-money-to-a-child-parent-mvp)
+    - [7.7.14 TM-US-14: Split a Shared Expense (PARENT, CHILD) [MVP]](#7714-tm-us-14-split-a-shared-expense-parent-child-mvp)
+    - [7.7.15 TM-US-15: View Balances Between Members (PARENT, CHILD) [MVP]](#7715-tm-us-15-view-balances-between-members-parent-child-mvp)
+    - [7.7.16 TM-US-16: Settle Up with a Member (PARENT, CHILD) [MVP]](#7716-tm-us-16-settle-up-with-a-member-parent-child-mvp)
   - [7.8 Budget Management (BM)](#78-budget-management-bm)
     - [7.8.1 BM-US-01: Create a Budget (PARENT, CHILD) [MVP]](#781-bm-us-01-create-a-budget-parent-child-mvp)
     - [7.8.2 BM-US-02: List Budgets (PARENT, CHILD) [MVP]](#782-bm-us-02-list-budgets-parent-child-mvp)
@@ -178,15 +187,15 @@
     - [7.11.12 IM-US-12: View InvestmentPortfolio Performance (PARENT, CHILD)](#71112-im-us-12-view-investmentportfolio-performance-parent-child)
     - [7.11.13 IM-US-13: View Rebalancing Adjustments (PARENT, CHILD)](#71113-im-us-13-view-rebalancing-adjustments-parent-child)
   - [7.12 Goal Management (GM)](#712-goal-management-gm)
-    - [7.12.1 GM-US-01: Create a FinancialGoal (PARENT, CHILD)](#7121-gm-us-01-create-a-financialgoal-parent-child)
-    - [7.12.2 GM-US-02: List FinancialGoals (PARENT, CHILD)](#7122-gm-us-02-list-financialgoals-parent-child)
+    - [7.12.1 GM-US-01: Create a FinancialGoal (PARENT, CHILD) [MVP]](#7121-gm-us-01-create-a-financialgoal-parent-child-mvp)
+    - [7.12.2 GM-US-02: List FinancialGoals (PARENT, CHILD) [MVP]](#7122-gm-us-02-list-financialgoals-parent-child-mvp)
     - [7.12.3 GM-US-03: Search FinancialGoals (PARENT, CHILD)](#7123-gm-us-03-search-financialgoals-parent-child)
-    - [7.12.4 GM-US-04: View a FinancialGoal (PARENT, CHILD)](#7124-gm-us-04-view-a-financialgoal-parent-child)
+    - [7.12.4 GM-US-04: View a FinancialGoal (PARENT, CHILD) [MVP]](#7124-gm-us-04-view-a-financialgoal-parent-child-mvp)
     - [7.12.5 GM-US-05: Update a FinancialGoal (PARENT, CHILD)](#7125-gm-us-05-update-a-financialgoal-parent-child)
     - [7.12.6 GM-US-06: Delete a FinancialGoal (PARENT, CHILD)](#7126-gm-us-06-delete-a-financialgoal-parent-child)
     - [7.12.7 GM-US-07: Close a FinancialGoal (PARENT, CHILD)](#7127-gm-us-07-close-a-financialgoal-parent-child)
     - [7.12.8 GM-US-08: Earmark a Resource for a FinancialGoal (PARENT, CHILD)](#7128-gm-us-08-earmark-a-resource-for-a-financialgoal-parent-child)
-    - [7.12.9 GM-US-09: Record a FinancialGoal Contribution or Withdrawal (PARENT, CHILD)](#7129-gm-us-09-record-a-financialgoal-contribution-or-withdrawal-parent-child)
+    - [7.12.9 GM-US-09: Record a FinancialGoal Contribution or Withdrawal (PARENT, CHILD) [MVP]](#7129-gm-us-09-record-a-financialgoal-contribution-or-withdrawal-parent-child-mvp)
   - [7.13 Financial Planning (FP)](#713-financial-planning-fp)
     - [7.13.1 FP-US-01: Create a FinancialPlan (PARENT, CHILD)](#7131-fp-us-01-create-a-financialplan-parent-child)
     - [7.13.2 FP-US-02: List FinancialPlans (PARENT, CHILD)](#7132-fp-us-02-list-financialplans-parent-child)
@@ -198,9 +207,9 @@
     - [7.13.8 FP-US-08: Project the Future Financial Position (PARENT, CHILD)](#7138-fp-us-08-project-the-future-financial-position-parent-child)
     - [7.13.9 FP-US-09: Compare Financial Scenarios (PARENT, CHILD)](#7139-fp-us-09-compare-financial-scenarios-parent-child)
   - [7.14 Notification Handling (NH)](#714-notification-handling-nh)
-    - [7.14.1 NH-US-01: View the list of Notifications (PARENT, CHILD) [MVP]](#7141-nh-us-01-view-the-list-of-notifications-parent-child-mvp)
+    - [7.14.1 NH-US-01: View the list of Notifications (PARENT, CHILD)](#7141-nh-us-01-view-the-list-of-notifications-parent-child)
     - [7.14.2 NH-US-02: Search Notifications (PARENT, CHILD)](#7142-nh-us-02-search-notifications-parent-child)
-    - [7.14.3 NH-US-03: View a Notification (PARENT, CHILD) [MVP]](#7143-nh-us-03-view-a-notification-parent-child-mvp)
+    - [7.14.3 NH-US-03: View a Notification (PARENT, CHILD)](#7143-nh-us-03-view-a-notification-parent-child)
     - [7.14.4 NH-US-04: Dismiss a Notification (PARENT, CHILD)](#7144-nh-us-04-dismiss-a-notification-parent-child)
     - [7.14.5 NH-US-05: Mark a Notification as Read (PARENT, CHILD)](#7145-nh-us-05-mark-a-notification-as-read-parent-child)
     - [7.14.6 NH-US-06: Mark a Notification as Unread (PARENT, CHILD)](#7146-nh-us-06-mark-a-notification-as-unread-parent-child)
@@ -210,14 +219,16 @@
     - [7.15.2 IE-US-02: Review and Confirm an Import (PARENT, CHILD)](#7152-ie-us-02-review-and-confirm-an-import-parent-child)
     - [7.15.3 IE-US-03: Export Financial Data (PARENT, CHILD)](#7153-ie-us-03-export-financial-data-parent-child)
     - [7.15.4 IE-US-04: Export a Financial Report (PARENT, CHILD)](#7154-ie-us-04-export-a-financial-report-parent-child)
+    - [7.15.5 IE-US-05: Import from Another Finance Application or a Spreadsheet Template (PARENT, CHILD)](#7155-ie-us-05-import-from-another-finance-application-or-a-spreadsheet-template-parent-child)
   - [7.16 AI Data Capture (ADC)](#716-ai-data-capture-adc)
-    - [7.16.1 ADC-US-01: Capture a Transaction from a Natural-Language Description (PARENT, CHILD)](#7161-adc-us-01-capture-a-transaction-from-a-natural-language-description-parent-child)
+    - [7.16.1 ADC-US-01: Capture a Transaction from a Natural-Language Description (PARENT, CHILD) [MVP]](#7161-adc-us-01-capture-a-transaction-from-a-natural-language-description-parent-child-mvp)
     - [7.16.2 ADC-US-02: Capture a Transaction from Voice Input (PARENT, CHILD)](#7162-adc-us-02-capture-a-transaction-from-voice-input-parent-child)
-    - [7.16.3 ADC-US-03: Capture a Transaction from a Receipt Image (PARENT, CHILD)](#7163-adc-us-03-capture-a-transaction-from-a-receipt-image-parent-child)
+    - [7.16.3 ADC-US-03: Capture a Transaction from a Receipt Image (PARENT, CHILD) [MVP]](#7163-adc-us-03-capture-a-transaction-from-a-receipt-image-parent-child-mvp)
     - [7.16.4 ADC-US-04: Capture Transactions from a Financial Document (PARENT, CHILD)](#7164-adc-us-04-capture-transactions-from-a-financial-document-parent-child)
     - [7.16.5 ADC-US-05: List Pending TransactionDrafts (PARENT, CHILD)](#7165-adc-us-05-list-pending-transactiondrafts-parent-child)
-    - [7.16.6 ADC-US-06: Review and Confirm a TransactionDraft (PARENT, CHILD)](#7166-adc-us-06-review-and-confirm-a-transactiondraft-parent-child)
+    - [7.16.6 ADC-US-06: Review and Confirm a TransactionDraft (PARENT, CHILD) [MVP]](#7166-adc-us-06-review-and-confirm-a-transactiondraft-parent-child-mvp)
     - [7.16.7 ADC-US-07: Give Feedback on a Suggestion (PARENT, CHILD)](#7167-adc-us-07-give-feedback-on-a-suggestion-parent-child)
+    - [7.16.8 ADC-US-08: Capture a Transaction from a Bank Notification (PARENT, CHILD) [MVP]](#7168-adc-us-08-capture-a-transaction-from-a-bank-notification-parent-child-mvp)
   - [7.17 Financial Insights (FI)](#717-financial-insights-fi)
     - [7.17.1 FI-US-01: List My FinancialInsights (PARENT, CHILD)](#7171-fi-us-01-list-my-financialinsights-parent-child)
     - [7.17.2 FI-US-02: Search FinancialInsights (PARENT, CHILD)](#7172-fi-us-02-search-financialinsights-parent-child)
@@ -235,7 +246,7 @@
     - [7.18.6 AFA-US-06: Evaluate a Scenario with the AI Financial Assistant (PARENT, CHILD)](#7186-afa-us-06-evaluate-a-scenario-with-the-ai-financial-assistant-parent-child)
     - [7.18.7 AFA-US-07: Prepare a Financial Activity with the AI Financial Assistant (PARENT, CHILD)](#7187-afa-us-07-prepare-a-financial-activity-with-the-ai-financial-assistant-parent-child)
   - [7.19 Financial Reporting (RPT)](#719-financial-reporting-rpt)
-    - [7.19.1 RPT-US-01: View the Summary Report (PARENT, CHILD) [MVP]](#7191-rpt-us-01-view-the-summary-report-parent-child-mvp)
+    - [7.19.1 RPT-US-01: View the Summary Report (PARENT, CHILD)](#7191-rpt-us-01-view-the-summary-report-parent-child)
     - [7.19.2 RPT-US-02: View Income Report (PARENT, CHILD)](#7192-rpt-us-02-view-income-report-parent-child)
     - [7.19.3 RPT-US-03: View Expense Report (PARENT, CHILD)](#7193-rpt-us-03-view-expense-report-parent-child)
     - [7.19.4 RPT-US-04: Filter Reports by Date (PARENT, CHILD)](#7194-rpt-us-04-filter-reports-by-date-parent-child)
@@ -244,7 +255,7 @@
     - [7.19.7 RPT-US-07: View the Cash Flow Report (PARENT, CHILD)](#7197-rpt-us-07-view-the-cash-flow-report-parent-child)
     - [7.19.8 RPT-US-08: View Consolidated Family Reports (PARENT)](#7198-rpt-us-08-view-consolidated-family-reports-parent)
   - [7.20 Dashboard (DB)](#720-dashboard-db)
-    - [7.20.1 DB-US-01: View the Dashboard (PARENT, CHILD)](#7201-db-us-01-view-the-dashboard-parent-child)
+    - [7.20.1 DB-US-01: View the Dashboard (PARENT, CHILD) [MVP]](#7201-db-us-01-view-the-dashboard-parent-child-mvp)
     - [7.20.2 DB-US-02: Filter the Dashboard by Date Range (PARENT, CHILD)](#7202-db-us-02-filter-the-dashboard-by-date-range-parent-child)
     - [7.20.3 DB-US-03: Navigate from a Dashboard Summary to its Detail Screen (PARENT, CHILD)](#7203-db-us-03-navigate-from-a-dashboard-summary-to-its-detail-screen-parent-child)
     - [7.20.4 DB-US-04: View the Consolidated Family Dashboard (PARENT)](#7204-db-us-04-view-the-consolidated-family-dashboard-parent)
@@ -285,12 +296,12 @@ The FFM system aims to support Users and Families in:
 
 This SRS describes the complete functional scope of the FFM product, including features that may be delivered across multiple releases (e.g. MVP, 1st release, 2nd release, and beyond).
 
-Within the context of this course, FFM is used as a case study product to demonstrate how a real software product is:
+Within the context of the AI-First (AIF) Software Engineering course, FFM is the case study product. Each student team builds the MVP — the §7 User Stories tagged `[MVP]` — on its own from this SRS, following the AIF-SDLC. The best MVP is then selected to be enhanced and released as the product, following the release plan in §7. The course demonstrates how a real software product is:
 - Analyzed from User needs and business goals,
 - Defined through structured requirements,
 - Incrementally delivered using an MVP-first approach.
 
-While the course focuses on building and demonstrating an MVP implementation, this SRS remains the authoritative requirements document that continues to evolve as the product matures.
+This SRS is the single authoritative requirements document for every team, and it continues to evolve as the product matures.
 
 #### 1.2.1 Product Positioning
 
@@ -304,19 +315,51 @@ With Financial Intelligence included, FFM covers five fundamental financial mana
 | Financial Planning | Are we prepared for our future? | §3.12 Goal Tracking, §3.13 Financial Planning |
 | Financial Intelligence | What should we know, and what can we do better? | §3.16 Intelligent Data Processing, §3.17 Intelligent Analysis, §3.18 AI Financial Assistant |
 
+Competing products already cover the basics: personal finance applications (e.g. Money Lover, MISA MoneyKeeper) track one person's money, banking and fintech applications show one institution's accounts, and spreadsheets and general-purpose tools (e.g. Excel, Google Sheets, Notion) are flexible but entirely manual. FFM therefore does not compete on breadth of features. It differentiates on two things:
+
+- **Family money jobs** — the everyday money work of a family that single-User tools handle poorly: sharing expenses between partners and settling up (§3.7); giving and tracking children's pocket money, including for young children without their own login (§3.4, §3.7); saving together for shared FinancialGoals (§3.12); and local practices such as family occasions (hiếu hỉ), supporting parents, gold savings, and rotating savings groups (hụi/họ) (§3.6, §3.9).
+- **Effortless capture** — the main reason people abandon finance applications is the effort of recording every Transaction. FFM captures Transactions from a short typed description, a receipt photo, or a copied bank balance-change notification (§3.16), and imports history from other finance applications and spreadsheet templates (§3.15), so that switching to FFM costs almost nothing.
+
 This leads to the product positioning:
 
 > **FFM – AI-powered Family Finance Management**
 >
 > *Manage Money. Accumulate Wealth. Plan the Future. Make Smarter Financial Decisions.*
 
+To customers, FFM leads with the outcome rather than the technology — its value proposition is: *"Your whole family's money, in one place, without typing."*
+
+#### 1.2.2 Target Customers and Business Model
+
+The first target customers (early adopters) are urban, dual-income parents in Vietnam, aged about 28–40, who share household costs and have children; many track money today in a spreadsheet, in a single-User application, or not at all.
+
+Individuals remain fully supported as one-Member Families, and they are the entry point: a person gets value alone first, then invites their partner at the moment sharing becomes useful — a shared Wallet, a shared FinancialGoal, or a shared expense (§3.4). Every invitation is therefore also a customer acquisition channel.
+
+Early adopters also include Families outside Vietnam — initially the product team's friends and relatives abroad — who use the English interface and their own currencies; their feedback shows whether the family money jobs of §1.2.1 travel beyond Vietnam.
+
+The intended business model is a free tier for Individuals and a paid family plan. Billing is not specified yet (§1.6).
+
+#### 1.2.3 Success Metrics
+
+Product-market fit is judged with the following measures, tracked from the MVP pilot onwards. Computing them MUST NOT expose any Family's financial information (BR-24).
+
+| Metric | Definition | What it tests | Target |
+|--------|------------|---------------|--------|
+| Multi-Member Family rate | Share of active Families with two or more Members active in the last 30 days | The Family differentiation | {TBD} |
+| 30-day retention | Share of new Families still active 30 days after registration | Whether FFM is useful enough to keep using | {TBD} |
+| Time to first Transaction | Median time from email verification to the first recorded Transaction | Onboarding friction (§5.2) | {TBD} |
+| Effortless capture share | Share of Transactions recorded through AI capture or import rather than typed in full | The effortless-capture differentiation | {TBD} |
+| "Very disappointed" score | Share of active Users who would be very disappointed if they could no longer use FFM | Product-market fit (Sean Ellis test; 40% is the usual threshold) | ≥ 40% |
+
+Targets marked {TBD} are set after customer interviews and the MVP pilot.
+
 ### 1.3 Assumptions and Constraints
 
 #### 1.3.1 Assumptions
 
 - The primary Users are individuals and family members managing personal and shared family finances.
-- Users have basic familiarity with digital applications and have access to an email address.
-- Financial data is provided by Users, either entered manually or imported from supported files (e.g. spreadsheets and transaction statements); live connections to financial institutions may be added in future releases.
+- Users have basic familiarity with digital applications and have access to an email address; a young child without an email address is added by a PARENT as a managed Member (§3.4, BR-38).
+- Financial data is provided by Users: entered manually, captured with AI assistance from descriptions, receipt photos, and bank notification text the User copies into the System (§3.16), or imported from supported files, including exports of other finance applications and spreadsheet templates (§3.15). Live connections to financial institutions may be added in future releases.
+- The first target market is Vietnam (§1.2.2), with early users abroad from the start: the System is available in Vietnamese and English (§5.4), VND is the default reporting currency for a Family in Vietnam while any Family may choose another (BR-29), and Vietnamese financial practices are supported (§1.2.1).
 - The FFM product is offered as an internet-hosted service that serves many unrelated Families from one deployment; a home-LAN deployment remains the development and QC environment.
 - The FFM product will be developed and delivered incrementally over time.
 
@@ -336,15 +379,20 @@ This leads to the product positioning:
 | Tenant | An isolated customer space whose data is never visible to other Tenants. In FFM, each Family is one Tenant |
 | Family | A Tenant: a group of Members who manage their finances together. A customer Family is created when a User registers; the Platform Family is reserved for System administration |
 | Individual | A Family with a single Member whose User has the PARENT Role |
+| Managed Member | A Member without a User, added by a PARENT for a young child who does not sign in; treated as a CHILD for financial access, with personal resources managed by the Family's PARENTs (BR-38) |
 | Platform Family | The single predefined Family that holds the ADMIN; it is not a customer Family and holds no financial data |
 | Personal resource | A Wallet, Budget, Asset, Liability, InvestmentPortfolio, FinancialGoal, or FinancialPlan owned by one Member |
 | Shared resource | One of the same resources owned by the Family as a whole rather than by a single Member |
 | Net Worth | Total Assets minus total Liabilities (BR-27) |
+| Shared expense | An expense Transaction paid from one Member's personal Wallet and split among Members as ExpenseShares (BR-39) |
+| Settlement | A transfer between two Members' Wallets that settles what one owes the other for shared expenses (BR-40) |
+| Pocket money | Money a PARENT gives a CHILD, recorded as a transfer into the CHILD's personal Wallet (§3.7) |
 | Reporting currency | The currency a Family chooses for consolidated figures; amounts in other currencies are converted using the Family's exchange rates (BR-29) |
 | XIRR | Extended Internal Rate of Return — an annualized return computed from dated cash flows of irregular timing |
 | AI | Artificial Intelligence — in FFM, the data capture, financial analysis, and assistant capabilities of §3.16–§3.18 |
 | AI Financial Assistant | The System's natural-language assistant that answers questions about a User's authorized financial information and prepares financial activities for the User to confirm (§3.18) |
 | MVP | Minimum Viable Product |
+| PMF | Product-Market Fit — the degree to which the product satisfies a real market demand (§1.2.3) |
 | FR | Functional Requirement |
 | NFR | Non-Functional Requirement |
 | UXR | User Experience Requirement |
@@ -358,7 +406,7 @@ FFM is an internet-hosted, multi-tenant service. Every User belongs to exactly o
 | Visitor | A person without an active FFM account. A Visitor may register a new account (creating a new Family) or accept an invitation to join an existing Family. Not a Role — once activated, the person becomes a User with a Role | A prospective customer; a family member who has just received an invitation email |
 | ADMIN | Manages the FFM platform. The ADMIN belongs to the Platform Family and manages customer Families and their operational status (e.g. suspend, reactivate, close). The ADMIN does **not** view or manage any customer Family's financial information (BR-24) | The FFM operator |
 | PARENT | Manages a Family, its Members, and its financial activities: invites and removes Members, manages shared resources, and may view CHILD Members' personal resources (BR-25). Every active customer Family has at least one PARENT (BR-20). An Individual is a Family whose only Member is a PARENT | Dad, Mom; a single person using FFM on their own |
-| CHILD | Participates in authorized financial activities within a Family: manages their own personal resources, views shared resources, and records Transactions against shared Wallets (BR-25) | Sister, Brother |
+| CHILD | Participates in authorized financial activities within a Family: manages their own personal resources, views shared resources, and records Transactions against shared Wallets (BR-25). A young child may instead be a managed Member without a login, whose personal resources PARENTs manage (BR-38) | Sister, Brother; a young child receiving pocket money |
 
 > A person holds exactly one Role. To change responsibilities within a Family (e.g. a CHILD who becomes an adult), a PARENT changes the Member's Role (MM-US-05).
 
@@ -369,13 +417,14 @@ The following are explicitly excluded from this specification:
 - **Membership in multiple Families.** A User participates in exactly one Family at a time (§3.4, BR-19); moving to another Family requires leaving the current one.
 - **Spending approval workflows.** PARENTs may view CHILD Members' personal resources (BR-25), but there is no mechanism to approve, block, or limit a Member's Transactions before they are recorded.
 - **ADMIN access to customer financial data.** The ADMIN manages Families' operational status only; no ADMIN feature exposes a customer Family's Wallets, Transactions, or other financial information (BR-24).
-- **Live bank and institution integrations.** Open banking, bank feeds, and card sync are not supported; Transactions are entered manually or imported from supported files (§3.15).
+- **Live bank and institution integrations.** Open banking, bank feeds, card sync, and automatic reading of a device's SMS or app notifications are not supported; Transactions are entered manually, captured from text or images the User provides — including bank notification text the User copies into the System (§3.16) — or imported from supported files (§3.15). Open-banking connections are a candidate for a future release.
 - **Live market data and exchange-rate feeds.** Asset and Investment current values (BR-15) and the exchange rates used for consolidation (BR-29) are maintained manually by Users; automated price or FX fetching is out of scope.
 - **Trading and transaction execution.** FFM monitors Investments and suggests allocation adjustments (§3.11); it does not place orders or move money at any institution.
 - **Autonomous AI actions.** AI capabilities never create, modify, or delete financial records without explicit User confirmation (BR-34), never make financial decisions on a User's behalf, and never execute transactions at external institutions.
 - **Regulated financial advice.** FinancialInsights and AI Financial Assistant answers support financial understanding and decision-making; they are not licensed investment, tax, or legal advice.
 - **External channels for financial Notifications.** Financial Notifications (§3.14) are delivered in-app; email is used only for account verification, invitations, and account recovery (§3.2, §3.4). SMS and push channels are not covered.
 - **Tax and regulatory features.** Tax filing support and jurisdiction-specific regulatory reporting are not covered.
+- **Billing and subscriptions.** Pricing plans and payment collection (§1.2.2) are not specified yet; they will be added before the first paid release.
 
 ### 1.7 Related Documents
 
@@ -396,7 +445,7 @@ The following are explicitly excluded from this specification:
 > **Sync obligation:** whenever a user story in §7 introduces, renames, or removes a domain
 > concept, this section MUST be updated in the same PR. Record the last review below.
 >
-> **Last synced with §7 User Stories:** 08-Dec-2026
+> **Last synced with §7 User Stories:** 10-Dec-2026
 
 ### 2.1 Domain Diagram
 
@@ -455,10 +504,13 @@ classDiagram
     User "1" *-- "0..n" AssistantConversation : converses in
 
     Wallet "1" *-- "0..n" Transaction : records
+    Transaction "1" *-- "0..n" ExpenseShare : split into
     Wallet "1" *-- "0..n" RecurringTransaction : schedules
     InvestmentPortfolio "1" *-- "0..n" Investment : contains
 
     Transaction "0..n" o-- "1" Member : attributed to
+    ExpenseShare "0..n" o-- "1" Member : owed by
+    Invitation "0..n" o-- "0..1" Member : signs in
     Transaction "0..n" o-- "0..1" Wallet : transfers to
     Transaction "0..n" o-- "0..1" Category : classified by
     Transaction "0..n" o-- "0..1" Asset : concerns
@@ -491,16 +543,17 @@ classDiagram
 | Entity | Description | Key Business Attributes | Ownership / Lifecycle |
 |--------|-------------|-------------------------|-----------------------|
 | Family | A Tenant: an independent group of Members who manage their finances together. Either a customer Family or the single Platform Family. | Name, kind (customer / platform), operational status (active / suspended / closed), reporting currency, exchange rates, creation date | Independent — Aggregate Root and Tenant boundary. A customer Family is created when a Visitor registers (BR-21) and deleted when the ADMIN closes it (BR-17); the Platform Family is predefined and permanent (BR-32) |
-| Member | A person's participation in one Family. Holds the person's identity within the Family and keeps historical attribution after the person leaves. | Full name, joined date, status (active / removed), removal date | Part of Family — deleted when the Family is deleted; a removed Member is retained (status removed) so its history stays attributed (BR-23) |
-| User | The sign-in account of an active Member. | Email (unique), email verification status, account status (pending verification / active), notification preferences, account creation date | Part of Member (0..1) — created when the Member is activated, deleted when the Member is removed or the Family is closed (BR-23, BR-17); Aggregate Root for sign-in and Notifications |
+| Member | A person's participation in one Family. Holds the person's identity within the Family and keeps historical attribution after the person leaves. A managed Member is a young child added by a PARENT without a User (BR-38). | Full name, joined date, managed flag, status (active / removed), removal date | Part of Family — deleted when the Family is deleted; a removed Member is retained (status removed) so its history stays attributed (BR-23) |
+| User | The sign-in account of an active Member; a managed Member has none (BR-38). | Email (unique), email verification status, account status (pending verification / active), notification preferences, preferred language (Vietnamese / English), account creation date | Part of Member (0..1) — created when the Member is activated, deleted when the Member is removed or the Family is closed (BR-23, BR-17); Aggregate Root for sign-in and Notifications |
 | Role | A predefined set of permissions assigned to Users: ADMIN, PARENT, or CHILD. | Code, name, permissions | Independent — predefined by the System; reused across Users; not created or deleted by any actor (§3.1) |
-| Invitation | A PARENT's request for a person to join the Family as a new Member with an intended Role. | Invitee email, intended Role (PARENT / CHILD), inviting Member, status (pending / accepted / cancelled / expired), expiry date | Part of Family — deleted when the Family is deleted (BR-22) |
+| Invitation | A PARENT's request for a person to join the Family as a new Member with an intended Role, or for a managed Member to start signing in (BR-38). | Invitee email, intended Role (PARENT / CHILD), managed Member to sign in (optional), inviting Member, status (pending / accepted / cancelled / expired), expiry date | Part of Family — deleted when the Family is deleted (BR-22) |
 | Wallet | A named representation of a real-world source of money — cash, bank account, or e-wallet — that holds a current balance. Personal or shared. | Name, type (cash / bank / e-wallet), currency, current balance, default flag, owner Member (empty when shared) | Part of Family — deleted when the Family is deleted; a personal Wallet of a removed Member is retained (BR-23) |
-| Transaction | A dated financial event recorded against a Wallet: income, expense, transfer between Wallets, or an activity involving an Asset, Liability, or Investment. | Type (income / expense / transfer / Asset activity / Liability activity / Investment activity), amount, date, note, responsible Member, Category (where applicable), destination Wallet (transfer), related Asset / Liability / Investment, linked FinancialGoal, change history | Part of Wallet — deleted when the Wallet is deleted |
+| Transaction | A dated financial event recorded against a Wallet: income, expense, transfer between Wallets, or an activity involving an Asset, Liability, or Investment. | Type (income / expense / transfer / Asset activity / Liability activity / Investment activity), amount, date, note, responsible Member, Category (where applicable), destination Wallet (transfer), related Asset / Liability / Investment, linked FinancialGoal, shared-expense ExpenseShares (BR-39), settlement flag (BR-40), change history | Part of Wallet — deleted when the Wallet is deleted |
+| ExpenseShare | The part of a shared expense that one Member owes to the Member who paid it. | Member, amount | Part of Transaction — deleted when the Transaction is deleted (BR-39) |
 | RecurringTransaction | A schedule that generates Transactions for a regular financial activity (e.g. salary, rent, subscription). | Template (type, amount, Category, note), frequency, start date, end date, next due date, status (active / stopped) | Part of Wallet — deleted when the Wallet is deleted; Transactions it already generated are kept |
-| Category | A label used to classify Transactions and scope Budgets; may be organized hierarchically with a parent Category. Each Family maintains its own Category structure, seeded with predefined Categories. | Name, applicable type (income / expense / both), parent Category, predefined flag | Part of Family — deleted when the Family is deleted; persists independently of any Transaction or Budget that references it |
+| Category | A label used to classify Transactions and scope Budgets; may be organized hierarchically with a parent Category. Each Family maintains its own Category structure, seeded with predefined Categories, including family Categories (§3.6). | Name, applicable type (income / expense / both), parent Category, predefined flag | Part of Family — deleted when the Family is deleted; persists independently of any Transaction or Budget that references it |
 | Budget | A planned spending amount for one or more Categories within a time period. Personal or shared. | Name, period (monthly / quarterly / annually), planned amount, actual spending, remaining amount, owner Member (empty when shared) | Part of Family — deleted when the Family is deleted |
-| Asset | Something of value the Family or a Member owns that is not already represented by a Wallet or an Investment — e.g. gold, real estate, a vehicle, a term deposit, a receivable. Personal or shared. | Name, type, owner Member (empty when shared), currency, acquisition date, acquisition value, current value, valuation history, maturity date (where applicable), status (held / disposed) | Part of Family — deleted when the Family is deleted |
+| Asset | Something of value the Family or a Member owns that is not already represented by a Wallet or an Investment — e.g. gold, real estate, a vehicle, a term deposit, a share in a rotating savings group (hụi/họ), a receivable. Personal or shared. | Name, type, owner Member (empty when shared), quantity and unit (where applicable, e.g. gold in chỉ or lượng), currency, acquisition date, acquisition value, current value, valuation history, maturity date (where applicable), status (held / disposed) | Part of Family — deleted when the Family is deleted |
 | Liability | A financial obligation the Family or its Members owe — e.g. personal loan, mortgage, credit card debt. | Name, type, responsible Members, currency, original amount, outstanding amount, interest rate, repayment terms, next repayment date, status (open / settled) | Part of Family — deleted when the Family is deleted |
 | InvestmentPortfolio | A container that groups Investments and measures their performance against a target allocation. Personal or shared. | Name, owner Member (empty when shared), currency, target asset allocation, total current value, Profit/Loss, XIRR | Part of Family — deleted when the Family is deleted |
 | Investment | A single investment position inside an InvestmentPortfolio (e.g. a fund, stock, bond, or cryptocurrency). | Name, type, quantity (where applicable), acquisition cost, current value, valuation date, valuation history | Part of InvestmentPortfolio — deleted when the InvestmentPortfolio is deleted |
@@ -524,7 +577,8 @@ classDiagram
 | Family | issues | Invitation | Composition | 1 Family → 0..n Invitations | Accepting an Invitation creates a Member in the inviting Family, never a new Family (BR-21) |
 | Family | holds / defines / sets / owns / owes / pursues / prepares | Wallet, Category, Budget, Asset, Liability, InvestmentPortfolio, FinancialGoal, FinancialPlan | Composition | 1 Family → 0..n of each | Every financial resource belongs to exactly one Family and is never visible to another Family (BR-24) |
 | Family | stages | DataImport | Composition | 1 Family → 0..n DataImports | Staged records affect nothing until confirmed (BR-30) |
-| Member | signs in as | User | Composition | 1 Member → 0..1 User | Exactly one User while the Member is active; none once the Member is removed (BR-23) |
+| Member | signs in as | User | Composition | 1 Member → 0..1 User | Exactly one User while the Member is active, except a managed Member, which has none until it is invited to sign in (BR-38); none once the Member is removed (BR-23) |
+| Invitation | signs in | Member | Aggregation | 0..n Invitations → 0..1 Member | Set only for an Invitation that gives a managed Member a login; accepting attaches the new User to that Member (BR-21, BR-38) |
 | User | assigned | Role | Aggregation | 0..n Users → 1 Role | Each User has exactly one Role; ADMIN only in the Platform Family, PARENT or CHILD only in a customer Family (BR-18) |
 | User | receives | Notification | Composition | 1 User → 0..n Notifications | Notifications are private to the User and deleted with the User |
 | Wallet, Budget, Asset, InvestmentPortfolio, FinancialGoal, FinancialPlan | owned by | Member | Aggregation | 0..n resources → 0..1 Member | Set: personal resource of that Member; empty: shared resource of the Family. The owner MUST belong to the same Family (BR-25) |
@@ -532,6 +586,8 @@ classDiagram
 | Wallet | records | Transaction | Composition | 1 Wallet → 0..n Transactions | A Transaction belongs to exactly one Wallet (its source, or its destination for income) and is deleted with it (BR-03) |
 | Wallet | schedules | RecurringTransaction | Composition | 1 Wallet → 0..n RecurringTransactions | Stopping or deleting a schedule does not delete Transactions it already generated |
 | Transaction | attributed to | Member | Aggregation | 0..n Transactions → 1 Member | Attribution survives the Member's removal (BR-23) |
+| Transaction | split into | ExpenseShare | Composition | 1 Transaction → 0..n ExpenseShares | Only for a shared expense; the shares sum to the Transaction amount (BR-39) |
+| ExpenseShare | owed by | Member | Aggregation | 0..n ExpenseShares → 1 Member | An active Member with a User in the same Family; attribution survives the Member's removal (BR-23, BR-39) |
 | Transaction | transfers to | Wallet | Aggregation | 0..n Transactions → 0..1 Wallet | Required for transfers; the destination is a different Wallet of the same Family (BR-03, BR-26) |
 | Transaction | classified by | Category | Aggregation | 0..n Transactions → 0..1 Category | Applies to income and expense; deleting a Category leaves its Transactions uncategorized (BR-05) |
 | Transaction | concerns | Asset / Liability / Investment | Aggregation | 0..n Transactions → 0..1 of each | Records acquisitions, disposals, borrowing, repayments, contributions, withdrawals, and returns (BR-26) |
@@ -578,12 +634,12 @@ classDiagram
 | BR-18 | Each User MUST have exactly one Role. The ADMIN Role exists only in the Platform Family; Users of a customer Family hold PARENT or CHILD. | User, Role, Family | §3.1 |
 | BR-19 | A User's email MUST be unique across the System, and a User MUST belong to exactly one Member of exactly one Family — a User cannot participate in more than one Family at a time. | User, Member, Family | §3.2, §3.4 |
 | BR-20 | An active customer Family MUST always have at least one active Member whose User has the PARENT Role; removing a Member or changing a Role that would leave no PARENT MUST be rejected. | Family, Member, User, Role | §3.3, §3.4 |
-| BR-21 | A User account MUST NOT be activated until its email address is verified. Activating a self-registered account MUST create a new customer Family whose single Member's User has the PARENT Role; activating through an accepted Invitation MUST create a Member in the inviting Family with the Invitation's intended Role and MUST NOT create a new Family. | User, Member, Family, Invitation | §3.2, §3.3, §3.4 |
+| BR-21 | A User account MUST NOT be activated until its email address is verified. Activating a self-registered account MUST create a new customer Family whose single Member's User has the PARENT Role; activating through an accepted Invitation MUST create a Member in the inviting Family with the Invitation's intended Role — or, for an Invitation issued to a managed Member, attach the User with the CHILD Role to that Member (BR-38) — and MUST NOT create a new Family. | User, Member, Family, Invitation | §3.2, §3.3, §3.4 |
 | BR-22 | An Invitation MUST expire after a defined validity period; a cancelled or expired Invitation cannot be accepted; an Invitation MUST NOT be issued to an email that already belongs to a User. | Invitation, User | §3.4 |
 | BR-23 | Removing a Member MUST delete its User (revoking access immediately) but MUST retain the Member record with status removed. All Transactions and other historical records keep their attribution to the removed Member; the removed Member's personal resources are retained within the Family and become manageable by the Family's PARENTs. | Member, User, Transaction, personal resources | §3.2, §3.4 |
 | BR-24 | No User may access data belonging to another Family. The ADMIN may see only a customer Family's operational information (name, status, number of Members, creation date) and its Users' account information (full name, email, Role, account status), and never its financial information. The Platform Family MUST NOT hold financial data. | Family, User, all financial entities | §3.3, §4.4.2 |
-| BR-25 | Financial access within a Family: a **personal** resource is viewed and managed by its owner Member, and PARENTs may also view (not manage) a CHILD Member's personal resources; a PARENT's personal resources are visible only to that PARENT. A **shared** resource is viewed by all active Members and managed by PARENTs; CHILDs may additionally record Transactions against shared Wallets. | Member, Role, all financial entities | §3.1, §3.5–§3.20 |
-| BR-26 | Only income and expense Transactions count as income or expense. A transfer between Wallets, an Asset acquisition or disposal (other than its gain or loss), borrowing, a loan principal repayment, and an Investment contribution or withdrawal MUST NOT be recognized as income or expense. An interest payment is an expense; a realized Investment return is income. | Transaction, Asset, Liability, Investment | §3.7, §3.19 |
+| BR-25 | Financial access within a Family: a **personal** resource is viewed and managed by its owner Member, and PARENTs may also view (not manage) a CHILD Member's personal resources; a PARENT's personal resources are visible only to that PARENT. A **shared** resource is viewed by all active Members and managed by PARENTs; CHILDs may additionally record Transactions against shared Wallets. A managed Member's personal resources are managed by the Family's PARENTs (BR-38). | Member, Role, all financial entities | §3.1, §3.5–§3.20 |
+| BR-26 | Only income and expense Transactions count as income or expense. A transfer between Wallets (including a settlement, BR-40), an Asset acquisition or disposal (other than its gain or loss), borrowing, a loan principal repayment, and an Investment contribution or withdrawal MUST NOT be recognized as income or expense. An interest payment is an expense; a realized Investment return is income. | Transaction, Asset, Liability, Investment | §3.7, §3.19 |
 | BR-27 | Net Worth MUST equal total Assets minus total Liabilities, where total Assets = Wallet balances + Investment current values + Asset current values, and total Liabilities = outstanding Liability amounts. Each resource MUST be counted exactly once — shared resources once per Family, and internal transfers never. | Wallet, Investment, Asset, Liability | §3.9, §3.10, §3.19 |
 | BR-28 | Earmarking a resource for a FinancialGoal MUST NOT change total Asset value or Net Worth, and the total amount earmarked from one resource across all FinancialGoals MUST NOT exceed that resource's current value. | FinancialGoal, Wallet, Asset, InvestmentPortfolio | §3.12 |
 | BR-29 | Consolidated figures MUST be expressed in the Family's reporting currency, converting other currencies with the exchange rates the Family maintains; an amount whose currency has no rate MUST be flagged and left out of the total rather than converted at an assumed rate. | Family, all monetary entities | §3.19 |
@@ -595,6 +651,9 @@ classDiagram
 | BR-35 | AI processing, analysis, and answers MUST use only data the requesting User is permitted to see (BR-24, BR-25). A FinancialInsight about a Member is shown only to that Member and, for a CHILD, to the Family's PARENTs; a Family-wide FinancialInsight is shown only to PARENTs; an AssistantConversation is visible only to its User. | FinancialInsight, AssistantConversation, User, Member | §3.17, §3.18 |
 | BR-36 | Every FinancialInsight and AI Financial Assistant answer MUST include an understandable explanation and the supporting financial information it relies on, and MUST label each figure as a recorded fact or as an estimate, assumption, forecast, or recommendation. When the available information is insufficient for a reliable answer, the System MUST say so instead of answering. | FinancialInsight, AssistantConversation | §3.17, §3.18 |
 | BR-37 | User feedback on suggestions and insights MAY improve future suggestions and insights only for that User's own Family; one Family's data or feedback MUST NOT influence the suggestions or insights of another Family (BR-24). | TransactionDraft, FinancialInsight, Family | §3.16, §3.17 |
+| BR-38 | A PARENT MAY add a managed Member: a Member without a User, for a young child who does not sign in. Adding one MUST record the PARENT's consent to processing the child's personal data (§4.5). A managed Member is treated as a CHILD for financial access, and its personal resources are managed by the Family's PARENTs (BR-25). A PARENT MAY later invite a managed Member to sign in; accepting attaches a User with the CHILD Role to that same Member instead of creating a new Member (BR-21). | Member, User, Invitation, Role | §3.4 |
+| BR-39 | An expense Transaction paid from a personal Wallet MAY be marked as a shared expense and split among two or more active Members with a User in the same Family, including the payer, in equal or custom ExpenseShares that MUST sum to the Transaction amount; every other Member's share is owed to the payer. Each involved Member's share counts toward that Member's personal Budgets and personal reports, while consolidated Family figures count the Transaction once. A shared expense — its date, amount, Category, note, and shares, but not the paying Wallet's other data — is visible to every involved Member and to the Family's PARENTs. | Transaction, ExpenseShare, Member, Wallet, Budget | §3.7 |
+| BR-40 | The balance between two Members MUST equal the ExpenseShares each owes the other minus the settlements between them. A settlement is a transfer, recorded by the owing Member from one of their Wallets to a Wallet of the other Member and marked as a settlement; it reduces the balance and is never income or expense (BR-26). | Transaction, ExpenseShare, Member, Wallet | §3.7 |
 
 ---
 
@@ -668,11 +727,15 @@ The System shall allow the ADMIN User to manage customer Families and their oper
 
 The System shall allow authorized PARENT Users to invite new Members to their Family by email and specify the intended Role (PARENT or CHILD).
 
+The System shall allow authorized PARENT Users to add a young child as a managed Member without an email address or login, after confirming consent to processing the child's personal data, and later to invite that Member to sign in (BR-38).
+
+The System shall suggest inviting another person at the moments when sharing becomes useful — for example, when a User creates a shared Wallet or a shared FinancialGoal — so that an Individual can grow into a Family.
+
 The System shall require invited Members to accept their invitations and verify their email addresses before activating their User accounts.
 
 Upon successful acceptance of an invitation, the System shall establish a new Member and its associated User within the inviting Family without creating a new Family.
 
-Each Member shall belong exclusively to one Family and shall have exactly one associated User account.
+Each Member shall belong exclusively to one Family and shall have exactly one associated User account, except a managed Member, which has none (BR-38).
 
 The System shall prevent a User from simultaneously participating in multiple Families.
 
@@ -710,6 +773,8 @@ The System shall allow Users to classify Transactions into predefined or User-de
 
 The System shall support Categories and Subcategories to enable hierarchical classification of financial activities.
 
+Predefined Categories shall include common family Categories, such as Pocket Money, School Fees, Family Occasions (weddings and funerals — hiếu hỉ), Support for Parents, and Tết.
+
 Each Family shall be able to maintain its own Category structure.
 
 Categories shall be used to organize Transactions and support budgeting and financial reporting.
@@ -727,6 +792,10 @@ The System shall allow Users to record transfers between Wallets without incorre
 The System shall distinguish income and expenses from other financial activities, such as Asset acquisitions, borrowing, and loan principal repayments.
 
 The System shall support recurring Transactions representing regular financial activities (e.g. salary, rent, subscriptions).
+
+The System shall allow a Member who paid an expense from a personal Wallet to split it among Family Members as a shared expense, show what each Member owes and is owed, and record settlements between them (BR-39, BR-40).
+
+The System shall allow PARENT Users to give pocket money to a CHILD Member — including a managed Member — as a transfer into the CHILD's personal Wallet, once or on a recurring schedule.
 
 Authorized Users shall be able to view, edit, and delete Transactions.
 
@@ -752,7 +821,7 @@ The System shall allow authorized Users to monitor individual and consolidated F
 
 The System shall allow authorized Users to record and manage personal and shared Assets within their Family.
 
-Assets may include cash, bank deposits, gold, real estate, securities, cryptocurrencies, receivables, and other valuable possessions.
+Assets may include cash, bank deposits, gold (recorded by weight, e.g. in chỉ or lượng), real estate, securities, cryptocurrencies, shares in rotating savings groups (hụi/họ), receivables, and other valuable possessions.
 
 Each Asset shall include relevant information such as Asset name, type, ownership, acquisition value, and current value.
 
@@ -848,6 +917,8 @@ Financial Notifications shall respect the User's Role, Family membership, and ap
 
 The System shall allow authorized Users to import supported financial data from external sources (e.g. spreadsheets and transaction statements).
 
+Supported sources shall include the export files of commonly used personal finance applications (e.g. Money Lover, MISA MoneyKeeper) and FFM-provided spreadsheet templates, so that new Families can bring their financial history with them.
+
 The System shall validate imported financial data and identify invalid or potentially duplicated financial records.
 
 The System shall allow authorized Users to review imported financial information before incorporating it into existing financial records.
@@ -860,7 +931,7 @@ Financial data import and export shall respect Family boundaries and applicable 
 
 **Rationale:** Manual financial data entry is time-consuming and error-prone. Intelligent financial data processing helps Users reduce repetitive operations and improve the accuracy and completeness of financial records.
 
-The System shall assist authorized Users in recording financial information from different input sources, including natural language descriptions, voice input, receipt images, and financial documents.
+The System shall assist authorized Users in recording financial information from different input sources, including natural language descriptions, voice input, receipt images, the text of bank balance-change notifications (biến động số dư) that the User copies or shares into the System, and financial documents.
 
 The System shall extract relevant financial information, such as Transaction amount, date, description, and other available Transaction details, from supported input sources.
 
@@ -1008,7 +1079,8 @@ The ADMIN shall have no access to any customer Family's financial information (B
 - The System shall ensure that personal and financial data of Users and Families are not shared or exposed without explicit consent, including to the ADMIN (BR-24).
 - Data of a closed Family shall be permanently deleted (BR-17).
 - Financial data sent to an external AI service (§8.1) shall be limited to what the request needs and the requesting User may see (BR-35), and the provider shall not retain it or use it to train models.
-- **Data Residency:** {Specify the geographic region(s) where personal data must be stored/processed.}
+- A managed Member (a young child without a login) may be added only after a PARENT confirms consent to processing the child's personal data (BR-38); children's personal data shall be handled according to Vietnam's personal data protection regulations (Decree 13/2023/ND-CP and its successors) [NEED CLARIFICATIONS].
+- **Data Residency:** personal and financial data of Families in Vietnam shall be stored in Vietnam unless legal review confirms that storage abroad is permitted (Decree 53/2022/ND-CP) [NEED CLARIFICATIONS]; this also constrains where the external AI service (§8.1) may process data. *To be confirmed by legal review before the first public release.*
 
 ### 4.6 Reliability
 
@@ -1035,13 +1107,21 @@ Users should always be able to tell whether a resource is personal or shared, an
 ### 5.2 Fast Onboarding
 
 The System shall allow new Users to start using core features quickly.
-A first-time User should be able to register, verify their email, create a Wallet, and record the first Transaction within a few minutes.
+A first-time User should be able to register, verify their email, create a Wallet, and record the first Transaction within a few minutes (time to first Transaction, §1.2.3).
+A User should be able to record an everyday Transaction in a few seconds — e.g. by typing a short description such as "phở 50k" or by photographing a receipt (§3.16).
 An invited Member should be able to accept an invitation and start using the Family's shared resources without further setup.
 
 ### 5.3 Immediate Feedback
 
 The System shall provide clear and immediate feedback for User actions.
 After adding or editing data, Users should instantly see updated balances, budgets, Net Worth, or progress indicators.
+
+### 5.4 Language
+
+The System shall be available in Vietnamese and English, from the MVP onward.
+A first-time User should see the language of their browser (English when it is neither) and be able to switch language at any time; the choice is kept as the User's preferred language.
+All interface text, emails, Notifications, and AI responses should follow the User's preferred language, while amounts, dates, and numbers follow the conventions of that language (e.g. 1.000.000 ₫ in Vietnamese, 1,000,000 VND in English).
+AI capture (§3.16) should understand descriptions written in either language, including everyday Vietnamese shorthand such as "50k" or "2 triệu".
 
 ---
 
@@ -1051,51 +1131,54 @@ After adding or editing data, Users should instantly see updated balances, budge
 
 ### 6.1 Main Business Flow — End-to-End Family Journey
 
-This flow describes the typical end-to-end journey through the FFM system, from platform setup through the five financial management activities of §1.2.1. It touches every supporting flow at least once; each step names the supporting flow (§6.2–§6.18) that elaborates it. In the example, Family F1 has Member M1 (PARENT) and Member M2 (CHILD). An Individual follows the same flow alone: they skip step 7 and perform M2's steps themselves.
+This flow describes the typical end-to-end journey through the FFM system, from platform setup through the five financial management activities of §1.2.1. It touches every supporting flow at least once; each step names the supporting flow (§6.2–§6.18) that elaborates it. In the example, Family F1 has Members M1 (PARENT, e.g. Mom), M2 (PARENT, e.g. Dad), and M3 (a young child added as a managed Member without a login). An Individual follows the same flow alone: they skip steps 7–8 and the steps that involve other Members.
 
 **Platform setup and onboarding**
 
 1. At first-time platform setup, the System is initialized with the Platform Family, its Platform Member, and the Platform User with the ADMIN Role (BR-32; RUNBOOK).
 2. A Visitor registers an FFM account with a unique email address (§6.2).
-3. The Visitor verifies the email address; the System activates the account and creates a new customer Family F1 whose single Member M1 has the PARENT Role, seeded with predefined Categories (BR-21) (§6.2).
+3. The Visitor verifies the email address; the System activates the account and creates a new customer Family F1 whose single Member M1 has the PARENT Role, seeded with predefined Categories, including family Categories (BR-21) (§6.2).
 4. The ADMIN logs in, lists and searches customer Families and User accounts, and views F1's operational status without seeing any of its financial information (BR-24) (§6.4).
 5. M1 logs into the System (§6.2).
 6. M1 sets the Family's reporting currency and maintains exchange rates (§6.3).
-7. M1 invites another family member as a CHILD; the invitee accepts the invitation and verifies their email, becoming Member M2 of F1 (BR-22) (§6.3).
+7. M1 invites their partner as a PARENT; the invitee accepts the invitation and verifies their email, becoming Member M2 of F1 (BR-22) (§6.3).
+8. M1 adds their young child as a managed Member M3 without a login, confirming consent to processing the child's personal data (BR-38) (§6.3).
 
 **Financial Tracking — where does our money go?**
 
-8. M1 creates a shared Wallet W1 (e.g. Family Bank Account) and M2 creates a personal Wallet W2 (e.g. Pocket Money) (BR-25) (§6.5).
-9. M1 adds a Subcategory "Groceries" under the predefined Category "Food" (§6.6).
-10. M1 imports last month's bank statement into W1, reviews the records the System flags as invalid or duplicate, and confirms the import (BR-30) (§6.14).
-11. M1 records an income Transaction T1 (e.g. Salary) into W1 and sets up a RecurringTransaction for the monthly rent (§6.7).
-12. M2 photographs a grocery receipt; the System drafts an expense Transaction T2 from W1 with a suggested Category "Groceries"; M2 corrects the amount and confirms the draft (BR-34) (§6.15).
-13. M1 transfers money from W1 to W2 (§6.7).
+9. M1 creates a shared Wallet W1 (e.g. Family Bank Account), a personal Wallet W2 (e.g. Mom's e-wallet), and a personal Wallet W4 for M3 (e.g. Piggy Bank); M2 creates a personal Wallet W3 (e.g. Dad's e-wallet) (BR-25, BR-38) (§6.5).
+10. M1 adds a Subcategory "Groceries" under the predefined Category "Food" (§6.6).
+11. M1 imports their history from another finance application's export file, reviews the records the System flags as invalid or duplicate, and confirms the import (BR-30) (§6.14).
+12. M1 records an income Transaction T1 (e.g. Salary) into W1 and sets up a RecurringTransaction for the monthly rent (§6.7).
+13. M1 copies a bank balance-change notification for a school-fee payment from W1 into the System; the System drafts the expense with the Category "School Fees", and M1 confirms it (BR-34) (§6.15).
+14. M2 photographs a supermarket receipt paid from W3; the System drafts an expense Transaction T2 with the suggested Category "Groceries"; M2 corrects the amount and confirms the draft (BR-34) (§6.15).
+15. M2 marks T2 as a shared expense split equally with M1 (BR-39); M1 sees what they owe M2 and settles up with a transfer from W2 to W3 (BR-40) (§6.7).
+16. M1 gives M3 weekly pocket money as a recurring transfer from W2 to W4 (§6.7).
 
 **Financial Control — are we managing our money effectively?**
 
-14. M1 defines a shared Budget B1 for Category "Food" (§6.8).
-15. When spending against B1 reaches its threshold, the System notifies the Members; they view the Notification and the status of B1 (§6.13, §6.8).
+17. M1 defines a shared Budget B1 for Category "Food" (§6.8).
+18. When spending against B1 reaches its threshold, the System notifies the Members with a login; they view the Notification and the status of B1 (§6.13, §6.8).
 
 **Wealth Management — how much wealth have we accumulated?**
 
-16. M1 records the Family apartment as a shared Asset and its mortgage as a shared Liability, then records a monthly mortgage repayment from W1 (BR-33) (§6.9).
-17. M1 creates a shared InvestmentPortfolio with a target asset allocation, adds an Investment, records a contribution from W1, and reviews the portfolio's performance (§6.10).
+19. M1 records the Family apartment and the Family's gold savings as shared Assets and the mortgage as a shared Liability, then records a monthly mortgage repayment from W1 (BR-33) (§6.9).
+20. M1 creates a shared InvestmentPortfolio with a target asset allocation, adds an Investment, records a contribution from W1, and reviews the portfolio's performance (§6.10).
 
 **Financial Planning — are we prepared for our future?**
 
-18. M1 creates a shared FinancialGoal "Travel" with a target amount and date and earmarks part of W1 for it, then records a contribution to the Goal; the System updates the Goal's progress (BR-10, BR-28) (§6.11).
-19. M1 creates a FinancialPlan for the year that includes the "Travel" Goal and projects the Family's future financial position (§6.12).
+21. M1 creates a shared FinancialGoal "Travel" with a target amount and date, earmarks part of W1 for it, then records a contribution to the Goal; the System updates the Goal's progress (BR-10, BR-28) (§6.11).
+22. M1 creates a FinancialPlan for the year that includes the "Travel" Goal and projects the Family's future financial position (§6.12).
 
 **Financial Intelligence — what should we know, and what can we do better?**
 
-20. The System detects that "Food" spending is trending above B1 and generates a FinancialInsight; M1 views its explanation and supporting information (BR-35, BR-36) (§6.16).
-21. M2 asks the AI Financial Assistant how much they can still spend this month; M1 asks it to put a fixed amount into the "Travel" Goal every month, and the Assistant prepares the activity for M1 to confirm (BR-34) (§6.17).
+23. The System detects that "Food" spending is trending above B1 and generates a FinancialInsight; M1 views its explanation and supporting information (BR-35, BR-36) (§6.16).
+24. M2 asks the AI Financial Assistant how much they can still spend this month; M1 asks it to put a fixed amount into the "Travel" Goal every month, and the Assistant prepares the activity for M1 to confirm (BR-34) (§6.17).
 
 **Review and close**
 
-22. M1 views the consolidated Family Dashboard, including Net Worth, opens a Financial Report, and exports it (§6.18, §6.14).
-23. The Members and the ADMIN log out of the System (§6.2).
+25. M1 views the consolidated Family Dashboard, including Net Worth, opens a Financial Report, and exports it (§6.18, §6.14).
+26. The Members and the ADMIN log out of the System (§6.2).
 
 ### 6.2 Supporting BF — Account Access and Recovery
 
@@ -1111,11 +1194,12 @@ This flow describes how a person gets and keeps access to the System.
 This flow describes how a PARENT manages the Family and its Members.
 
 1. The PARENT views the Family and updates its settings, including reporting currency, and maintains exchange rates.
-2. The PARENT invites a person by email with an intended Role; the invitation expires if not accepted in time (BR-22).
+2. The PARENT invites a person by email with an intended Role — on their own initiative, or when the System suggests it after a shared Wallet or FinancialGoal is created; the invitation expires if not accepted in time (BR-22).
 3. The invitee accepts the invitation and verifies their email.
-4. The PARENT lists Members and pending invitations, views a Member, and cancels an invitation that is no longer wanted.
-5. The PARENT changes a Member's Role; a change that would leave the Family without a PARENT is rejected (BR-20).
-6. The PARENT removes a Member; the Member's User is deleted while history and personal resources are preserved (BR-23); a removal that would leave the Family without a PARENT is rejected (BR-20).
+4. The PARENT adds a young child as a managed Member without a login, confirming consent to processing the child's personal data; when the child is old enough, the PARENT invites that Member to sign in, and accepting attaches a User with the CHILD Role to the same Member (BR-38).
+5. The PARENT lists Members and pending invitations, views a Member, and cancels an invitation that is no longer wanted.
+6. The PARENT changes a Member's Role; a change that would leave the Family without a PARENT is rejected (BR-20).
+7. The PARENT removes a Member; the Member's User is deleted while history and personal resources are preserved (BR-23); a removal that would leave the Family without a PARENT is rejected (BR-20).
 
 ### 6.4 Supporting BF — Platform Administration
 
@@ -1154,7 +1238,9 @@ This flow describes how Users record financial activities.
 3. The User views and searches the list of Transactions and views details of a Transaction.
 4. The User updates or deletes a Transaction; the System updates balances and derived figures (BR-31).
 5. The User views the change history of a Transaction.
-6. Activities involving Assets, Liabilities, and Investments are recorded from those Features and appear in the Transaction list.
+6. A Member who paid an expense from a personal Wallet splits it among Members as a shared expense (BR-39); each Member views what they owe and are owed, and the owing Member settles up with a transfer marked as a settlement (BR-40).
+7. A PARENT gives pocket money to a CHILD — once, or on a schedule — as a transfer into the CHILD's personal Wallet.
+8. Activities involving Assets, Liabilities, and Investments are recorded from those Features and appear in the Transaction list.
 
 ### 6.8 Supporting BF — Budget Management
 
@@ -1222,7 +1308,7 @@ This flow describes how the System communicates important events.
 
 This flow describes how Users move financial data in and out of the System.
 
-1. The User uploads a supported file (e.g. a spreadsheet or transaction statement) for a Wallet.
+1. The User uploads a supported file for a Wallet — e.g. a spreadsheet, a transaction statement, an FFM spreadsheet template, or an export from another personal finance application.
 2. The System validates the records and flags invalid records and potential duplicates (BR-30).
 3. The User reviews the staged records, chooses which to keep, and confirms or discards the import.
 4. The User exports financial data or a Financial Report in a supported format.
@@ -1231,7 +1317,7 @@ This flow describes how Users move financial data in and out of the System.
 
 This flow describes how Users record financial information with AI assistance instead of typing every field.
 
-1. The User describes a Transaction in natural language or by voice, photographs a receipt, or uploads a financial document.
+1. The User describes a Transaction in natural language or by voice, photographs a receipt, copies a bank balance-change notification into the System, or uploads a financial document.
 2. The System extracts the amount, date, description, and other available details, suggests a Category and Wallet from the Family's history, and flags potential duplicates and incomplete or inconsistent records (BR-30, BR-37).
 3. The User lists pending TransactionDrafts, then reviews and corrects a draft and confirms or discards it; only a confirmed draft becomes a Transaction (BR-34).
 4. The User gives feedback on a suggestion (BR-37).
@@ -1447,12 +1533,12 @@ Scenario: Reject login for a User of a suspended Family
 
 ### 7.4 Member Management (MM)
 
-Lets PARENTs grow and maintain their Family: invite people by email with an intended Role, manage pending Invitations, change Roles, and remove Members — while always keeping at least one PARENT (BR-20) and preserving the history of removed Members (BR-23).
+Lets PARENTs grow and maintain their Family: invite people by email with an intended Role, add young children as managed Members without a login (BR-38), manage pending Invitations, change Roles, and remove Members — while always keeping at least one PARENT (BR-20) and preserving the history of removed Members (BR-23).
 
-#### 7.4.1 MM-US-01: Invite a Member (PARENT)
+#### 7.4.1 MM-US-01: Invite a Member (PARENT) [MVP]
 
 
-#### 7.4.2 MM-US-02: List Members and Pending Invitations (PARENT)
+#### 7.4.2 MM-US-02: List Members and Pending Invitations (PARENT) [MVP]
 
 
 #### 7.4.3 MM-US-03: Search Members (PARENT)
@@ -1470,7 +1556,13 @@ Lets PARENTs grow and maintain their Family: invite people by email with an inte
 #### 7.4.7 MM-US-07: Cancel a Pending Invitation (PARENT)
 
 
-#### 7.4.8 MM-US-08: Accept an Invitation (Visitor)
+#### 7.4.8 MM-US-08: Accept an Invitation (Visitor) [MVP]
+
+
+#### 7.4.9 MM-US-09: Add a Managed Member for a Young Child (PARENT) [MVP]
+
+
+#### 7.4.10 MM-US-10: Invite a Managed Member to Sign In (PARENT)
 
 ---
 
@@ -1526,7 +1618,7 @@ Scenario: Warn before deleting a Wallet with existing Transactions
 
 Enables a Family to maintain its own Category structure — predefined and Family-defined Categories and Subcategories — used to classify Transactions and scope Budgets.
 
-#### 7.6.1 CM-US-01: Create a Category (PARENT) [MVP]
+#### 7.6.1 CM-US-01: Create a Category (PARENT)
 
 
 #### 7.6.2 CM-US-02: List Categories (PARENT, CHILD) [MVP]
@@ -1547,7 +1639,7 @@ Enables a Family to maintain its own Category structure — predefined and Famil
 
 ### 7.7 Transaction Management (TM)
 
-Enables Users to record, view, and manage income, expense, and transfer Transactions, recurring Transactions, and the change history of every Transaction. Activities involving Assets, Liabilities, and Investments are recorded from §7.9, §7.10, and §7.11 and appear in the same Transaction list.
+Enables Users to record, view, and manage income, expense, and transfer Transactions, recurring Transactions, and the change history of every Transaction. It also covers the family money jobs of §1.2.1: giving a CHILD pocket money, splitting a shared expense among Members, and settling up (BR-39, BR-40). Activities involving Assets, Liabilities, and Investments are recorded from §7.9, §7.10, and §7.11 and appear in the same Transaction list.
 
 #### 7.7.1 TM-US-01: Create a Transaction for a Wallet (PARENT, CHILD) [MVP]
 
@@ -1668,10 +1760,10 @@ Scenario: No Transactions match the filter
 #### 7.7.4 TM-US-04: View a Transaction (PARENT, CHILD) [MVP]
 
 
-#### 7.7.5 TM-US-05: Update a Transaction (PARENT, CHILD)
+#### 7.7.5 TM-US-05: Update a Transaction (PARENT, CHILD) [MVP]
 
 
-#### 7.7.6 TM-US-06: Delete a Transaction (PARENT, CHILD)
+#### 7.7.6 TM-US-06: Delete a Transaction (PARENT, CHILD) [MVP]
 
 
 #### 7.7.7 TM-US-07: Create a RecurringTransaction (PARENT, CHILD)
@@ -1686,10 +1778,22 @@ Scenario: No Transactions match the filter
 #### 7.7.10 TM-US-10: Delete a RecurringTransaction (PARENT, CHILD)
 
 
-#### 7.7.11 TM-US-11: Transfer Money Between Wallets (PARENT, CHILD)
+#### 7.7.11 TM-US-11: Transfer Money Between Wallets (PARENT, CHILD) [MVP]
 
 
 #### 7.7.12 TM-US-12: View a Transaction's Change History (PARENT, CHILD)
+
+
+#### 7.7.13 TM-US-13: Give Pocket Money to a CHILD (PARENT) [MVP]
+
+
+#### 7.7.14 TM-US-14: Split a Shared Expense (PARENT, CHILD) [MVP]
+
+
+#### 7.7.15 TM-US-15: View Balances Between Members (PARENT, CHILD) [MVP]
+
+
+#### 7.7.16 TM-US-16: Settle Up with a Member (PARENT, CHILD) [MVP]
 
 ---
 
@@ -1822,16 +1926,16 @@ Enables Users to create personal or shared InvestmentPortfolios, record Investme
 
 Allows Users to define personal or shared FinancialGoals, earmark financial resources for them, and track progress toward achieving them.
 
-#### 7.12.1 GM-US-01: Create a FinancialGoal (PARENT, CHILD)
+#### 7.12.1 GM-US-01: Create a FinancialGoal (PARENT, CHILD) [MVP]
 
 
-#### 7.12.2 GM-US-02: List FinancialGoals (PARENT, CHILD)
+#### 7.12.2 GM-US-02: List FinancialGoals (PARENT, CHILD) [MVP]
 
 
 #### 7.12.3 GM-US-03: Search FinancialGoals (PARENT, CHILD)
 
 
-#### 7.12.4 GM-US-04: View a FinancialGoal (PARENT, CHILD)
+#### 7.12.4 GM-US-04: View a FinancialGoal (PARENT, CHILD) [MVP]
 
 
 #### 7.12.5 GM-US-05: Update a FinancialGoal (PARENT, CHILD)
@@ -1864,7 +1968,7 @@ Scenario: Delete a FinancialGoal successfully
 #### 7.12.8 GM-US-08: Earmark a Resource for a FinancialGoal (PARENT, CHILD)
 
 
-#### 7.12.9 GM-US-09: Record a FinancialGoal Contribution or Withdrawal (PARENT, CHILD)
+#### 7.12.9 GM-US-09: Record a FinancialGoal Contribution or Withdrawal (PARENT, CHILD) [MVP]
 
 ---
 
@@ -1904,13 +2008,13 @@ Allows Users to create personal or shared FinancialPlans for a period, compare t
 
 Informs Users in-app about important financial events — upcoming payments, recurring Transactions, Budget thresholds, FinancialGoal milestones, Asset maturity dates, and Liability repayments — according to their preferences and access permissions.
 
-#### 7.14.1 NH-US-01: View the list of Notifications (PARENT, CHILD) [MVP]
+#### 7.14.1 NH-US-01: View the list of Notifications (PARENT, CHILD)
 
 
 #### 7.14.2 NH-US-02: Search Notifications (PARENT, CHILD)
 
 
-#### 7.14.3 NH-US-03: View a Notification (PARENT, CHILD) [MVP]
+#### 7.14.3 NH-US-03: View a Notification (PARENT, CHILD)
 
 
 #### 7.14.4 NH-US-04: Dismiss a Notification (PARENT, CHILD)
@@ -1959,7 +2063,7 @@ Scenario: Mark a Notification as unread successfully
 
 ### 7.15 Import and Export (IE)
 
-Lets Users import financial data from supported files with validation, duplicate detection, and review before confirmation (BR-30), and export financial data and Financial Reports — always within their Family and access permissions.
+Lets Users import financial data from supported files — including exports of other finance applications and FFM spreadsheet templates — with validation, duplicate detection, and review before confirmation (BR-30), and export financial data and Financial Reports — always within their Family and access permissions.
 
 #### 7.15.1 IE-US-01: Import Financial Data from a File (PARENT, CHILD)
 
@@ -1972,19 +2076,22 @@ Lets Users import financial data from supported files with validation, duplicate
 
 #### 7.15.4 IE-US-04: Export a Financial Report (PARENT, CHILD)
 
+
+#### 7.15.5 IE-US-05: Import from Another Finance Application or a Spreadsheet Template (PARENT, CHILD)
+
 ---
 
 ### 7.16 AI Data Capture (ADC)
 
-Lets Users record Transactions from natural-language descriptions, voice input, receipt images, and financial documents: the System extracts the details, suggests a Category and Wallet, flags quality issues, and waits for the User to review and confirm (BR-34).
+Lets Users record Transactions from natural-language descriptions, voice input, receipt images, copied bank balance-change notifications, and financial documents: the System extracts the details, suggests a Category and Wallet, flags quality issues, and waits for the User to review and confirm (BR-34).
 
-#### 7.16.1 ADC-US-01: Capture a Transaction from a Natural-Language Description (PARENT, CHILD)
+#### 7.16.1 ADC-US-01: Capture a Transaction from a Natural-Language Description (PARENT, CHILD) [MVP]
 
 
 #### 7.16.2 ADC-US-02: Capture a Transaction from Voice Input (PARENT, CHILD)
 
 
-#### 7.16.3 ADC-US-03: Capture a Transaction from a Receipt Image (PARENT, CHILD)
+#### 7.16.3 ADC-US-03: Capture a Transaction from a Receipt Image (PARENT, CHILD) [MVP]
 
 
 #### 7.16.4 ADC-US-04: Capture Transactions from a Financial Document (PARENT, CHILD)
@@ -1993,7 +2100,7 @@ Lets Users record Transactions from natural-language descriptions, voice input, 
 #### 7.16.5 ADC-US-05: List Pending TransactionDrafts (PARENT, CHILD)
 
 
-#### 7.16.6 ADC-US-06: Review and Confirm a TransactionDraft (PARENT, CHILD)
+#### 7.16.6 ADC-US-06: Review and Confirm a TransactionDraft (PARENT, CHILD) [MVP]
 
 **As a** PARENT or CHILD, **I want to** review, correct, and confirm the Transaction the System extracted for me **so that** nothing enters my financial records unless I have checked it.
 
@@ -2026,6 +2133,9 @@ Scenario: Warn about a potential duplicate
 
 
 #### 7.16.7 ADC-US-07: Give Feedback on a Suggestion (PARENT, CHILD)
+
+
+#### 7.16.8 ADC-US-08: Capture a Transaction from a Bank Notification (PARENT, CHILD) [MVP]
 
 ---
 
@@ -2113,7 +2223,7 @@ Scenario: Refuse an activity outside the User's permissions
 
 Provides Users with Financial Reports on income, expenses, cash flow, and Net Worth for chosen periods and scopes, and lets PARENTs view consolidated Family Reports (BR-12, BR-27, BR-29).
 
-#### 7.19.1 RPT-US-01: View the Summary Report (PARENT, CHILD) [MVP]
+#### 7.19.1 RPT-US-01: View the Summary Report (PARENT, CHILD)
 
 
 #### 7.19.2 RPT-US-02: View Income Report (PARENT, CHILD)
@@ -2142,7 +2252,7 @@ Provides Users with Financial Reports on income, expenses, cash flow, and Net Wo
 
 Gives Users an at-a-glance view of their financial health without navigating through multiple Features (§3.20, §6.18), and gives PARENTs the consolidated Family view.
 
-#### 7.20.1 DB-US-01: View the Dashboard (PARENT, CHILD)
+#### 7.20.1 DB-US-01: View the Dashboard (PARENT, CHILD) [MVP]
 
 **As a** PARENT or CHILD, **I want to** view a dashboard summarizing my financial status **so that** I can understand my financial health at a glance without opening every Feature individually.
 
@@ -2212,10 +2322,33 @@ Scenario: Navigate from the Dashboard to a Budget's detail screen
 ### Feature-level Release (Overview)
 
 The following table shows how the complete product scope defined in the SRS is delivered incrementally.
-The MVP lets an Individual (a one-Member Family) register and manage day-to-day finances; family collaboration, wealth tracking, planning, and AI features are introduced in later releases as the product evolves.
+
+The **MVP** is the scope every course team builds (§1.2): the User Stories tagged `[MVP]` above. It tests the two differentiators of §1.2.1 with a real Family — a PARENT registers, invites a partner, and adds a young child; the Family runs its day-to-day money in personal and shared Wallets, records Transactions with little typing (AI capture from a description, a receipt photo, or a bank notification), splits shared expenses and settles up, gives pocket money, keeps Budgets and one shared FinancialGoal, and sees it all on a Dashboard. **Release 1** is the first public release of the selected MVP: it adds what a public service needs (account recovery, ADMIN platform operations, Family settings), the rest of the everyday stories, and import from other finance applications to make switching easy. Releases 2 and 3 add wealth, planning, and the deeper AI capabilities.
 
 | No. | Feature | MVP | Release 1 | Release 2 | Release 3 | Note |
 |-----|---------|-----|-----------|-----------|-----------|------|
+| 1 | System Security | ✔ | ✔ | ✔ | ✔ | Login and logout in the MVP; account recovery from Release 1 |
+| 2 | User Management | ✔ | ✔ | ✔ | ✔ | Self-registration with email verification creates the Family; profile and password from Release 1 |
+| 3 | Family Management | | ✔ | ✔ | ✔ | Family settings and ADMIN platform operations — required before the first public release |
+| 4 | Member Management | ✔ | ✔ | ✔ | ✔ | Inviting a partner and adding a young child as a managed Member are the Family differentiator; managing Roles and removals from Release 1 |
+| 5 | Wallet Management | ✔ | ✔ | ✔ | ✔ | Personal and shared Wallets |
+| 6 | Category Management | ✔ | ✔ | ✔ | ✔ | Predefined family Categories seeded per Family; custom Categories from Release 1 |
+| 7 | Transaction Management | ✔ | ✔ | ✔ | ✔ | Core activities, transfers, pocket money, shared expenses, and settling up in the MVP; recurring Transactions and change history from Release 1 |
+| 8 | Budget Management | ✔ | ✔ | ✔ | ✔ | Personal and shared Budgets; consolidated Family Budget performance from Release 1 |
+| 9 | Asset Management | | | ✔ | ✔ | Needed for Net Worth |
+| 10 | Liability Management | | | ✔ | ✔ | Needed for Net Worth |
+| 11 | Investment Management | | | ✔ | ✔ | Advanced feature for mature users |
+| 12 | Goal Management | ✔ | ✔ | ✔ | ✔ | One shared FinancialGoal with contributions in the MVP; earmarking and closing from Release 1 |
+| 13 | Financial Planning | | | | ✔ | Depends on Assets, Liabilities, Investments, and Goals |
+| 14 | Notification Handling | | ✔ | ✔ | ✔ | In-app Notifications for Budget thresholds, recurring Transactions, and other events |
+| 15 | Import and Export | | ✔ | ✔ | ✔ | Import from other finance applications and spreadsheet templates lowers the cost of switching at the first public release |
+| 16 | AI Data Capture | ✔ | ✔ | ✔ | ✔ | Effortless capture from a description, a receipt photo, or a bank notification in the MVP; voice, documents, and a draft list later; needs an AI service (§8.1) |
+| 17 | Financial Insights | | | | ✔ | Needs enough history, Budgets, and FinancialPlans to analyze |
+| 18 | AI Financial Assistant | | | | ✔ | Reads every other Feature; prepared activities always need confirmation (BR-34) |
+| 19 | Financial Reporting | | ✔ | ✔ | ✔ | Income and expense reports from Release 1; Net Worth and consolidated Family Reports from Release 2 |
+| 20 | Dashboard | ✔ | ✔ | ✔ | ✔ | Personal and shared figures in the MVP; consolidated Family view from Release 2 |
+
+-----|---------|-----|-----------|-----------|-----------|------|
 | 1 | System Security | ✔ | ✔ | ✔ | ✔ | Authentication, authorization, Tenant isolation; account recovery from Release 1 |
 | 2 | User Management | ✔ | ✔ | ✔ | ✔ | Self-registration with email verification creates the Family |
 | 3 | Family Management | | ✔ | ✔ | ✔ | Family settings and ADMIN platform operations |

@@ -1,0 +1,24 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "DB: start PostgreSQL and Mailpit",
+      "type": "shell",
+      "command": "docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d db mailpit",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "FE: vite dev server",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "vite",
+        "pattern": { "regexp": "^__never_matches__(.*)$", "file": 1, "message": 1 },
+        "background": { "activeBegins": true, "beginsPattern": "> vite", "endsPattern": "ready in" }
+      }
+    }
+  ]
+}

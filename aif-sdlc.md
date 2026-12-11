@@ -127,7 +127,7 @@ Acceptance criteria (for spec only — NOT written into SRS):
 
 > **When to use:** After Step 1 spec is produced and reviewed.
 > **You provide:** The feature folder path and the US ID.
-> **You review:** Any spec gaps Claude flags, then `plan.md` — architecture decisions, sequence diagrams, complexity tracking, constitution compliance check.
+> **You review:** Any spec gaps Claude flags, then `plan.md` — design decisions, sequence diagrams, complexity tracking, constitution compliance check — and any new or changed SDS §9 entry (cross-cutting decisions only: more than one Feature, a reusable pattern, a technology or integration choice, or a constitution deviation).
 
 ```
 Design Prompt
@@ -184,21 +184,121 @@ Story title:       [Story title confirmed in Step 1]
 
 #### Sequence Diagram Conventions
 
-Sequence diagrams in `plan.md` are architecture-level, not implementation traces. Keep them at the
-level of participants a reader of the design (not the code) needs — Frontend/View/Serializer/Auth
-layer, not SQL statements or exact response payloads. Follow these rules:
+A sequence diagram in `plan.md` is a design artifact: derive it from the story's ACs/ECs and the real
+architecture (SDS §9), not from an older diagram — if an upstream document shows a wrong flow, do not
+copy the error, flag it in the plan's Pre-flight findings. Draw one Mermaid `sequenceDiagram` per
+workflow and follow every rule below.
 
-- **Order branches Happy Case → Alternative Case → Negative Case.** The primary success path is
-  drawn first, then non-network-call alternatives (e.g. client-side validation short-circuits),
-  then rejection/error paths — not chronological-only ordering, which tends to bury the happy path
-  under edge cases.
-- **No database queries.** Don't show a DB participant or SQL (`SELECT ...`, `INSERT ...`, etc.) —
-  that's implementation detail for `plan.md`'s Domain Objects subsection, not the sequence diagram.
-  If a step needs a data lookup, name it as a plain message (e.g. `Auth-->>Ser: active User`), not
-  a query.
-- **No response bodies or UI copy.** Show the HTTP status code only (`200`, `401`, `400`) — never
-  the JSON payload, error `detail` string, or the exact inline message text a User sees. Message
-  wording belongs in `spec.md`'s Acceptance Criteria or `test_cases.md`, not the diagram.
+**Scope**
+1. **One workflow per diagram.** Start where the actor starts the action, stop where the actor sees
+   the outcome. Do not blend separate flows (e.g. create + later edit, or login + session restore).
+
+**Participants**
+2. **Only real runtime components, named as FFM names them:** `[Role] (Browser)` (e.g.
+   `PARENT (Browser)`), `Frontend`, `Backend`, `Database`, and where the flow uses them `Worker`
+   (background jobs, SDS §9.2.4), `AI service`, `Email service`. Router and service are layers
+   *inside* `Backend` (AR-01, AR-02) — show their work as `Backend` self-arrows, not as participants.
+3. **Screen flows:** `Frontend` only serves the app bundle (Vite in development, Caddy on the QC host
+   and in production); the page renders in the browser, and the browser calls the API on the same
+   origin (`/api`, proxied to `Backend` — FE-08, SDS §9.1.7). **System flows** (jobs, recurring
+   Transactions, Notifications) have no Browser or Frontend participant.
+4. **Follow the real layering, never skip or invert it:** Browser → Backend → Database; a `Worker`
+   reaches data only through the backend's services and its own transaction; the AI and email
+   services are called only by `Backend` or `Worker` (Technical Principle IX).
+
+**Main path**
+5. **Happy path first, steps numbered 1..N** in their real order.
+6. **Every request arrow (`->>`) has a matching return (`-->>`).**
+7. **Local work is a self-arrow** on the component that does it:
+   `BE->>BE: check session and Role, validate input`.
+8. **Show what the user sees as early as possible:** client-side checks before sending, a disabled
+   form or saving state, then the result. Never make the user wait on work that can happen after the
+   response — show it as queued (a background job, AR-06), not inline.
+9. **Go straight to the screen that does the job.** No intermediate click-throughs.
+10. **Show transaction boundaries where they matter** (AR-05): what is written together in one commit
+    ("insert the Transaction and its ExpenseShares, queue the Notification job, then commit") and
+    what is not (an AI or email call happens outside the write transaction, AR-06). Show the Family
+    scope being set when the flow reads Family-owned data (Technical Principle V).
+
+**Labels**
+11. **Intent, never code:** no function names, SQL, method signatures, parameter lists or UI widget
+    IDs ("check Role and Family scope", not "call require_role()", not "click #btn-submit-wallet").
+12. **API calls carry method and path:** `POST /api/v1/wallets`.
+13. **Returns say what they carry:** `201 · the Wallet as stored`, not just `OK`.
+14. **Tag the step that satisfies a requirement:** `[AC-01, AC-02]`.
+
+**Error and edge cases**
+15. **One `alt` block per error or edge case**, after the main path, **not numbered**, each titled in
+    plain words and tagged with the AC/EC it covers.
+16. **Each `alt` shows the status, the stable error code from SDS §6.6** (API-03) and what the user
+    then sees: `409 EMAIL_TAKEN [EC-03]` → "message beside the field, values kept". The exact UI
+    wording lives in `spec.md`; a short paraphrase is enough here.
+17. **If the client validates, also draw "the same rules by direct request":** the backend rejects
+    them too (`422 VALIDATION_ERROR`, VL-01).
+18. **Draw security-relevant branches explicitly:** `401` vs `403`, the denied attempt logged
+    (Logging & Audit — a stored audit record only where SDS §7 defines one), and "not found" and
+    "belongs to another Family" answered with the same `404` (AC-03).
+19. **Coverage:** every AC and EC appears in the main path, in an `alt`, or in an error table under
+    the diagram. List any that appear nowhere, with the reason (e.g. "AC-08 — separate diagram").
+
+**Rendering** (it must render; a broken diagram is worse than none)
+20. **No `;` anywhere** in a message, Note, or `alt`/`else`/`opt`/`loop` title — Mermaid ends the
+    statement there. Use `,` `·` `+` or ` — `.
+21. **Each label line at most 75 characters**, split with `<br/>`, at most 3 lines. Never shorten by
+    dropping a requirement tag, an error code or a field name.
+22. **Readable on one screen.** If it isn't, the workflow is too big: split it.
+23. **Check that it renders** — paste it into mermaid.live, or `npx @mermaid-js/mermaid-cli -i x.mmd -o x.svg`.
+
+**Template**
+
+```mermaid
+sequenceDiagram
+    participant U as [Role] (Browser)
+    participant FE as Frontend
+    participant BE as Backend
+    participant DB as Database
+
+    U->>FE: 1. open the app (once per visit)
+    FE-->>U: 2. app bundle ([Page] included)
+    U->>U: 3. open [Page], fill the form, submit
+    U->>U: 4. check every field, disable the form, show saving
+    U->>BE: 5. POST /api/v1/[resource]
+    BE->>BE: 6. check session and Role, validate input
+    BE->>DB: 7. set the Family scope, [business read, in words]
+    DB-->>BE: 8. [what came back]
+    BE->>DB: 9. insert [what], queue [job], then commit
+    DB-->>BE: 10. committed
+    BE-->>U: 11. 201 · [what the answer carries]
+    U->>U: 12. close the form, show [result] [AC-01]
+
+    alt Invalid field (client side)
+        U->>U: message beside each field, nothing sent [AC-03]
+    end
+    alt The same rules by direct request
+        BE-->>U: 422 VALIDATION_ERROR · each failing field [AC-03]
+    end
+    alt No session
+        BE-->>U: 401 UNAUTHENTICATED [EC-01]
+    end
+    alt Wrong Role
+        BE->>BE: log the denied attempt
+        BE-->>U: 403 FORBIDDEN [EC-02]
+    end
+    alt Another Family's [resource]
+        BE-->>U: 404 [RESOURCE]_NOT_FOUND · same as a missing one [EC-03]
+    end
+```
+
+**Self-check** (answer each in the plan, fix before review)
+- [ ] One workflow, cleanly cut at both ends
+- [ ] Main path numbered 1..N in real order; every request has a return
+- [ ] Participants are real components; layering is never skipped
+- [ ] Labels are intent, not code; API calls carry method + path; returns say what they carry
+- [ ] The user gets feedback as early as possible; deferrable work is queued
+- [ ] One unnumbered `alt` per error/edge case, each with status, code and requirement tag
+- [ ] Every AC/EC is covered (list any that are missing, with the reason)
+- [ ] No `;` in any label; no label line over 75 characters; at most 3 lines per label
+- [ ] It renders in Mermaid
 
 ---
 
@@ -440,22 +540,24 @@ Host LAN IP:        [<HOST_IP> — from RUNBOOK.md §2]
 --- Deployment Step ---
 
 3. Run the full test suite to confirm there are no regressions:
-   cd backend && python manage.py test
-   cd frontend && npm run lint && npm run build
+   cd backend && uv run ruff check . && uv run pytest
+   cd frontend && npm run lint && npm run typecheck && npm run build
 
 4. Pull/merge the latest code on the host machine (skip if already the same checkout):
    git pull origin develop
 
-5. (Re)start both servers bound to the LAN, per RUNBOOK.md §6:
-   cd backend && .venv\Scripts\activate && python manage.py runserver 0.0.0.0:8000
-   cd frontend && npm run dev -- -H 0.0.0.0
+5. Rebuild, migrate (ask the user first — it changes the QC database) and restart the
+   stack, per RUNBOOK.md §6–7:
+   docker compose -f deploy/docker-compose.yml --env-file deploy/.env --profile full build
+   docker compose -f deploy/docker-compose.yml --env-file deploy/.env --profile full run --rm backend alembic upgrade head
+   docker compose -f deploy/docker-compose.yml --env-file deploy/.env --profile full up -d
 
 6. Verify the service is healthy:
-   curl -s http://<HOST_IP>:8000/health/
+   curl -sk https://<HOST_IP>/health
 
 7. Confirm the following are reachable on the LAN:
-   - Frontend: http://<HOST_IP>:3000
-   - Backend:  http://<HOST_IP>:8000/api/v1/
+   - App (frontend + /api on one origin): https://<HOST_IP>
+   - Mailpit (test emails):              http://<HOST_IP>:8025
 
 --- Done ---
 

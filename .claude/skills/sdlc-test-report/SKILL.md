@@ -76,7 +76,7 @@ already encode. Pull this from `specs/{feature}/test_cases.md` (Given/When/Then,
   Results table's row count.
 
 Test titles in the `.spec.ts` file MUST start with `TC-NN: ` (any number of digits) for the script to match them against
-`meta.json` — this is already the convention across this repo's suites. Integration TCs run as Django tests (`backend/<app>/tests.py`), so they have no Playwright test: give them a `meta.json` entry with their pytest/Django test name, as described above.
+`meta.json` — this is already the convention across this repo's suites. Integration TCs run as backend pytest tests (`backend/tests/<package>/`), so they have no Playwright test: give them a `meta.json` entry with their pytest test name, as described above.
 
 ### 4. Build the report
 
@@ -91,7 +91,10 @@ node .claude/skills/sdlc-test-report/scripts/build-report.js \
 The script auto-derives, per test: status (Passed/Failed/Flaky/Skipped, from Playwright's native
 `test.status` — Blocked only via override), duration, executed-at timestamp (Asia/Saigon, UTC+7 —
 pass `"timezoneOffsetHours"` in `meta.json` to change), and maps `testInfo.attach()` screenshots to
-steps in call order for `type: "E2E"` tests. Integration tests never get step screenshots (matches
+steps for `type: "E2E"` tests — to the **last** steps when there are fewer screenshots than steps (leading
+API setup steps attach none); a screenshot attached outside any `test.step()` becomes its own step. It
+reads every spec file in the run, takes file-based attachments from their `path`, and warns about
+tests without a `TC-NN: ` prefix (left out of the report). Integration tests never get step screenshots (matches
 this repo's Testing-Code-Rule: "Screenshots: ...; skip for integration").
 
 For a Failed test, the script pulls the actual error message and Playwright's auto-captured failure
@@ -113,6 +116,12 @@ await page.screenshot({ path: "..." });
 
 Read the resulting screenshot with the Read tool before telling the user it's done.
 
+**Privacy check:** look at every embedded screenshot, including any automatic failure screenshot.
+The report may be shared outside the team, so it must show only synthetic test data (`TestQC-…`
+Families, Users and amounts) — never a real person's account, balance or transaction, and never a
+password or token. Anything else → do not write the report into `testing/`; tell the user and fix
+the test data first. Do not put hosts, IPs or accounts in `reportMeta.environment` either.
+
 ### 6. Clean up
 
 - Delete scratch `run.json` / verification scripts / screenshots you created for this task — they
@@ -120,7 +129,7 @@ Read the resulting screenshot with the Read tool before telling the user it's do
 - **Never `rm -rf` a generic folder name like `report` or `test-results` inside `testing/` without
   checking `git status` first** — the committed per-story report folders (e.g. `testing/002-user-management/um-us-01-create-user/`) hold `verification-report.md` and `index.html`; a careless delete or a Playwright HTML-reporter run into the same folder removes tracked files. If that happens: `git restore -- <path>`
   immediately, don't try to regenerate the deleted content by hand.
-- If you seeded test data in the app's database to exercise a hard-to-reach scenario (e.g. legacy/invalid data states), confirm with the user that it has been cleaned up before considering the report final. (E2E runs leave `TestQC-` accounts behind until a delete-User story exists.)
+- Never seed or clean up data directly in the app's database — test data goes in only through the API; a scenario the API cannot set up is reported as Blocked. (E2E runs leave `TestQC-` accounts behind until a delete-User story exists.)
 
 ## Known constraints (carried over from the design brief — do not add back)
 

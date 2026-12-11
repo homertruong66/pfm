@@ -25,7 +25,7 @@ $ARGUMENTS
    ```
 
 4. **Decide the next action:**
-   - All six `✓` → "All 6 steps are done for `{US_ID}`." STOP.
+   - All six `✓` → "All 6 steps are done for `{US_ID}`." STOP. Never restart Step 1 for a Done story: a change to it is a new sub-story (`{US_ID}.1`) with its own SRS entry.
    - A step is `✗` (Verification failed) → "Verification found failures; the fix belongs to Step 4: run `/sdlc-implement {US_ID}`, then `/sdlc-deploy` and `/sdlc-verify` again." Ask before running.
    - A step is `◐` (artifact exists, branch not merged) → STOP: "Step N's branch `feature/…` is not merged into `develop` yet. Review, commit and merge it first (`aif-sdlc.md` branching rule)."
    - A step is `→` (branch exists, work unfinished) → ask: "Step N ({name}) was started on `feature/…`. Resume it? [y/N]". If yes, run that step skill; it switches to the existing branch.

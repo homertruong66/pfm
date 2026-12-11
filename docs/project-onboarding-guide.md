@@ -236,7 +236,7 @@ Not sure which step is next? Type `/sdlc XX-US-NN` and Claude picks it for you.
    - link `plan.md` from the feature's section (first story of the feature only),
    - add the story's own section — same ID, title and role as in the SRS — with **one Purpose paragraph** (what the story delivers and why); the technical detail stays in `plan.md`,
    - update the SDS "Last synced" date,
-   - if the design adds something new, update the shared SDS sections too: new APIs (API index, API specification, data objects, error codes), new tables or columns (data model and database schema), new components or integrations (architecture), and important design decisions.
+   - if the design adds something new, update the shared SDS sections too: new APIs (API index, API specification, data objects, error codes), new tables or columns (data model and database schema), new components or integrations (architecture), and cross-cutting design decisions (SDS §9) — those that affect more than one feature, set a pattern other stories will reuse, choose a technology or integration, or accept a constitution deviation; every other decision stays in `plan.md`.
 
 **You get:** a plan another engineer could follow, and an SDS that lists the story and describes any new API, table or component it adds.
 

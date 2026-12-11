@@ -40,7 +40,7 @@
 - [ ] Story statement is under the correct Feature section (`§7.x`)
 - [ ] Story heading is `#### [§7.x.N] [XX-US-NN]: [Title] ([ACTOR])`
 - [ ] Story format is correct: **As a/an** [actor], **I want to** [goal] **so that** [reason]
-- [ ] Actor is one of the roles defined in [SRS §1.5 Roles and Actors](SRS.md#15-roles-and-actors): `ADMIN | USER` (a User may hold both)
+- [ ] Actor is one of the roles defined in [SRS §1.5 Roles and Actors](SRS.md#15-roles-and-actors): `ADMIN | PARENT | CHILD` (exactly one Role per User, BR-18), or `Visitor` for the public flows
 - [ ] **No ACs in SRS** — only the story statement; the AC block lives in `spec.md`
 - [ ] Spec link (`> Spec: [...]`) appears **once** on the Feature header (`§7.x`), not under the US entry
 - [ ] SRS Table of Contents is updated to include the new US entry
@@ -48,7 +48,7 @@
 ### `spec.md` Content
 - [ ] All acceptance criteria provided in the prompt are present in `spec.md`, cited as `AC-NN` / `EC-NN` (per `.specify/templates/testcase-template.md`) — not `FR-NNN`/`AS-N`/`SC-NNN`, which belong to the FR/Success-Criteria tables, not the AC citation shape
 - [ ] Every AC describes a **testable, observable outcome** — not an implementation detail
-- [ ] No technology names, endpoint paths, DB field/table names, serializer/model class names, or token formats leaked into ACs (those belong to `plan.md`) — per [constitution.md § Cross-Document Consistency](.specify/memory/constitution.md#cross-document-consistency)
+- [ ] No technology names, endpoint paths, DB field/table names, schema/model class names, or token formats leaked into ACs (those belong to `plan.md`) — per [constitution.md § Cross-Document Consistency](.specify/memory/constitution.md#cross-document-consistency)
 - [ ] No banned vague words from `spec-template.md` (e.g. "fast", "user-friendly", "appropriate", "seamless")
 - [ ] The 7 mandatory Edge Case categories (empty/null, boundary, concurrency, access control, dependency timeout, multi-language/currency, AI error) were each scanned — any omitted category has an inline "N/A" justification
 - [ ] No Domain Objects, no ERD, no sequence diagrams, no pre-defined table fields present — `spec.md` stays conceptual; those belong to the Design step
@@ -82,27 +82,31 @@
 - [ ] SDS Table of Contents is updated to include the new US sub-section, and stays 1:1 with the SRS §7 ToC (names and IDs identical, including any suffix such as `[MVP]`) per [constitution.md § User Story Conventions](.specify/memory/constitution.md#user-story-conventions)
 
 ### `plan.md` — Layered Architecture ([constitution.md § Layered Architecture](.specify/memory/constitution.md#layered-architecture))
-- [ ] **AR-01** — Logic that spans more than one model, has a business rule beyond field validation, or has side effects is designed into a module-level service function (e.g. `transactions/services.py`); plain ownership-scoped CRUD stays in the View + Serializer
-- [ ] **AR-02** — Views only do HTTP binding, permission checks, ownership-scoped `get_queryset()` and delegation — no business logic
-- [ ] **AR-03** — No hand-written Repository class wrapping the Django ORM
-- [ ] **AR-04** — Serializers are the DTOs; `fields`/`read_only_fields` are explicit and aligned with the SDS §6.2 DTO Registry (never `'__all__'`, never `password` or other internal-only fields)
-- [ ] **AR-05** — Multi-model writes are wrapped in `transaction.atomic()` in the design
-- [ ] New entity → new Django app (one app per entity, SDS §2.1), with `models.py` / `serializers.py` / `views.py` / `urls.py` / `tests.py`
+- [ ] **AR-01** — Routers only bind HTTP, resolve dependencies (session, current User, Family) and call one service function — no SQL, business rules or external calls
+- [ ] **AR-02** — Every use case, CRUD included, is a function in the package's `service.py` (e.g. `app/transactions/service.py`)
+- [ ] **AR-03** — No repository or DAO classes over the SQLAlchemy session; Family scoping uses the shared helpers in `app/core/`
+- [ ] **AR-04** — Pydantic `…Create` / `…Update` / `…Read` schemas are the DTOs, aligned with the SDS §6.2 DTO Registry; every route has a `response_model`; no password hash or token in a `…Read` schema
+- [ ] **AR-05** — One transaction per use case; services never call `commit()`
+- [ ] **AR-06** — No AI or email call inside a write transaction; slow AI work and emails run as background jobs, every external call has a timeout
+- [ ] New Aggregate Root → new package under `backend/app/` (SDS §2.1) with `models.py` / `schemas.py` / `service.py` / `router.py`, tests in `backend/tests/<package>/`
+- [ ] Every new Family-owned table has `family_id`, an index starting with it, and an RLS policy in its migration (Technical Principle V, PF-01)
 
 ### `plan.md` — API, Security & Observability
-- [ ] Endpoints are versioned under `/api/v1/`, use plural lowercase (kebab-case for multi-word) resource names, and follow the API-02 DRF-native response shape (no custom envelope) and API-04 status mapping
-- [ ] State transitions use explicit action endpoints (`POST …/{id}/close/`), never a generic `PATCH` (API-05)
-- [ ] Every protected endpoint states its authentication (JWT, API-07), role check (ADMIN / USER / both) and ownership scoping (AC-02/AC-03); anything public is on the documented public list or has a documented reason
+- [ ] Endpoints are versioned under `/api/v1/`, use plural lowercase (kebab-case for multi-word) resource names, and follow the API-02 response shapes (object; `{items, total, page, page_size}`; `{error: {code, message, details}}`) and API-04 status mapping
+- [ ] State transitions use explicit action endpoints (`POST …/{id}/close`), never a generic `PATCH` (API-05)
+- [ ] Every protected endpoint states its authentication (API-07), role check (ADMIN / PARENT / CHILD) and Family and access scoping (AC-02/AC-03); anything public is on the documented public list or has a documented reason
 - [ ] Business-rule errors use SDS §6.6 catalogued codes (API-03); any new code is added to SDS §6.6 in the same change
 - [ ] List endpoints are paginated (API-06)
-- [ ] The Constitution Check table covers **Logging & Audit** (auth events and state-changing operations at `INFO`/`WARN`, no passwords/JWTs/financial data in logs) and Security Requirements (no secrets in source), not only the layering principles
+- [ ] The Constitution Check table covers **Logging & Audit** (auth events and state-changing operations at `INFO`/`WARN`, no passwords, tokens or financial data in logs) and Security Requirements (no secrets in source), not only the layering principles
 - [ ] Decisions with security impact (e.g. where tokens are stored on the client) are recorded with a rationale in Decisions & Rationale — not deferred to implementation
+- [ ] Each decision is in the right place: cross-cutting ones (more than one Feature, a reusable pattern, a technology or integration choice, a constitution deviation) are in SDS §9 with a one-line link from the plan; all others are in `plan.md`
 
 ### `plan.md` — Technology & Complexity
-- [ ] No stack substitution outside [constitution.md § Technology Stack](.specify/memory/constitution.md#technology-stack) (Django 6 / DRF / SimpleJWT / SQLite; Next.js 16 / React 19 / TypeScript / Tailwind v4) and no new core dependency without approval; no form/state/HTTP/icon/UI library added speculatively (FE-02, FE-04, FE-05)
+- [ ] No stack substitution outside [constitution.md § Technology Stack](.specify/memory/constitution.md#technology-stack) (FastAPI / Pydantic / SQLAlchemy / Alembic / PostgreSQL; React / TypeScript / Vite / TanStack Query / Tailwind v4) and no new core dependency without approval; no form/state/HTTP/icon/UI library added speculatively (FE-02, FE-04, FE-05)
 - [ ] Any complexity beyond the current validated requirement (new abstraction, new dependency, speculative generality) is logged in the plan's Complexity Tracking table with rationale ([constitution.md § Simplicity Over Premature Scale](.specify/memory/constitution.md#simplicity-over-premature-scale))
-- [ ] Schema changes go through new Django migrations; no edit of a merged migration; additive changes preferred for SQLite (Technical Principle III)
-- [ ] Sequence diagrams follow the conventions in [aif-sdlc.md § Sequence Diagram Conventions](aif-sdlc.md#sequence-diagram-conventions): Happy → Alternative → Negative order, no DB queries, status codes only (no bodies or UI copy)
+- [ ] Schema changes go through new Alembic migrations, reviewed by hand (RLS policies are not autogenerated); no edit of a merged migration (Technical Principle III)
+- [ ] Money is `Decimal` / `NUMERIC(19,4)` / decimal strings with a currency — no `float` (Technical Principle VI); new user-visible text has `vi` and `en` keys (VII)
+- [ ] Sequence diagrams follow [aif-sdlc.md § Sequence Diagram Conventions](aif-sdlc.md#sequence-diagram-conventions) and its self-check is answered: one workflow per diagram, real components with no skipped layer, happy path numbered 1..N with a return for every request, commit boundaries shown, one unnumbered `alt` per error/edge case with status, SDS §6.6 code, what the user sees and its AC/EC tag, intent labels (no code), every AC/EC covered or listed, no `;`, label lines ≤ 75 characters, and it renders
 - [ ] Technical Context and Project Structure describe the **current** repo (e.g. test tooling that already exists, files that already exist) — no stale "not yet created" notes
 
 ### Cross-Document Sync
@@ -176,29 +180,32 @@
 - [ ] `tasks.md` covers every AC in `spec.md` and every component in `plan.md`
 - [ ] `tasks.md` phase order reflects real dependencies (e.g. test tooling needed to verify a checkpoint is set up before the checkpoint, not appended after)
 
-### Code Diff — Backend (Django / DRF)
-- [ ] Views are thin (AR-02); non-trivial logic lives in a service function (AR-01) wrapped in `transaction.atomic()` where it writes more than one model (AR-05); no hand-rolled Repository (AR-03)
-- [ ] Every View's `get_queryset()` filters by the authenticated User, and role-restricted endpoints use a DRF permission class — `401` unauthenticated, `403` wrong role, `404` not-owned (AC-02/AC-03)
-- [ ] Serializers list explicit `fields` / `read_only_fields`, validate required fields, uniqueness, referential ownership (VL-03), date ranges (VL-04) and positive amounts (VL-05)
-- [ ] State transitions are explicit action endpoints, not generic `PATCH` (API-05); list endpoints paginate (API-06, `page_size` capped if exposed)
+### Code Diff — Backend (FastAPI / SQLAlchemy)
+- [ ] Routers are thin (AR-01); use cases are service functions (AR-02); no `commit()` in services (AR-05); no repository classes (AR-03); no external call inside a write transaction (AR-06)
+- [ ] Every query on a Family-owned table goes through the Family scoping helpers, and the migration adds the RLS policy; role-restricted endpoints use the Role dependency — `401` unauthenticated, `403` wrong Role, `404` another Family's resource (AC-02/AC-03, Technical Principle V)
+- [ ] Pydantic schemas validate required fields and date ranges (VL-04) and positive amounts (VL-05); services check uniqueness (`409`) and references within the Family (VL-02, VL-03); every route has a `response_model` (AR-04)
+- [ ] Money uses `Decimal` end to end; timestamps are `timestamptz` UTC (Technical Principle VI)
+- [ ] State transitions are explicit action endpoints, not generic `PATCH` (API-05); list endpoints paginate (API-06, `page_size` capped at 100)
 - [ ] Semantic business errors use catalogued SDS §6.6 codes (API-03)
-- [ ] Models/tables follow NC-01/NC-03 (`db_table` set, snake_case, PascalCase singular model name); migrations are new files — no edit of a merged migration; no hand-edited `db.sqlite3`
-- [ ] Log statements follow Logging & Audit: auth events and state-changing operations at `INFO`/`WARN`, `401`/`403` at `WARN` with User ID; **no** passwords, JWTs or raw financial data logged
+- [ ] Models/tables follow NC-01/NC-03/NC-05 (`__tablename__` set, snake_case plural, PascalCase singular model name, UUID `id`, UPPER_SNAKE enum values); migrations are new files — no edit of a merged migration; no manual database changes
+- [ ] Log statements follow Logging & Audit: auth events and state-changing operations at `INFO`/`WARN`, `401`/`403` at `WARN` with User ID; **no** passwords, tokens, financial data or AI prompts/answers logged
 - [ ] No secrets hard-coded; no new route added to the public set without a documented reason (Technical Principle V)
 
-### Code Diff — Frontend (Next.js / React / TypeScript)
-- [ ] TypeScript only, no `any` without a justifying comment, all props/state/API shapes typed (Technical Principle IV); API field names mirror DRF `snake_case`
+### Code Diff — Frontend (React / TypeScript / Vite)
+- [ ] TypeScript only, no `any` without a justifying comment, all props/state typed (Technical Principle IV); API types come from the generated client (`npm run api:generate`), never hand-written (API-08)
 - [ ] Interactive elements carry the `id`s listed in `plan.md`'s Element IDs table (NC-04 / FE-01); role-gated elements keep their IDs
 - [ ] Forms use native HTML5 + React state (FE-02) and give inline validation feedback, a loading/disabled state while submitting, and a success/error confirmation (FE-06)
-- [ ] Navigation/actions reflect the User's role(s) (FE-03) — and the backend still enforces the restriction independently
-- [ ] Calls go directly to `NEXT_PUBLIC_API_URL` with the Bearer token (FE-08); unexpected failures (network, `5xx`) are not reported as a business error such as "Invalid credentials"
+- [ ] Navigation/actions reflect the User's single Role and personal/shared access (FE-03) — and the backend still enforces the restriction independently
+- [ ] API calls go through the generated client and TanStack Query on the same origin `/api` (FE-08); unexpected failures (network, `5xx`) are not reported as a business error such as "Invalid credentials"
+- [ ] Every user-visible string comes from the `vi` and `en` translation files (FE-10); amounts and dates use the shared formatters, with no JavaScript arithmetic on amounts (FE-11)
+- [ ] Screens work on a phone width first (FE-09)
 - [ ] No new dependency (state, form, HTTP, icon, UI library) was added without justification
 
 ### Test Coverage
-- [ ] At least one `APITestCase` covers the happy path for every new endpoint (DOD-05), run against Django's real throwaway test database — no mocked models/querysets ([Integration Testing Over Mocking](.specify/memory/constitution.md#integration-testing-over-mocking))
+- [ ] Every new endpoint has pytest tests through `httpx.AsyncClient` for the happy path, `401` without a token, and `404` for another Family's resource (TS-03, DOD-03), against the real PostgreSQL test database — no mocked session or models; only the AI and email adapters are faked ([Testing Against Real Dependencies](.specify/memory/constitution.md#testing-against-real-dependencies))
 - [ ] Tests exist for key error cases: invalid input, unauthenticated (`401`), wrong role / not-owner (`403`/`404`), conflict, not found — and for state transitions where applicable
-- [ ] Tests live in the app's own `tests.py` and name the TC they implement (e.g. `test_tc05_…`)
-- [ ] `python manage.py test`, `npm run lint` and `npm run build` pass
+- [ ] Tests live in `backend/tests/<package>/` and name the TC they implement (e.g. `test_tc05_…`)
+- [ ] `uv run ruff check .`, `uv run pytest`, `npm run lint`, `npm run typecheck` and `npm run build` pass, and the generated API client is current
 
 ### Post-implementation (`/speckit-analyze` report)
 - [ ] No new Critical or High findings introduced by the implementation
@@ -207,7 +214,7 @@
 - [ ] SRS §7 ACs refined if the implementation revealed edge cases ([constitution.md § AIF-SDLC Workflow](.specify/memory/constitution.md#aif-sdlc-workflow))
 - [ ] SDS §5 design notes finalized — no "TBD"/"to be added" placeholders remaining; decisions made during implementation are written back into `plan.md`
 - [ ] SDS §2.1 traceability table updated with actual class/table names
-- [ ] SDS §4.3.3 DB schema updated with final column definitions
+- [ ] SDS §4.3.3 DB schema updated with final column definitions and RLS policies
 - [ ] SDS §6.2 DTO Registry, §6.3 API Index and §6.4 API Specification updated for every new/changed endpoint (DOD-02)
 - [ ] SRS §2 / SDS §2 sync dates updated if any domain entity changed
 - [ ] RUNBOOK.md updated if ports, env vars or setup steps changed
@@ -216,19 +223,19 @@
 
 ## Step 5 — Deployment Step · SE Reviews
 
-**Artifact:** The app running on the home-LAN host ([RUNBOOK.md](RUNBOOK.md)) — backend `:8000`, frontend `:3000`, no Docker, no remote Test Environment
+**Artifact:** The Docker Compose stack running on the home-LAN host ([RUNBOOK.md](RUNBOOK.md)) — app and `/api` on `https://<HOST_IP>`, Mailpit on `:8025`; no remote Test Environment
 
 ### Pre-deployment
 - [ ] Implementation Step branch is confirmed merged into `develop` — not just into a feature branch
-- [ ] `cd backend && python manage.py test` passes with **zero failures**
-- [ ] `cd frontend && npm run lint && npm run build` pass
-- [ ] No migration file already merged was edited — schema changes are in a new migration, and `python manage.py migrate` has been run on the host
+- [ ] `cd backend && uv run pytest` passes with **zero failures**
+- [ ] `cd frontend && npm run lint && npm run typecheck && npm run build` pass
+- [ ] No migration file already merged was edited — schema changes are in a new migration, and `alembic upgrade head` has been run on the host (with the user's go-ahead)
 
 ### Deployment Health
-- [ ] Both servers are (re)started bound to the LAN per RUNBOOK §6 (`runserver 0.0.0.0:8000`, `npm run dev -- -H 0.0.0.0`)
-- [ ] `GET http://<HOST_IP>:8000/health/` returns `200`
-- [ ] Frontend is reachable at `http://<HOST_IP>:3000` and backend at `http://<HOST_IP>:8000/api/v1/`
-- [ ] `ALLOWED_HOSTS` / `CORS_ALLOWED_ORIGINS` / `NEXT_PUBLIC_API_URL` cover the host's LAN IP (RUNBOOK §4–5)
+- [ ] The stack is rebuilt and restarted per RUNBOOK §6–7 (`docker compose … --profile full up -d`), and `docker compose ps` shows every service running
+- [ ] `GET https://<HOST_IP>/health` returns `200`
+- [ ] The app is reachable at `https://<HOST_IP>` from a test device that trusts Caddy's root certificate (RUNBOOK §5)
+- [ ] `APP_PUBLIC_URL` and `SITE_ADDRESS` in the host's `deploy/.env` match the host's LAN IP (RUNBOOK §4)
 
 ### Handoff
 - [ ] SE's report states deployment status, any failed tests, and the confirmed App URL so QC can begin Step 6 (a verification run against `localhost` instead of the LAN host is noted as a deviation, not silently accepted)
@@ -246,7 +253,7 @@
 ### Playwright Run
 - [ ] Test run targets the correct spec file (`testing/[feature-id]-[slug]/test_[abbr].spec.ts`) against the confirmed App URL (`BASE_URL`) and covers the correct US
 - [ ] Every **e2e test case** in `test_cases.md` for this US has a recorded result (PASS / FAIL / BLOCKED)
-- [ ] Every **integration test case** not covered by Playwright is covered by an `APITestCase` run fresh, or manually verified and documented
+- [ ] Every **integration test case** not covered by Playwright is covered by a backend pytest test run fresh, or manually verified and documented
 - [ ] Disposable `test-results/` output is removed after the run (it is git-ignored and regenerated each run)
 
 ### Verification Report

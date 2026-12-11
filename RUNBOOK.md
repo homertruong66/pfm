@@ -1,8 +1,10 @@
 # FFM Runbook — Home-LAN Development and QC Environment
 
-FFM is an internet-hosted, multi-tenant service: many unrelated Families share one deployment, and each Family sees only its own data (SRS §1.3.1, BR-24). This runbook covers the **home-LAN environment** used for development and QC (SRS §8; `/sdlc-deploy`, `/sdlc-verify`): one machine on the local network runs the app, and testers reach it from their own phones and laptops over the Wi-Fi, signing in as the platform **ADMIN** or as **PARENT**/**CHILD** Members of test Families.
+FFM is an internet-hosted, multi-tenant service: many unrelated Families share one deployment, and each Family sees only its own data (SRS §1.3.1, BR-24). This runbook covers the **home-LAN environment** used for development and QC (SRS §8; `/sdlc-deploy`, `/sdlc-verify`): one machine on the local network runs the whole stack in Docker Compose, and testers reach it from their own phones and laptops over the Wi-Fi, signing in as the platform **ADMIN** or as **PARENT**/**CHILD** Members of test Families.
 
-It is for the developer/QC person who sets up and runs that machine. The internet production deployment is not covered yet — see [§12](#12-production-deployment-pending).
+It is for the developer/QC person who sets up and runs that machine. A developer's own machine is set up with `/dev-setup` instead ([docs/debug-guide.md](docs/debug-guide.md)). The internet production deployment is not covered yet — see [§12](#12-production-deployment-pending).
+
+> **Transition:** the files this runbook relies on — `deploy/docker-compose.yml`, `deploy/.env.example`, `deploy/Caddyfile`, the backend image, and `backend/scripts/create_admin.py` — are created with SS-US-01 (constitution § Transition from the PFM Scaffold). Until then the repository holds the PFM Django/Next.js scaffold, which this runbook no longer describes.
 
 ---
 
@@ -10,9 +12,10 @@ It is for the developer/QC person who sets up and runs that machine. The interne
 
 | Tool | Version | Install |
 |------|---------|---------|
-| Node.js | 18+ | [nodejs.org](https://nodejs.org) |
-| Python | 3.12+ | [python.org](https://python.org) |
-| npm | 9+ | Bundled with Node.js |
+| Docker Desktop (or Docker Engine + Compose plugin) | current | [docker.com](https://www.docker.com/products/docker-desktop) |
+| Git | current | to pull the repository |
+
+Python, uv and Node.js are **not** needed on the QC host: the images build everything.
 
 The host machine and every tester's device must be on the **same Wi-Fi/LAN**.
 
@@ -20,7 +23,7 @@ The host machine and every tester's device must be on the **same Wi-Fi/LAN**.
 
 ## 2. Deployment Model (LAN Overview)
 
-The development/QC environment is a single-machine, home-LAN system — there is no internet-facing server, no domain name, and no cloud account. One machine on the local network hosts both the frontend and backend processes; every other device reaches it purely over the LAN using its private IP address.
+The development/QC environment is a single-machine, home-LAN system — there is no internet-facing server, no public domain name, and no cloud account. One machine on the local network runs every container; every other device reaches it over the LAN by its private IP address, through **one HTTPS origin**.
 
 ```
                      ┌─────────────────────────────────────────┐
@@ -34,43 +37,40 @@ The development/QC environment is a single-machine, home-LAN system — there is
 ┌───────▼────────┐              ┌────────▼────────┐              ┌────────▼────────┐
 │ Tester Phone   │              │  Tester Laptop  │              │  QC PC          │
 │ PARENT, Fam A  │              │  CHILD, Fam A   │              │  ADMIN          │
-│  Web Browser   │              │  Web Browser    │              │  Web Browser    │
+│  Browser / PWA │              │  Web Browser    │              │  Web Browser    │
 └───────┬────────┘              └────────┬────────┘              └────────┬────────┘
         │                                │                                │
-        │      HTTP  http://<HOST_IP>:3000/         (Next.js UI)          │
-        │      HTTP  http://<HOST_IP>:8000/api/v1/  (Django REST API)     │
+        │        HTTPS  https://<HOST_IP>/          (app + /api on one origin)
+        │        HTTP   http://<HOST_IP>:8025/      (Mailpit — test emails)
         └────────────────────────────────┼────────────────────────────────┘
                                          │
                                          ▼
-                        ┌───────────────────────────────────┐
-                        │   Host Machine — LAN IP: <HOST_IP>  │
-                        │   (run by the developer/QC)          │
-                        │                                       │
-                        │   ┌───────────────────────────────┐  │
-                        │   │ Frontend — Next.js              │  │
-                        │   │ listens on 0.0.0.0:3000          │  │
-                        │   └───────────────┬───────────────┘  │
-                        │                   │ fetch() with        │
-                        │                   │ JWT Bearer token     │
-                        │   ┌───────────────▼───────────────┐  │
-                        │   │ Backend — Django + DRF           │  │
-                        │   │ listens on 0.0.0.0:8000           │  │
-                        │   └───────────────┬───────────────┘  │
-                        │                   │                      │
-                        │   ┌───────────────▼───────────────┐  │
-                        │   │ db.sqlite3 (single local file)    │  │
-                        │   └───────────────────────────────┘  │
-                        └───────────────────────────────────┘
+                ┌───────────────────────────────────────────────┐
+                │   Host Machine — LAN IP: <HOST_IP> — Docker     │
+                │                                                   │
+                │   ┌───────────────────────────────────────────┐  │
+                │   │ web — Caddy :443 (internal CA certificate)   │  │
+                │   │  /        → frontend build (React PWA)       │  │
+                │   │  /api/*, /health → backend:8000              │  │
+                │   └──────────────────────┬────────────────────┘  │
+                │   ┌──────────────────────▼────────────────────┐  │
+                │   │ backend — FastAPI (uvicorn)                 │  │
+                │   └───────┬───────────────────────────┬───────┘  │
+                │   ┌───────▼─────────────┐   ┌─────────▼────────┐  │
+                │   │ db — PostgreSQL 16   │   │ mailpit — SMTP    │  │
+                │   │ (RLS; volume ffm-db) │   │ + web UI :8025    │  │
+                │   └─────────────────────┘   └──────────────────┘  │
+                └───────────────────────────────────────────────┘
 ```
 
 Key teaching points this diagram illustrates:
 
-- **LAN, not internet** — every arrow above stays inside the router/switch; no packet ever needs to leave the home network, so there's no domain name, no public IP, and no internet dependency. (Production FFM is internet-hosted — that is a different environment, §12.)
+- **LAN, not internet** — every arrow stays inside the router/switch; there's no public domain, no public IP, and no internet dependency. (Production FFM is internet-hosted — a different environment, §12.)
 - **Private IP addressing** — `<HOST_IP>` is the host machine's address on the LAN's private range (e.g. `192.168.1.50`); each client device also has its own LAN IP assigned by the router (DHCP).
-- **Client–server over HTTP** — every device's browser is a client; the host machine runs both server processes (frontend + backend) that clients talk to via plain HTTP on ports `3000` and `8000`.
-- **Ports identify the service, not the machine** — one host, one IP, but two distinct listening ports route traffic to two different processes.
-- **Binding to `0.0.0.0`** — the servers must bind to all network interfaces (`0.0.0.0`), not just `localhost` (`127.0.0.1`), or other LAN devices cannot reach them at all (see step 7).
-- **Single point of failure** — because everything lives on one host machine, that machine sleeping, losing power, or closing its terminals takes the app down for every tester simultaneously (see step 7's note and the Troubleshooting table).
+- **One origin, a reverse proxy** — browsers talk only to Caddy on `https://<HOST_IP>`. Caddy serves the frontend files and forwards `/api` and `/health` to the backend container, so there is no cross-origin traffic and no CORS configuration (SDS §9.1.7).
+- **Why HTTPS even on a LAN** — the refresh token is a `Secure` cookie (SDS §9.1.4) and the PWA's service worker needs a secure origin; browsers refuse both over plain `http://<HOST_IP>`. Caddy signs the certificate with its own local certificate authority, which each test device trusts once (§5).
+- **Containers, not processes** — each service runs in its own container; only Caddy (443) and Mailpit's web UI (8025) are published to the LAN. PostgreSQL and the backend are reachable only inside Docker's network.
+- **Single point of failure** — everything lives on one machine: if it sleeps or loses power, the app goes down for every tester at once (see Troubleshooting).
 
 ---
 
@@ -88,84 +88,74 @@ Note the **IPv4 Address** under your active adapter (e.g. `192.168.1.50`). This 
 
 ---
 
-## 4. Configure the backend for LAN access
+## 4. Configure `deploy/.env` for the LAN
 
-By default the backend only trusts `localhost`. Edit `backend/config/settings.py`:
-
-```python
-ALLOWED_HOSTS = ['localhost', '127.0.0.1', '<HOST_IP>']
+```bash
+cp deploy/.env.example deploy/.env
 ```
 
-Add the same address to `CORS_ALLOWED_ORIGINS` in the same file so the frontend (served from `<HOST_IP>:3000`) is allowed to call the API:
+Fill every empty key; `deploy/.env.example` documents each one. On the QC host in particular:
+- **Passwords and keys** (`POSTGRES_PASSWORD`, `APP_DB_PASSWORD`, `*_SIGNING_KEY`): generate fresh values, e.g. `python -c "import secrets; print(secrets.token_hex(32))"`. Never reuse a developer machine's values.
+- **Addresses:** keep the Compose service names from the example (`@db:5432` in the database URLs, `SMTP_HOST=mailpit`).
+- `APP_PUBLIC_URL=https://<HOST_IP>` — used in links inside emails (verification, invitations).
+- `SITE_ADDRESS=<HOST_IP>` — the address Caddy issues its certificate for.
+- `AUTH_COOKIE_SECURE=true`, `ENVIRONMENT=qc`, `LOG_LEVEL=INFO`.
+- AI features stay off (`*_ENABLED=false`) unless an AI provider key is set (SDS §9.1.5).
 
-```python
-CORS_ALLOWED_ORIGINS = [
-    # ...existing entries...
-    'http://<HOST_IP>:3000',
-]
-```
+`deploy/.env` holds secrets: it is git-ignored and never leaves the host.
 
 ---
 
-## 5. Configure the frontend to call the LAN backend
+## 5. HTTPS on the LAN: trust Caddy's local certificate authority
 
-Edit `frontend/.env.local`:
+Caddy creates a local certificate authority the first time the stack starts (§7). Each test device must trust its root certificate **once**, or browsers show a certificate warning, refuse the `Secure` cookie, and cannot install the PWA.
 
-```
-NEXT_PUBLIC_API_URL=http://<HOST_IP>:8000
-```
+1. After the first start, copy the root certificate out of the container:
+   ```bash
+   docker compose -f deploy/docker-compose.yml cp web:/data/caddy/pki/authorities/local/root.crt ./ffm-lan-root.crt
+   ```
+2. Install `ffm-lan-root.crt` as a trusted root on each test device:
+   - **Windows:** double-click → Install Certificate → Local Machine → *Trusted Root Certification Authorities*.
+   - **Android:** Settings → Security → Encryption & credentials → Install a certificate → CA certificate.
+   - **iOS:** open the file (AirDrop/email) → install the profile → Settings → General → About → Certificate Trust Settings → enable full trust.
+3. Open `https://<HOST_IP>` — it should load without a warning.
 
-This is what makes testers' browsers (on their own devices) call the backend on the host machine instead of their own `localhost`.
+The root certificate stays valid while the `web` container's data volume is kept. It only proves identity on this LAN; never install it on devices outside the test group.
 
 ---
 
 ## 6. First-time setup
 
 ```bash
-# Backend
-cd backend
-python -m venv .venv
-.venv\Scripts\activate          # Windows
-pip install -r requirements.txt
-python manage.py migrate
+git pull
+docker compose -f deploy/docker-compose.yml --env-file deploy/.env --profile full build
+docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d db
+docker compose -f deploy/docker-compose.yml --env-file deploy/.env --profile full run --rm backend alembic upgrade head
 ```
 
-```bash
-# Frontend
-cd frontend
-npm install
-```
+The database's init script creates the application role (`APP_DB_USER`, no `BYPASSRLS`) on the first start of an empty volume; the migrations create the tables and their Row-Level Security policies with the owner role (constitution Technical Principle V).
 
 ---
 
-## 7. Run the app, bound to the LAN
-
-Open two terminals on the host machine.
-
-**Backend** (bind to all interfaces, not just localhost):
+## 7. Run the stack
 
 ```bash
-cd backend
-.venv\Scripts\activate
-python manage.py runserver 0.0.0.0:8000
+docker compose -f deploy/docker-compose.yml --env-file deploy/.env --profile full up -d
+docker compose -f deploy/docker-compose.yml ps
+curl -k https://<HOST_IP>/health      # backend health, through Caddy
 ```
 
-**Frontend**:
+Testers can now open `https://<HOST_IP>` from any device on the LAN, and install the app from the browser menu (*Add to Home screen* / *Install app*). Test emails arrive in Mailpit at `http://<HOST_IP>:8025`.
 
-```bash
-cd frontend
-npm run dev -- -H 0.0.0.0
-```
+**Deploying a new build** (what `/sdlc-deploy` does): `git pull`, rebuild with `--profile full build`, run the migrations (§6, last command), then `--profile full up -d`. Containers restart with the new images; the database volume is kept.
 
-Testers can now open `http://<HOST_IP>:3000` from any device on the LAN.
-
-> Leave both terminals running for as long as testers need access. Closing them (or letting the host machine sleep) takes the app down for everyone.
+> The containers keep running after you close the terminal, and restart with Docker after a reboot. Letting the host machine sleep still takes the app down for everyone.
 
 ---
 
 ## 8. Windows Firewall
 
-The first time each server starts, Windows may prompt to allow the connection — choose **Allow** for **Private networks**. If devices still can't connect, confirm inbound rules exist for ports `3000` and `8000` (Windows Defender Firewall → Advanced Settings → Inbound Rules).
+Docker Desktop asks for network access on first start — choose **Allow** for **Private networks**. If devices still can't connect, confirm inbound rules exist for ports `443` and `8025` (Windows Defender Firewall → Advanced Settings → Inbound Rules).
 
 ---
 
@@ -173,38 +163,43 @@ The first time each server starts, Windows may prompt to allow the connection �
 
 FFM has exactly one **Platform Family**, whose single Member's User holds the **ADMIN** Role (SRS BR-32). Customer Families get their accounts by self-registration and invitation — the ADMIN never creates them (SRS §3.2–§3.4, BR-21).
 
-1. **Create the ADMIN** once, after `python manage.py migrate`. Today `createsuperuser` creates this User and grants it the `ADMIN` role:
+1. **Create the Platform Family and its ADMIN** once, after the migrations. The command prints a generated password — run it yourself, keep the password private, and never paste it into a chat or a file in the repository. Rerunning it resets the password.
 
    ```bash
-   cd backend
-   python manage.py createsuperuser
+   docker compose -f deploy/docker-compose.yml --env-file deploy/.env --profile full run --rm backend python -m scripts.create_admin
    ```
 
-   It asks for a username, email, **full name** and password. (Non-interactively: `--noinput --username … --email … --full_name …` with `DJANGO_SUPERUSER_PASSWORD` set.)
-
-   > **Pending the FFM data model:** the `families` app does not exist yet, so this step does not create the Platform Family and its Member. When Family Management is built, first-time setup must create them together with the ADMIN (BR-32) — update this step then.
+   It uses `PLATFORM_FAMILY_NAME` and `PLATFORM_ADMIN_EMAIL` from `deploy/.env`.
 
 2. **Create test Family accounts** once Register an FFM Account (UM-US-01), Verify My Email Address (UM-US-06) and Accept an Invitation (MM-US-08) are built:
-   - A tester registers with an email address and verifies it; the System creates a new customer Family whose single Member is a **PARENT** (BR-21).
-   - That PARENT invites more testers as PARENT or CHILD; each accepts the invitation and verifies their email (BR-22).
+   - A tester registers with an email address and opens the verification email in Mailpit (`http://<HOST_IP>:8025`); the System creates a new customer Family whose single Member is a **PARENT** (BR-21).
+   - That PARENT invites more testers as PARENT or CHILD; each opens the invitation email in Mailpit, accepts it, and verifies their email (BR-22).
    - Use a separate Family per test scenario when Tenant isolation matters (e.g. "Family A" and "Family B"), and one account per tester — never share logins.
 
-   Registration and invitations send email, so the backend needs an email service configured (SRS §8); its settings will be added here when UM-US-01 is built.
-
-The Django admin panel at `http://<HOST_IP>:8000/admin` remains available to superusers only.
+   On the QC host every email goes to Mailpit, never to a real inbox, so testers can use made-up addresses.
 
 The ADMIN Role is for platform administration only: the ADMIN sees a customer Family's operational information and its Users' account information, never its financial information (BR-24).
 
-**Running the e2e tests** (`cd testing && npx playwright test`) needs an existing ADMIN account: set `E2E_ADMIN_EMAIL` and `E2E_ADMIN_PASSWORD` in the shell first. The existing suites were written for PFM and create their own throwaway `TestQC-` users through that ADMIN; under FFM, test Users come from registration and invitations, so the suites change as their stories are re-specified.
+**Running the e2e tests** against the QC host: `cd testing && BASE_URL=https://<HOST_IP> npx playwright test`, with `E2E_ADMIN_EMAIL` and `E2E_ADMIN_PASSWORD` set in the shell first (the machine running Playwright must trust the root certificate of §5, or set `ignoreHTTPSErrors` for that run).
 
 ---
 
 ## 10. Backup and restore
 
-All data — every test Family — lives in a single SQLite file: `backend/db.sqlite3`. (Production moves to PostgreSQL before internet deployment; see SDS §9.1.1.)
+All data — every test Family — lives in the PostgreSQL volume.
 
-- **Backup:** stop the backend, copy `db.sqlite3` somewhere safe (e.g. a USB drive or cloud folder), restart the backend.
-- **Restore:** stop the backend, replace `db.sqlite3` with the backup copy, restart the backend.
+- **Backup** (the app can keep running):
+  ```bash
+  mkdir -p backups
+  docker compose -f deploy/docker-compose.yml exec -T db pg_dump -U ffm_owner -d ffm -Fc > backups/ffm-$(date +%Y%m%d-%H%M).dump
+  ```
+  Copy the file somewhere off the host (a USB drive or a cloud folder). `backups/` is git-ignored — a dump holds personal data.
+- **Restore** (stops the app for testers):
+  ```bash
+  docker compose -f deploy/docker-compose.yml --profile full stop backend web
+  docker compose -f deploy/docker-compose.yml exec -T db pg_restore -U ffm_owner -d ffm --clean --if-exists < backups/<file>.dump
+  docker compose -f deploy/docker-compose.yml --env-file deploy/.env --profile full up -d
+  ```
 
 ---
 
@@ -212,21 +207,28 @@ All data — every test Family — lives in a single SQLite file: `backend/db.sq
 
 | Symptom | Likely cause | Fix |
 |---------|-------------|-----|
-| A tester's browser can't reach the app at all | Not on the same LAN, or `<HOST_IP>` changed | Confirm same Wi-Fi network; re-check `ipconfig` on the host |
-| App loads but login/data requests fail | `ALLOWED_HOSTS` / `CORS_ALLOWED_ORIGINS` not updated, or frontend still points at `localhost` | Re-check steps 4 and 5 |
-| "Port already in use" on `manage.py runserver` or `npm run dev` | A previous server instance is still running | Stop the earlier process, or use a different port consistently across steps 4–7 |
-| Everyone loses access at the same time | Host machine went to sleep, or one of the two terminals was closed | Restart both servers (step 7); consider disabling sleep on the host machine |
-| A tester sees another tester's personal data | Testers share one login | Give each tester their own account (step 9) — do not share logins |
+| A tester's browser can't reach the app at all | Not on the same LAN, or `<HOST_IP>` changed | Confirm same Wi-Fi network; re-check `ipconfig`; if the IP changed, update `APP_PUBLIC_URL` and `SITE_ADDRESS` and restart (§7) |
+| Certificate warning, or login works then the session drops at once | The device doesn't trust Caddy's root certificate, so the `Secure` refresh cookie is refused | Install the root certificate (§5) |
+| "Install app" is missing | The page isn't trusted HTTPS | Same as above |
+| The backend container keeps restarting | A key in `deploy/.env` is missing or invalid | `docker compose -f deploy/docker-compose.yml logs backend` names the key (no secret values are logged) |
+| `port is already allocated` on start | Another program uses 443 or 8025 | Stop it, or change the published port in `deploy/.env` |
+| Verification or invitation emails never arrive | Expected — the QC host sends every email to Mailpit | Open `http://<HOST_IP>:8025` |
+| Everyone loses access at the same time | The host machine went to sleep or Docker stopped | Wake it, check `docker compose ps`; consider disabling sleep on the host machine |
+| A tester sees another tester's personal data | Testers share one login | Give each tester their own account (§9) — do not share logins |
 | A User sees another Family's data, or the ADMIN sees a Family's financial data | Tenant isolation defect (BR-24) | Stop testing that build and log it as a defect — this must never happen |
 
 ---
 
 ## 12. Production deployment (pending)
 
-The internet-hosted production environment — public domain, TLS certificate, PostgreSQL, the email and AI services (SRS §8), and backups — is not designed yet. It will be documented here once its SDS §9 decisions are made.
+Production runs the same Compose stack on an internet-facing server with a public domain, a publicly trusted certificate (Caddy obtains one automatically for a real domain), real email and AI providers (SRS §8), and scheduled off-host backups (SDS §9.1.7). The hosting provider waits on the data-residency review (SRS §4.5); this section is written when it is chosen.
 
 ---
 
 ## 13. Stopping the app
 
-In each terminal, press `Ctrl+C` to stop the backend and frontend servers.
+```bash
+docker compose -f deploy/docker-compose.yml --profile full down
+```
+
+`down` keeps the database volume. Never add `-v` unless you mean to delete every test Family.

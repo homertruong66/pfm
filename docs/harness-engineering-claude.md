@@ -4,6 +4,8 @@
 **Model:** claude-sonnet-5-5  
 **Working Directory:** `d:\Project\pfm` (branch `develop`)
 
+> **Update 2026-12-11:** the product is now FFM, and the stack moved from Django/DRF/Next.js/SQLite to FastAPI/PostgreSQL/React PWA (SDS §9.1.1). `CLAUDE.md`, the skills, the templates and the recommendations below were updated; the allowlist table in §2 is kept as audited on 2026-10-10 and is now even more out of date (its Django/pip entries no longer apply).
+
 > PFM is a skeleton for learners to build an MVP, driven by spec-kit plus the AIF-SDLC process ([aif-sdlc.md](../aif-sdlc.md)). It has **no ticket tracker**: git branches and the SRS/SDS documents are the source of truth, so none of the harness depends on Jira or any other MCP server. Items that could only be checked on another machine are marked *unverified here*.
 
 ---
@@ -37,9 +39,9 @@ Instructions are loaded each session from `CLAUDE.md` files in scope order: glob
   - **The constitution is not auto-imported.** It lives at `.specify/memory/constitution.md` (moved from the repo root on 2026-10-10 so the spec-kit skills and `CLAUDE.md` point at the same file) and is read on demand: the trigger table names the section per kind of change, and the `/sdlc-*` and `speckit-*` skills read the sections they need.
   - **Governing documents**, in precedence order: constitution → [SRS.md](../SRS.md) → [SDS.md](../SDS.md).
   - A **trigger table** mapping the kind of change (domain entities, user stories/ACs, business rules, API/architecture, routes/DTOs, DB schema, backend code, frontend code, tests, secrets/deployment) to the exact SRS/SDS/constitution section to read.
-  - **Project structure** tree (`frontend/`, `backend/` with one Django app per entity, `ui/`, `docs/`, `specs/`, `testing/`, `.specify/`), **dev commands** (backend, frontend, Playwright), **service URLs and auth notes** (no seeded credentials — the first ADMIN comes from `createsuperuser`), and **key conventions** (one app per entity, `{ABBR}-US-{NN}` IDs, where backend and Playwright tests live).
+  - **Project structure** tree (`frontend/`, `backend/` with one package per Aggregate Root, `deploy/`, `ui/`, `docs/`, `specs/`, `testing/`, `.specify/`), **dev commands** (Docker Compose, backend, frontend, Playwright), **service URLs and auth notes** (no seeded credentials — the user creates the Platform ADMIN with `scripts.create_admin`), and **key conventions** (one package per Aggregate Root, Tenant isolation, money, bilingual text, `{ABBR}-US-{NN}` IDs, where backend and Playwright tests live).
 
-Branch conventions live in [aif-sdlc.md](../aif-sdlc.md) (one branch per SDLC step: `feature/[us-id-lowercase]-<step>-step`, always from an up-to-date `develop`). Tech-stack facts (Django 6 / DRF / SimpleJWT / SQLite; Next.js 16 / React 19 / TypeScript / Tailwind v4) live in the constitution's Technology Stack.
+Branch conventions live in [aif-sdlc.md](../aif-sdlc.md) (one branch per SDLC step: `feature/[us-id-lowercase]-<step>-step`, always from an up-to-date `develop`). Tech-stack facts (FastAPI / Pydantic / SQLAlchemy / Alembic / PostgreSQL; React / TypeScript / Vite PWA / TanStack Query / Tailwind v4) live in the constitution's Technology Stack and SDS §9.
 
 ### 1.3 Assessment
 
@@ -127,7 +129,7 @@ Branch conventions live in [aif-sdlc.md](../aif-sdlc.md) (one branch per SDLC st
 }
 ```
 
-On Windows this runs under Git Bash; it uses `python` (3.x on `PATH`). A backend counterpart would run `python manage.py check` after edits under `backend/`.
+On Windows this runs under Git Bash; it uses `python` (3.x on `PATH`). A backend counterpart would run `uv run ruff check` on edited files under `backend/`.
 
 ### 3.3 Assessment
 
@@ -135,7 +137,7 @@ On Windows this runs under Git Bash; it uses `python` (3.x on `PATH`). A backend
 |-----------|--------|-------|
 | PreToolUse hooks defined | ❌ | None |
 | PostToolUse hooks defined | ❌ | Lint-on-edit not configured |
-| Quality gates automated elsewhere | ⚠️ | Enforced by process and by hand: `python manage.py test`, `npm run lint`, `npm run build`, `/speckit-analyze`, `aif-review-checklist.md`; there is **no CI** |
+| Quality gates automated elsewhere | ⚠️ | Enforced by process and by hand: `uv run pytest`, `uv run ruff check`, `npm run lint`, `npm run typecheck`, `npm run build`, `/speckit-analyze`, `aif-review-checklist.md`; there is **no CI** |
 
 ---
 
@@ -215,14 +217,14 @@ Supporting framework: `.specify/templates/` (7 templates), `.specify/memory/cons
 | Gap | Impact | Recommended fix |
 |-----|--------|----------------|
 | **No deny rules** | 🔴 High for a learner repo | Add `deny` for `git push --force*`, `git reset --hard*`, `rm -rf /*`, `rm -rf ~*`, `git clean -fd*` |
-| **Allowlist is setup residue** (`pip install *`, `winget install *`, one-off `rm -rf`/`curl pypi.org`) | 🟡 Medium | Prune it; run `/fewer-permission-prompts`; add `python manage.py test*`, `git status/diff/log*`, `npx playwright test*` |
+| **Allowlist is setup residue** (`pip install *`, `winget install *`, one-off `rm -rf`/`curl pypi.org`) | 🟡 Medium | Prune it; run `/fewer-permission-prompts`; add `uv run pytest*`, `uv run ruff*`, `uv run alembic*`, `docker compose*`, `git status/diff/log*`, `npx playwright test*`; remove the Django/pip entries |
 | **No hooks** | 🟡 Medium | Add the ESLint `PostToolUse` hook from §3.2 |
-| **No CI** | 🟡 Medium | Add a workflow running `manage.py test`, `npm run lint`, `npm run build` (the Definition of Done requires them) |
+| **No CI** | 🟡 Medium | Add a workflow with a PostgreSQL service running `uv run ruff check`, `uv run pytest`, `npm run lint`, `npm run typecheck`, `npm run build`, and the generated-client check (the Definition of Done requires them) |
 | **Skills never run on a real story** | 🟡 Medium | Run `/sdlc-init` + `/sdlc-spec` … on the next story (e.g. `WM-US-01`) and fix whatever the skills or templates get wrong |
 | spec-kit scripts reject `feature/…` branches | 🟢 Low | Skills work around it with `SPECIFY_FEATURE` / `SPECIFY_FEATURE_DIRECTORY`; renaming branches to `NNN-…` would remove the workaround |
 | No global `~/.claude/CLAUDE.md` | 🟢 Low | Add personal preferences if wanted; nothing project-critical depends on it |
 | Unused MCP connectors | 🟢 Low | Disconnect the ones not wanted |
-| Windows-first commands | 🟢 Low | `RUNBOOK.md`, `CLAUDE.md` and the deploy skill use `.venv\Scripts\activate`; add macOS/Linux equivalents for learners on those systems |
+| Windows-first commands | 🟢 Low | Mostly resolved by `uv run` and Docker Compose; `.vscode/launch.json` still points at `.venv/Scripts/python.exe` (Windows) |
 
 ---
 

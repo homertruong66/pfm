@@ -1,95 +1,116 @@
-# Demo: Debugging the Login Flow — UI → Frontend → Backend → Database
+# Debug Guide: Run and Debug FFM Locally
 
-A walkthrough for setting real breakpoints across the stack and watching one login request pause on both sides of the network boundary.
+How to run the backend and frontend on your machine and pause one request on both sides of the network boundary: browser (Vite + React) → Vite dev proxy `/api` → FastAPI → PostgreSQL.
 
-Debug configs used below live in [.vscode/launch.json](../.vscode/launch.json):
-- **BE: Django (manage.py runserver)** — runs the backend under the debugger, `justMyCode: false` so breakpoints work inside installed library code too, not just this repo's own files.
-- **FE: Chrome against localhost:3000/login** — opens a debuggable Chrome window at the login page.
-- **Debug FE + BE together** — a compound that starts both at once.
+> Updated 2026-12-11 for the FFM stack (constitution § Technology Stack). Setup is the `/dev-setup` Claude Code skill; this guide keeps the one-click run and the login walkthrough. When something fails, ask Claude Code.
 
----
+## 1. Set up (once per machine)
 
-## One-time setup (Windows / PowerShell)
+**Before you start:**
+- Start **Docker Desktop**.
+- Install **uv**, **Node.js** (24 LTS) and **VS Code** with the **Python** and **Python Debugger** extensions.
+- On Windows, use **Git Bash** for the commands.
 
-1. Start the frontend dev server manually and leave it running (own terminal):
-   ```powershell
-   cd frontend
-   npm run dev
-   ```
-   (The Chrome debug config only opens a browser tab at an existing URL — it doesn't start the Next.js server itself.)
-2. In VSCode: **Run and Debug** panel → select **"Debug FE + BE together"** → press ▶.
-   This starts the Django backend *under the debugger* (replacing a plain `manage.py runserver` terminal) and launches a debuggable Chrome window at `/login`.
+Then, in Claude Code at the repo root, run:
 
-   **Important — check the TERMINAL panel, not the DEBUG CONSOLE tab.** A compound launch runs two debug sessions at once, and the DEBUG CONSOLE tab only shows one of them (often whichever session is currently selected — usually Chrome's, showing HMR/source-map noise, not Django). `runserver`'s actual output goes to a separate integrated terminal the debugger opens automatically. Click the **TERMINAL** tab and look for the terminal named `Python Debugger: BE: Django (manage.py runserver)` (there'll be a dropdown at the top-right of the TERMINAL panel if more than one terminal is open — use it to switch). Wait there for `Starting development server at http://127.0.0.1:8000/` before continuing — registering the demo account (next step) needs the backend already listening.
+```
+/dev-setup
+```
 
-   **If the server prints its startup banner then the terminal immediately returns to a `PS ...>` prompt (server has quit, no port listening, no Ctrl+Break pressed):** this was caused by `--noreload` in the launch config fighting debugpy's own process supervision — removed from `.vscode/launch.json` (added `"subProcess": true` instead, which is debugpy's own supported way to auto-attach to Django's autoreloader child process, so breakpoints still work correctly without needing to disable the reloader). If you still see it recur, try launching **just** the `BE: Django (manage.py runserver)` config on its own (not the compound) to rule out any interaction with the Chrome session.
-3. Create one demo account, in a separate PowerShell terminal (not the Debug Console). Only an ADMIN can create accounts (UM-US-01), so first create the ADMIN once with `python manage.py createsuperuser`, log in as it, then use its token. Windows PowerShell aliases `curl` to `Invoke-WebRequest`, which doesn't take `-d`/`-X` the same way — use `Invoke-RestMethod` instead:
-   ```powershell
-   $admin = Invoke-RestMethod -Uri http://localhost:8000/api/v1/auth/login/ -Method Post `
-     -ContentType "application/json" `
-     -Body '{"email":"<admin-email>","password":"<admin-password>"}'
-   Invoke-RestMethod -Uri http://localhost:8000/api/v1/users/ -Method Post `
-     -Headers @{ Authorization = "Bearer $($admin.access)" } `
-     -ContentType "application/json" `
-     -Body '{"full_name":"Demo User","email":"demo@example.com","password":"Demo-Passw0rd!"}'
-   ```
-   (If real `curl.exe` is on PATH — check with `Get-Command curl.exe` — the original `curl -X POST ... -d '...'` form works too, just call it as `curl.exe` explicitly so PowerShell doesn't route it through the `Invoke-WebRequest` alias.)
-   If this still fails with "Unable to connect to the remote server", the backend debug session in step 2 either hasn't finished starting yet or failed to start — check the Debug Console for errors before retrying.
-4. Confirm the account actually landed in `db.sqlite3` — a good moment to show students the database layer directly, in a **third** terminal (don't reuse the one running `runserver`):
-   ```powershell
-   cd backend
-   .venv\Scripts\python.exe manage.py shell
-   ```
-   ```python
-   from users.models import User
-   User.objects.all().values('id', 'email', 'password', 'is_active')
-   ```
-   You should see the `demo` account with `is_active: True`. Type `exit()` to leave the shell. This is the same technique used in Part 2/3 below (the `authenticate()` breakpoint), just without a breakpoint — a plain read of what's actually stored, to confirm the account exists before debugging the login request against it.
+It does the following ([`.claude/skills/dev-setup/SKILL.md`](../.claude/skills/dev-setup/SKILL.md)):
+1. Installs the backend (`uv sync`) and frontend (`npm ci`) dependencies.
+2. Fills `deploy/.env` from the project's own config contract (`backend/app/core/config.py`). It generates fresh passwords and keys, points every address at `localhost`, turns every feature gate off (AI features included), and repeats the backend's config check until it passes.
+3. Fills `frontend/.env` (the Vite proxy target).
+4. Starts PostgreSQL and Mailpit in Docker, checks the application database role, then runs the migrations.
+5. Checks the VS Code debug configs in `.vscode/`.
 
----
+It never prints a secret, never commits and never overwrites a value you already set. Rerun it any time: after a `git pull` that brings migrations, packages or new config keys.
 
-## Part 1 — Breakpoint in FE code (your own code)
+**Then create the ADMIN yourself.** The command prints a password, so run it in your own terminal, not through Claude:
 
-1. Open `frontend/src/app/login/page.tsx`.
-2. Click in the gutter at the `event.preventDefault();` line inside `handleSubmit` — a red dot appears.
-3. In the Chrome window VSCode opened, type the demo credentials and click **Log in**.
-4. VSCode jumps to the front, execution paused on that line. Show students:
-   - Hover `email` / `password` to see their live values.
-   - **Step Over** (`F10`) through the empty-field check.
-   - Step into the `fetch(...)` line, then **Continue** (`F5`) — the request actually goes out now.
+```bash
+cd backend && uv run --no-sync python -m scripts.create_admin
+```
 
----
+Keep the printed password private. Running the command again resets it. You sign in with `PLATFORM_ADMIN_EMAIL` (`admin@ffm.local` unless you changed it). It also creates the Platform Family the ADMIN belongs to (SRS BR-32).
 
-## Part 2 — Breakpoint in BE code
+**Without Claude Code**, follow the steps in the skill file by hand. They are written as plain instructions.
 
-This login endpoint is a stock library view (`djangorestframework-simplejwt`'s `TokenObtainPairView`) with zero hand-written business logic in this repo — a deliberate design choice, worth calling out. So "backend code" here means stepping into the installed package itself:
+**Local-only values.** Some keys may have no decided value yet; the skill gives them a value marked `# LOCAL ONLY` in `deploy/.env`. Those values are not decisions: never copy them to the QC host or into the repository.
 
-1. In VSCode: `Ctrl+P` → paste `backend\.venv\Lib\site-packages\django\contrib\auth\backends.py` → open it.
-2. Find `def authenticate(self, request, username=None, password=None, **kwargs):` (around line 59) — click the gutter to set a breakpoint.
-3. Also set one a few lines down in `def user_can_authenticate(self, user):` (around line 91) — this is the exact line that enforces "deactivated accounts can't log in" (BR-16).
-4. Back in the Chrome window, submit the login form again.
-5. VSCode pauses inside `backends.py` this time. Step through, inspect `user.is_active`, and **Continue** to let it finish.
+**Two database roles.** The backend connects as `ffm_app`, which cannot bypass Row-Level Security; migrations run as the owner `ffm_owner` (constitution Technical Principle V). If you query the database as `ffm_owner` you see every Family's rows — the application never does.
 
----
+## 2. Run
 
-## Part 3 — The full round trip, both breakpoints armed
+VS Code → **Run and Debug** → **Debug FE + BE together** → ▶ (or `F5`).
 
-1. Keep both breakpoints active — the FE line in `page.tsx` and the BE line in `backends.py`.
-2. Submit the form once.
-3. VSCode stops at the **FE breakpoint** first (frontend paused, nothing sent yet).
-4. **Continue** → the browser sends the request → VSCode now stops at the **BE breakpoint** (backend paused mid-authentication, browser tab looks frozen — good moment to point out *why* it's frozen: the whole HTTP request is blocked waiting on this exact line).
-5. **Continue** → backend finishes, response flows back → browser redirects (or shows the error message, if the wrong password was typed).
+That one action starts PostgreSQL and Mailpit, the backend under the debugger, the Vite dev server and a debuggable Chrome on http://localhost:5173/login. After changing backend code, restart with `Ctrl+Shift+F5`: the debug run has no auto-reload (the reloader's child process is not followed by the debugger). Frontend changes reload by themselves. Emails land in Mailpit at http://localhost:8025.
 
-That's the same request, paused twice, once on each side of the network boundary.
+Read the backend's output in the **TERMINAL** panel, in the terminal named after **BE: FastAPI (uvicorn :8000)** — the DEBUG CONSOLE shows only the selected session, usually Chrome's.
 
----
+## 3. Walkthrough: one sign-in, paused on both sides
 
-## Bonus — the invalid-password path
+Login is **SS-US-01** ([spec](../specs/001-system-security/spec.md#ss-us-01-login-admin-parent-child)); the mechanism is SDS §9.1.4.
 
-To show the *rejection* path instead of the happy path:
+> **Status:** SS-US-01 has finished the Spec step; it is not built yet. The table shows where each layer goes under the constitution (AR-01..06, FE-08). When the Design step writes `specs/001-system-security/plan.md`, replace "expected" with the real names and link the plan here.
 
-1. Set a breakpoint in `backend\.venv\Lib\site-packages\rest_framework_simplejwt\serializers.py`, inside `TokenObtainPairSerializer.validate` (around line 72) — right where `authenticate()` is called.
-2. Submit the login form with the correct email but a wrong password.
-3. Step over the `authenticate()` call — watch it return `None` instead of a `User` object.
-4. Step further — the serializer raises `AuthenticationFailed`, which DRF turns into the `401` response with the generic `"No active account found with the given credentials"` body.
-5. Point out to students: the *same* generic message is returned whether the password was wrong or the account was deactivated — that's intentional (an attacker probing logins can't tell which case they hit).
+| Layer | File — function (expected) |
+|---|---|
+| Login screen | `frontend/src/pages/LoginPage.tsx` — the submit handler and its TanStack Query mutation |
+| API client | `frontend/src/api/` — the generated client (`openapi-fetch`), `POST /api/v1/auth/login` |
+| Token in the browser | the access token in memory (an auth context); the refresh token is an `HttpOnly` cookie that scripts cannot read (SDS §9.1.4) |
+| Router (HTTP only) | `backend/app/auth/router.py` — `login()` |
+| Sign-in rules | `backend/app/auth/service.py` — `login()`: verified email (AC-06), suspended Family (AC-07), password check |
+| Password hashing | `backend/app/core/security.py` — Argon2id verify, with a dummy hash for an unknown email |
+| Sessions and tokens | `backend/app/auth/service.py` — the session row per device and the refresh-token rotation (EC-04) |
+| Family scope on later requests | `backend/app/core/` — the current-User dependency that decodes the access token and runs `SET LOCAL app.family_id` (SDS §9.1.3) |
+| Tables | `users`, `members`, `families`, the session table |
+
+**Set the breakpoints:**
+1. **Frontend**, in the login submit handler, on the line that calls the login mutation. An empty field never gets there: the form stops it first, so no sign-in is attempted (EC-01).
+2. **Backend**, in the auth service's `login()`, at:
+   - the email normalisation (trim + lower-case; EC-02 — the password is **not** trimmed, EC-03);
+   - the password check: exactly one Argon2id check on every path, against a dummy hash for an unknown email, so the response time doesn't reveal which emails exist (AC-05);
+   - each rejection: unverified email (AC-06), suspended Family (AC-07), wrong password or unknown email (AC-04, AC-05 — the same error for both);
+   - the session row insert, whose ID goes into the access token.
+
+**Then sign in once:**
+1. VS Code stops in the **frontend** first, before anything is sent. Step into the generated client: it posts `/api/v1/auth/login` to the **same origin** — no `Authorization` header yet.
+2. **Continue.** Vite proxies the request to `:8000`, and VS Code stops in the **backend**. The browser is still waiting, blocked on that very line.
+3. **Continue.** In DevTools → Network, the `login` response body holds the access token, and its `Set-Cookie` header the refresh cookie (`HttpOnly`; `Secure` is off on `localhost` only — `AUTH_COOKIE_SECURE=false`). DevTools → Application → Cookies shows the cookie, but page scripts cannot read it.
+4. **The next request** carries `Authorization: Bearer <access>`. A breakpoint in the current-User dependency shows the token being checked and the Family being set for Row-Level Security.
+
+**What the database recorded:**
+
+```bash
+docker compose -f deploy/docker-compose.yml exec db psql -U ffm_owner -d ffm -c \
+  "SELECT id, email, email_verified_at FROM users ORDER BY created_at DESC LIMIT 5;"
+```
+
+Use the session table's name from the plan to see the session row per device: sign in from a second browser and you get a second row (EC-04).
+
+**The failure paths:**
+- Keep the breakpoint on the password check and submit a wrong password: the check returns `False`, and the response is `401` with the same error code as an unknown email (AC-04, AC-05).
+- `  ADMIN@FFM.local  ` signs in (EC-02); ` Secret123 ` with spaces does not (EC-03); a password with Vietnamese diacritics works (EC-07).
+- Repeated failures don't lock the account in this release (EC-08), but the endpoint is rate-limited (`429`).
+
+**See Row-Level Security work:** in `psql` as the application role, rows of other Families are invisible even without a `WHERE`:
+
+```bash
+docker compose -f deploy/docker-compose.yml exec db psql -U ffm_app -d ffm -c \
+  "SET app.family_id = '00000000-0000-0000-0000-000000000000'; SELECT count(*) FROM wallets;"
+```
+
+(`0` rows for a Family that doesn't exist; available once a Family-owned table such as `wallets` exists.)
+
+## 4. Troubleshooting
+
+| Symptom | Cause and fix |
+|---|---|
+| Chrome opens on "This site can't be reached" | The Vite task didn't start or isn't ready. Check the **FE: vite dev server** terminal. Port 5173 in use → `netstat -ano \| findstr :5173` |
+| The backend stops at start with a settings error | A key in `deploy/.env` is missing or invalid. Rerun `/dev-setup`; it names the key without printing values |
+| Breakpoints in backend code are grey (unbound) | VS Code is using another Python. Run **Python: Select Interpreter** → `backend\.venv\Scripts\python.exe`, and start VS Code from a shell with no venv active |
+| `connection refused` to PostgreSQL | The `db` container isn't running: `docker compose -f deploy/docker-compose.yml ps`; start Docker Desktop |
+| `password authentication failed` | The database volume was created with other passwords than `deploy/.env` holds. Ask before recreating the volume — it deletes your local data |
+| A query returns no rows that you know exist | Row-Level Security: the request's Family isn't set, or you are looking with the application role. That is the isolation working — check the current-User dependency |
+| Login succeeds but the next refresh fails | The refresh cookie wasn't stored: `AUTH_COOKIE_SECURE` must be `false` on `localhost`, and the app must be opened on `localhost:5173`, not `127.0.0.1` |

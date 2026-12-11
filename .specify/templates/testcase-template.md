@@ -169,9 +169,9 @@
   ([abbr] = the lowercase story prefix, e.g. test_ss.spec.ts) and follows the
   Testing-Code-Rule in aif-sdlc.md Step 3 (selector priority, seeding, screenshot
   conventions) — not duplicated here since it governs the .spec.ts code, not this
-  document's structure. Integration TCs are implemented as Django APITestCase tests in the
-  owning app's tests.py (constitution.md § Integration Testing Over Mocking), not in
-  Playwright.
+  document's structure. Integration TCs are implemented as pytest tests in the owning package's
+  backend/tests/[package]/ folder, through httpx AsyncClient against the real PostgreSQL test
+  database (constitution.md § Testing Against Real Dependencies), not in Playwright.
 -->
 
 - [ ] Self-checked against [aif-review-checklist.md § `test_cases.md` — Structure](../../aif-review-checklist.md#test_casesmd--structure)
@@ -189,7 +189,7 @@
   ACTION REQUIRED: one file per User Story, saved next to that US's Playwright HTML report:
   testing/[feature-id]-[slug]/[xx-us-nn-keyword]/verification-report.md (e.g.
   testing/001-system-security/ss-us-01-login/verification-report.md). Produced after running the
-  Quality Step's Playwright automation (and the backend `python manage.py test`) against the
+  Quality Step's Playwright automation (and the backend `uv run pytest`) against the
   deployed app from aif-sdlc.md Step 5. Any TC marked Type: integration or e2e that
   automation does NOT cover must be verified manually against the app, with the result
   documented inline here.
@@ -198,7 +198,7 @@
 # Verification Report: [PREFIX]-US-NN [Story Title]
 
 **Date**: [YYYY-MM-DD]
-**App URL**: [http://<HOST_IP>:3000 — as confirmed by the Deployment Step; if the run used localhost instead, say so and why]
+**App URL**: [https://<HOST_IP> — as confirmed by the Deployment Step; if the run used localhost instead, say so and why]
 **Playwright HTML report**: [index.html](index.html)
 
 ## Results
@@ -216,7 +216,7 @@
 
 <!--
   OPTIONAL: record anything exercised by hand against the live app (e.g. the real
-  db.sqlite3 rather than the throwaway test database), and what was restored afterwards.
+  QC host's PostgreSQL rather than the throwaway test database), and what was restored afterwards.
 -->
 
 ## Verdict

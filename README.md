@@ -1,6 +1,8 @@
-# Personal Finance Management (PFM)
+# Family Finance Management (FFM)
 
-A full-stack personal finance management app built with **Next.js** (frontend) and **Django REST Framework** (backend).
+A multi-tenant web app for families — each Family is a Tenant, and an Individual is a one-Member Family — built with a **FastAPI** backend, **PostgreSQL**, and a **React** frontend installable on phones as a PWA. Vietnamese and English.
+
+> **Transition:** `backend/` and `frontend/` still hold the scaffold of the earlier PFM product (Django, Next.js). It is replaced by the stack below when SS-US-01 (Login) is implemented ([constitution § Transition from the PFM Scaffold](.specify/memory/constitution.md#transition-from-the-pfm-scaffold)). The commands below describe the target stack.
 
 ---
 
@@ -8,78 +10,67 @@ A full-stack personal finance management app built with **Next.js** (frontend) a
 
 | Tool | Version | Install |
 |------|---------|---------|
-| Node.js | 18+ | [nodejs.org](https://nodejs.org) |
-| Python | **3.12+** | [python.org](https://python.org) |
-| npm | 9+ | Bundled with Node.js |
+| Docker Desktop | current | [docker.com](https://www.docker.com/products/docker-desktop) — runs PostgreSQL and Mailpit |
+| uv | current | [docs.astral.sh/uv](https://docs.astral.sh/uv/) — installs Python 3.12 and the backend packages |
+| Node.js | 24 LTS | [nodejs.org](https://nodejs.org) |
+| VS Code | current | with the **Python** and **Python Debugger** extensions, for debugging |
 
-> **Check your Python version before continuing:** run `python --version`. If it's below 3.12, install 3.12+ from [python.org](https://python.org) (or `winget install Python.Python.3.12` on Windows) — `pip install -r requirements.txt` will fail with a confusing "no version satisfies Django==..." error otherwise, since Django requires 3.12+.
->
-> **If you have more than one Python version installed**, `python`/`python3` may not point at 3.12. Use the version-specific command when creating the virtual environment below:
-> - Windows: `py -3.12 -m venv .venv` (check available versions with `py -0`)
-> - macOS/Linux: `python3.12 -m venv .venv`
+On Windows, use **Git Bash** for the commands below.
 
 ---
 
 ## Project Structure
 
 ```
-pfm/
-├── frontend/   # Next.js · React · TypeScript · Tailwind CSS
-├── backend/    # Django · Django REST Framework · SQLite — one app per entity (users, roles, wallets, …)
+ffm/
+├── backend/    # FastAPI · Pydantic · SQLAlchemy 2 (async) · Alembic — app/<package> per Aggregate Root
+├── frontend/   # React · TypeScript · Vite PWA · TanStack Query · Tailwind CSS
+├── deploy/     # docker-compose.yml (PostgreSQL, Mailpit; full stack + Caddy on QC/production), .env.example
 ├── specs/      # per-feature spec.md, plan.md, test_cases.md, tasks.md, checklists/
 ├── testing/    # Playwright UI (e2e) and API-level tests + per-story verification reports
-├── docs/       # supporting docs
+├── docs/       # supporting docs (debug guide, onboarding, …)
 ├── ui/         # wireframes
 └── .specify/   # spec-kit templates and the project constitution (memory/constitution.md)
 ```
 
-**How the project is built:** spec-driven, in six AIF-SDLC steps (Spec → Design → Quality → Implementation → Deployment → Verification) — see [aif-sdlc.md](aif-sdlc.md) and the `/sdlc-*` skills in `.claude/skills/`. The rules live in [`.specify/memory/constitution.md`](.specify/memory/constitution.md), the requirements in [SRS.md](SRS.md) and the design in [SDS.md](SDS.md); [CLAUDE.md](CLAUDE.md) tells Claude Code which to read when. [RUNBOOK.md](RUNBOOK.md) covers home-LAN setup and deployment.
+**How the project is built:** spec-driven, in six AIF-SDLC steps (Spec → Design → Quality → Implementation → Deployment → Verification) — see [aif-sdlc.md](aif-sdlc.md) and the `/sdlc-*` skills in `.claude/skills/`. The rules live in [`.specify/memory/constitution.md`](.specify/memory/constitution.md), the requirements in [SRS.md](SRS.md) and the design in [SDS.md](SDS.md) (technology decisions in SDS §9); [CLAUDE.md](CLAUDE.md) tells Claude Code which to read when. [RUNBOOK.md](RUNBOOK.md) covers setup, the home-LAN QC host, and deployment.
 
 ---
 
 ## Quick Start
 
-### 1. Backend
+The fastest way is the Claude Code skill, which installs everything, fills the configuration, starts the database, migrates, and sets up the VS Code debugger:
 
-```bash
-cd backend
-
-# Create and activate virtual environment (first time only)
-python -m venv .venv
-
-# Windows
-.venv\Scripts\activate
-
-# macOS / Linux
-source .venv/bin/activate
-
-# Install dependencies (first time only)
-pip install -r requirements.txt
-
-# Apply migrations (first time only)
-python manage.py migrate
-
-# Start dev server → http://localhost:8000
-python manage.py runserver
+```
+/dev-setup
 ```
 
-### 2. Frontend
-
-Open a **separate terminal**:
+Then see [docs/debug-guide.md](docs/debug-guide.md). By hand:
 
 ```bash
+# 1. Configuration: copy the example and fill the empty values (secrets, database passwords)
+cp deploy/.env.example deploy/.env
+
+# 2. PostgreSQL (:5432) and Mailpit (:8025)
+docker compose -f deploy/docker-compose.yml up -d db mailpit
+
+# 3. Backend → http://localhost:8000
+cd backend
+uv sync
+uv run alembic upgrade head
+uv run uvicorn app.main:app --reload --port 8000
+
+# 4. Frontend → http://localhost:5173 (in a second terminal; proxies /api to the backend)
 cd frontend
-
-# Install dependencies (first time only)
-npm install
-
-# Start dev server → http://localhost:3000
+npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-> **No default login exists.** Create the first ADMIN account yourself with `python manage.py createsuperuser` (see [Useful Commands](#useful-commands)). There is no self-service sign-up — account creation and login are built story by story (SS-US-01, UM-US-01) following the SDLC skills.
+> **No default login exists.** Create the Platform Family and its ADMIN yourself — the command prints a password, so run it in your own terminal and keep the password private:
+> ```bash
+> cd backend && uv run python -m scripts.create_admin
+> ```
+> Family accounts come from self-registration (UM-US-01) and invitations (MM-US-01) once they are built.
 
 ---
 
@@ -87,29 +78,23 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 | Symptom | Likely cause | Fix |
 |---------|-------------|-----|
-| `pip install -r requirements.txt` fails with `Could not find a version that satisfies the requirement Django==...` | Your `.venv` was created with Python < 3.12 | Delete `.venv`, re-check `python --version`, then recreate it with 3.12+ (see the Prerequisites note above) |
-| `pip install` fails with `CERTIFICATE_VERIFY_FAILED` / SSL errors | A broken or incomplete Python install (missing CA bundle) | Reinstall Python from the official [python.org](https://python.org) installer (or `winget install Python.Python.3.12`) rather than a minimal/embedded distribution |
-| `python`/`pip` not recognized | Python not added to PATH during install | Re-run the Python installer and check "Add python.exe to PATH", or use the `py` launcher on Windows instead |
-| Frontend loads but API calls fail | Backend server isn't running, or is running on a different port | Confirm `python manage.py runserver` is running in its own terminal on port 8000 |
+| `docker compose` fails with "cannot connect to the Docker daemon" | Docker Desktop is not running | Start Docker Desktop and retry |
+| Port 5432 is already in use | A local PostgreSQL is installed | Stop it, or change the published port in `deploy/.env` and `DATABASE_URL` |
+| `uv sync` fails with a certificate error | A proxy or antivirus intercepts TLS | Rerun with `uv sync --native-tls` |
+| The backend stops at start with a settings error | A key in `deploy/.env` is missing or invalid | The error names the key; compare with `deploy/.env.example` |
+| Frontend loads but API calls fail | The backend isn't running on port 8000 | Start it; the Vite proxy forwards `/api` to `localhost:8000` |
 
 ---
 
-## API Base URL
+## API
 
-All backend API routes are prefixed with `/api/v1/`.
+All business endpoints are under `/api/v1/`, documented by FastAPI's generated OpenAPI document (dev only: http://localhost:8000/docs) and in SDS §6. The frontend's API client is generated from it (`npm run api:generate`).
 
-| Endpoint | Method | Description | Auth |
-|----------|--------|-------------|------|
-| `/api/v1/wallets/` | GET, POST | List / create wallets | Required |
-| `/api/v1/categories/` | GET, POST | List / create categories | Required |
-| `/api/v1/budgets/` | GET, POST | List / create budgets | Required |
-| `/api/v1/transactions/` | GET, POST | List / create transactions | Required |
-| `/api/v1/notifications/` | GET | List notifications | Required |
-
-Include the JWT token in requests as:
+Authenticated requests send the short-lived access token from login:
 ```
 Authorization: Bearer <access_token>
 ```
+The refresh token is an `HttpOnly` cookie used by `POST /api/v1/auth/refresh` (SDS §9.1.4).
 
 ---
 
@@ -118,23 +103,21 @@ Authorization: Bearer <access_token>
 ### Backend
 
 ```bash
-# Create the first ADMIN (asks for username, email, full name, password; grants the ADMIN role)
-python manage.py createsuperuser
-
-# Run the backend tests (real throwaway test database)
-python manage.py test
-
-# Open Django admin → http://localhost:8000/admin (superusers only)
+cd backend
+uv run pytest                                   # tests, against a real PostgreSQL test database
+uv run ruff check . && uv run ruff format .     # lint and format
+uv run alembic revision --autogenerate -m "…"   # new migration — review it and add RLS policies by hand
+uv run alembic upgrade head                     # apply migrations
 ```
 
 ### Frontend
 
 ```bash
-# Type-check
-npm run build
-
-# Lint
-npm run lint
+cd frontend
+npm run api:generate    # regenerate the typed API client from the backend's OpenAPI document
+npm run typecheck       # TypeScript
+npm run lint            # ESLint
+npm run build           # production build (PWA)
 ```
 
 ### End-to-end tests (Playwright)

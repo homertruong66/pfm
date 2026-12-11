@@ -6,7 +6,7 @@ testing_folder: testing/002-user-management
 srs_section: "7.2"
 story_prefix: UM
 test_abbr: um                      # testing/002-user-management/test_um.spec.ts
-test_env_url: http://localhost:3000   # or http://<HOST_IP>:3000 once deployed on the LAN
+test_env_url: http://localhost:5173   # or https://<HOST_IP> once deployed on the LAN QC host
 api_url: http://localhost:8000
 host_ip: ""                        # LAN IP of the deployment host (RUNBOOK §2); "" = localhost
 

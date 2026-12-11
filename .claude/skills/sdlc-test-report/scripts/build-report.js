@@ -5,7 +5,7 @@
  * Usage:
  *   node build-report.js --run <run.json> --meta <meta.json> --out <index.html> [--title "Page Title"]
  *
- * See .claude/skills/test-report/SKILL.md for the full workflow this script is one step of.
+ * See .claude/skills/sdlc-test-report/SKILL.md for the full workflow this script is one step of.
  *
  * run.json  — output of `playwright test --reporter=json`
  * meta.json — authored by hand from test_cases.md / spec.md, shape:
@@ -96,15 +96,30 @@ function tcIdFromTitle(title) {
   return m ? m[1] : null;
 }
 
+// Playwright's JSON reporter inlines `body` (base64) only for in-memory attachments
+// (testInfo.attach(name, { body: buffer })). File-based attachments — including the automatic
+// "only-on-failure" screenshot — come with a `path` on disk instead; read that file so they are
+// not silently dropped.
+function readAttachmentAsDataUri(attachment) {
+  if (attachment.body) return `data:${attachment.contentType};base64,${attachment.body}`;
+  if (attachment.path && fs.existsSync(attachment.path)) {
+    return `data:${attachment.contentType};base64,${fs.readFileSync(attachment.path).toString("base64")}`;
+  }
+  return null;
+}
+
 const tzOffsetHours = Number(metaFile.timezoneOffsetHours ?? 7); // default: Asia/Saigon (UTC+7)
 
 const testData = [];
 let firstStart = null;
 let lastEnd = null;
 
-walkSpecs(run.suites[0], (spec) => {
+const untagged = [];
+
+// One top-level suite per spec file — walk all of them so a run over several files is fully reported.
+(run.suites || []).forEach((root) => walkSpecs(root, (spec) => {
   const id = tcIdFromTitle(spec.title);
-  if (!id) return; // not a TC-tagged test case — skip (e.g. unrelated helper tests in the same file)
+  if (!id) { untagged.push(spec.title); return; } // not a TC-tagged test — reported as a warning below
   const meta = TESTS_META[id];
   if (!meta) {
     console.warn(`WARN: no meta.json entry for ${id} ("${spec.title}") — skipping from report`);
@@ -141,21 +156,36 @@ walkSpecs(run.suites[0], (spec) => {
     const err = lastResult.error || (lastResult.errors && lastResult.errors[0]);
     actualResult = err ? stripAnsi(err.message || "").split("\n").slice(0, 4).join("\n") : "See attached failure screenshot.";
     const shot = (lastResult.attachments || []).find((a) => a.name === "screenshot" && a.contentType === "image/png");
-    if (shot) failureScreenshot = shot.body ? `data:image/png;base64,${shot.body}` : null;
+    if (shot) failureScreenshot = readAttachmentAsDataUri(shot);
   } else {
     status = "Passed";
   }
 
-  const attachmentValues = (lastResult.attachments || [])
-    .filter((a) => a.contentType === "image/png" && a.body && a.name !== "screenshot") // "screenshot" = auto failure capture, handled above
-    .map((a) => `data:image/png;base64,${a.body}`);
+  const attachmentEntries = (lastResult.attachments || [])
+    .filter((a) => a.contentType === "image/png" && a.name !== "screenshot") // "screenshot" = auto failure capture, handled above
+    .map((a) => ({ name: a.name, uri: readAttachmentAsDataUri(a) }))
+    .filter((e) => e.uri);
+  const attachmentValues = attachmentEntries.map((e) => e.uri);
+
+  // An E2E test usually starts with setup steps that never touch the browser (API sign-in, seeding
+  // data) and so attach no screenshot. Screenshots therefore belong to the LAST steps: when there are
+  // fewer screenshots than steps, skip that many leading steps.
+  const rawSteps = lastResult.steps || [];
+  const leadingSteps = meta.type === "E2E" ? Math.max(0, rawSteps.length - attachmentValues.length) : 0;
 
   let shotIdx = 0;
-  const steps = (lastResult.steps || []).map((s) => {
+  const steps = rawSteps.map((s, i) => {
     const { step, expected } = splitStepTitle(s.title);
-    const screenshot = meta.type === "E2E" && shotIdx < attachmentValues.length ? attachmentValues[shotIdx++] : null;
+    const screenshot = meta.type === "E2E" && i >= leadingSteps && shotIdx < attachmentValues.length ? attachmentValues[shotIdx++] : null;
     return { step, expected, screenshot };
   });
+
+  // A screenshot attached outside any test.step() has no step entry — show it as its own step,
+  // titled from the attachment name, rather than dropping it.
+  while (meta.type === "E2E" && shotIdx < attachmentValues.length) {
+    steps.push({ step: attachmentEntries[shotIdx].name, expected: "", screenshot: attachmentValues[shotIdx] });
+    shotIdx++;
+  }
 
   testData.push({
     id,
@@ -172,7 +202,12 @@ walkSpecs(run.suites[0], (spec) => {
     failureScreenshot,
     reason,
   });
-});
+}));
+
+if (untagged.length) {
+  console.warn(`WARN: ${untagged.length} test(s) without a "TC-NN: " title prefix were left out of the report:`);
+  untagged.forEach((t) => console.warn(`  - ${t}`));
+}
 
 // TCs with no Playwright test (backend pytest, manual check, blocked by design) still belong in
 // the report so it lists every TC of the US. meta.json gives their result directly: "status"

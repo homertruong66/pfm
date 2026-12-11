@@ -34,7 +34,7 @@ PFM has no ticket tracker (`aif-sdlc.md`): a step's state is read from the **art
 3. **Render** one table per feature:
 
    ```
-   Feature: 002-user-management  (SRS §7.2)   env: http://localhost:3000
+   Feature: 002-user-management  (SRS §7.2)   env: http://localhost:5173
    ──────────────────────────────────────────────────────────────────────
    Story       │ Spec │ Design │ Quality │ Impl │ Deploy │ Verify
    ──────────────────────────────────────────────────────────────────────

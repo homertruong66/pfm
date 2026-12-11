@@ -15,7 +15,7 @@ export function adminCredentials(): Credentials {
   if (!email || !password) {
     throw new Error(
       'E2E_ADMIN_EMAIL and E2E_ADMIN_PASSWORD must be set to an existing ADMIN account ' +
-        '(python manage.py createsuperuser) — the e2e suites create their test Users through UM-US-01.'
+        '(cd backend && uv run python -m scripts.create_admin) — the e2e suites create their test Users through UM-US-01.'
     );
   }
   return { email, password };

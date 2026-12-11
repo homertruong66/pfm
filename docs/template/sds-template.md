@@ -284,7 +284,10 @@
 
 ---
 
-## 9. Design Decisions and Tradeoffs (ADRs)
+## 9. Design Decisions and Tradeoffs (DDT)
+
+> Cross-cutting decisions only: those that affect more than one feature, set a pattern other stories reuse, choose a technology or integration, or accept a constitution deviation. Everything else goes in the story's `plan.md`. Layout per entry: Question → Options → Decision → Rationale → Mitigation. An entry moved to a plan keeps its number as a one-line "(moved to specs/…/plan.md)" stub.
+
 
 ### 9.1 Technology Stack Selection
 ### 9.2 Authentication Mechanism Selection

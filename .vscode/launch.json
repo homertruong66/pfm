@@ -2,34 +2,31 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "BE: Django (manage.py runserver)",
+      "name": "BE: FastAPI (uvicorn :8000)",
       "type": "debugpy",
       "request": "launch",
-      "program": "${workspaceFolder}/backend/manage.py",
-      "args": ["runserver", "8000"],
-      "django": true,
-      "justMyCode": false,
-      "subProcess": true,
-      "console": "integratedTerminal",
+      "module": "uvicorn",
+      "args": ["app.main:app", "--port", "8000"],
+      "cwd": "${workspaceFolder}/backend",
       "python": "${workspaceFolder}/backend/.venv/Scripts/python.exe",
-      "cwd": "${workspaceFolder}/backend"
+      "envFile": "${workspaceFolder}/deploy/.env",
+      "justMyCode": false,
+      "console": "integratedTerminal"
     },
     {
-      "name": "FE: Chrome against localhost:3000/login",
+      "name": "FE: Chrome against localhost:5173",
       "type": "chrome",
       "request": "launch",
-      "url": "http://localhost:3000/login",
+      "url": "http://localhost:5173/login",
       "webRoot": "${workspaceFolder}/frontend",
-      "sourceMapPathOverrides": {
-        "webpack://_N_E/*": "${webRoot}/*",
-        "turbopack://[project]/*": "${webRoot}/*"
-      }
+      "preLaunchTask": "FE: vite dev server"
     }
   ],
   "compounds": [
     {
       "name": "Debug FE + BE together",
-      "configurations": ["BE: Django (manage.py runserver)", "FE: Chrome against localhost:3000/login"]
+      "configurations": ["BE: FastAPI (uvicorn :8000)", "FE: Chrome against localhost:5173"],
+      "preLaunchTask": "DB: start PostgreSQL and Mailpit"
     }
   ]
 }

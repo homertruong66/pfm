@@ -30,7 +30,7 @@ Parse these key=value fields from `$ARGUMENTS`:
    - `feature_id` — the `NNN` prefix of the folder name; `slug` — everything after `NNN-`
    - `testing_folder` — the folder name under `testing/` (e.g. `testing/003-wallet-management`)
    - `test_abbr` — `prefix` in lower case (the Playwright file is `testing/<folder>/test_{test_abbr}.spec.ts`)
-   - `test_env_url` — `http://{host_ip}:3000` (or `http://localhost:3000`); `api_url` — same host, port `8000`
+   - `test_env_url` — `https://{host_ip}` on the QC host (or `http://localhost:5173` on a developer machine); `api_url` — the same origin (`https://{host_ip}`, or `http://localhost:8000` locally): the API is served under `/api` on the app's origin
 
 2. **Stories:** for each `US_ID:Title`, add an entry with `title`; `actor` is read from the story's heading in `SRS.md` §7 if it already exists, otherwise left `""` (the Spec Step fills it).
 
@@ -47,7 +47,7 @@ testing_folder: testing/003-wallet-management
 srs_section: "7.3"
 story_prefix: WM
 test_abbr: wm                      # testing/<folder>/test_wm.spec.ts
-test_env_url: http://localhost:3000   # or http://<HOST_IP>:3000 once deployed on the LAN
+test_env_url: http://localhost:5173   # or https://<HOST_IP> once deployed on the LAN QC host
 api_url: http://localhost:8000
 host_ip: ""                        # LAN IP of the deployment host (RUNBOOK §2); "" = localhost
 
